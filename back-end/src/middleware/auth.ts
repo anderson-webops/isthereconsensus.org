@@ -3,6 +3,7 @@ import type { CustomSession } from "../types/session/CustomSession.js";
 import { Admin } from "../models/schemas/Admin.js";
 import { User } from "../models/schemas/User.js";
 import { adminIsEnabled } from "../utils/adminAccess.js";
+import { adminSessionIsValid } from "../utils/adminSession.js";
 import { logError } from "../utils/safeLog.js";
 
 function sessionVersionMatches(session: CustomSession, account: { sessionVersion?: number }) {
@@ -50,6 +51,10 @@ export const requireAdmin: RequestHandler = async (req, res, next) => {
 	if (!session?.adminID) {
 		return res.status(403).json({ error: "Admin login required" });
 	}
+	if (!adminSessionIsValid(session)) {
+		clearSession(req);
+		return res.status(403).json({ error: "Session expired" });
+	}
 	try {
 		const admin = await Admin.findById(session.adminID);
 		if (!admin || !adminIsEnabled(admin) || !sessionVersionMatches(session, admin)) {
@@ -95,6 +100,10 @@ export const optionalAuth: RequestHandler = async (req, res, next) => {
 			return next();
 		}
 
+		if (!adminSessionIsValid(session)) {
+			clearSession(req);
+			return next();
+		}
 		const admin = await Admin.findById(session.adminID);
 		if (!admin || !adminIsEnabled(admin) || !sessionVersionMatches(session, admin)) {
 			clearSession(req);
