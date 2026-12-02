@@ -1,8 +1,9 @@
-import { defineEventHandler, getRequestURL, setHeader } from "h3";
+import { defineEventHandler, setHeader } from "h3";
 import { useRuntimeConfig } from "nitropack/runtime";
 import { evidenceComparisons } from "../../src/data/comparisons";
 import { readingGuides } from "../../src/data/reading-guides";
 import { buildApiUrl } from "../../src/utils/api";
+import { createDynamicSitemapLoader } from "../utils/sitemap-routes";
 
 const httpPattern = /^https?:\/\//;
 const trailingSlashPattern = /\/$/;
@@ -24,22 +25,34 @@ function formatLastmod(value?: string) {
 	return parsed.toISOString();
 }
 
-function resolveApiBase(event: Parameters<typeof getRequestURL>[0]) {
-	const config = useRuntimeConfig(event);
-	const requestOrigin = getRequestURL(event).origin;
-	const configured = String(config.apiInternalBase || config.public.apiBase || "/api");
-
+function resolveApiBase(configured: string, origin: string) {
 	if (httpPattern.test(configured)) return configured.replace(trailingSlashPattern, "");
 
-	return new URL(configured.replace(leadingSlashPattern, ""), `${requestOrigin}/`)
+	return new URL(configured.replace(leadingSlashPattern, ""), `${origin}/`)
 		.toString()
 		.replace(trailingSlashPattern, "");
 }
 
+const loadDynamicRoutes = createDynamicSitemapLoader({
+	async fetchTopics(apiBase, signal) {
+		const response = await $fetch<{ topics?: Array<{ slug: string; updatedAt?: string }> }>(
+			buildApiUrl(apiBase, "/topics"),
+			{ signal, retry: 0 }
+		);
+		return response.topics ?? [];
+	},
+	async fetchClaims(apiBase, slug, signal) {
+		const response = await $fetch<{
+			claims?: Array<{ slug: string; updatedAt?: string; lastReviewedAt?: string }>;
+		}>(buildApiUrl(apiBase, `/topics/${slug}/claims`), { signal, retry: 0 });
+		return response.claims ?? [];
+	}
+});
+
 export default defineEventHandler(async (event) => {
 	const config = useRuntimeConfig(event);
 	const origin = new URL(String(config.public.siteUrl || "https://isthereconsensus.org")).origin;
-	const apiBase = resolveApiBase(event);
+	const apiBase = resolveApiBase(String(config.apiInternalBase || config.public.apiBase || "/api"), origin);
 	const staticRoutes: Array<{ path: string; lastmod?: string }> = [
 		{ path: "/" },
 		{ path: "/account-deletion-and-retention" },
@@ -62,39 +75,7 @@ export default defineEventHandler(async (event) => {
 		{ path: "/terms" }
 	];
 
-	let dynamicRoutes: Array<{ path: string; lastmod?: string }> = [];
-
-	try {
-		const topicsResponse = await $fetch<{ topics?: Array<{ slug: string; updatedAt?: string }> }>(
-			buildApiUrl(apiBase, "/topics")
-		);
-		const topics = topicsResponse.topics ?? [];
-		const topicRoutes = topics.map(({ slug, updatedAt }) => ({
-			path: `/consensus/${slug}`,
-			lastmod: updatedAt
-		}));
-		const claimRouteGroups = await Promise.all(
-			topics.map(async ({ slug, updatedAt }) => {
-				const claimsResponse = await $fetch<{
-					claims?: Array<{ slug: string; updatedAt?: string; lastReviewedAt?: string }>;
-				}>(buildApiUrl(apiBase, `/topics/${slug}/claims`));
-				return (claimsResponse.claims ?? []).map(
-					({ slug: claimSlug, updatedAt: claimUpdatedAt, lastReviewedAt }) => ({
-						path: `/consensus/${slug}/${claimSlug}`,
-						lastmod: claimUpdatedAt || lastReviewedAt || updatedAt
-					})
-				);
-			})
-		);
-
-		dynamicRoutes = [
-			...topicRoutes,
-			...claimRouteGroups.flat()
-		];
-	}
-	catch {
-		dynamicRoutes = [];
-	}
+	const dynamicRoutes = await loadDynamicRoutes(apiBase);
 
 	const seen = new Set<string>();
 	const guideRoutes = readingGuides.map(guide => ({ path: `/guides/${guide.slug}`, lastmod: guide.checkedAt }));
