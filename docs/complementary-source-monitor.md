@@ -66,19 +66,21 @@ operators should run one preview at a time. Applying runs enforce shared leases.
 ## Editorial and privacy boundaries
 
 Errors, invalid DOIs and not-indexed results record attempts/retry state without
-advancing successful coverage dates. Independent correction, concern and
-retraction flags are retained; a stronger signal does not erase other flags.
-Human integrity notes are never replaced. Actual notice links are appended in
-stable order; routine query URLs stay in private check history. More than 200
-persistent links on a source fails with `notice_capacity_requires_review` and
-retains existing data instead of silently dropping notices.
+advancing successful coverage dates. Corrections, concerns and retractions stay
+separate in the provider observations. Public citation status, warnings,
+editorial notes and approved links change only through editorial action.
+The private source-notice queue retains actual provider notice links, while
+routine query URLs stay in private check history. More than 200 links per
+provider on a source fails with `notice_capacity_requires_review` and retains
+existing observations.
 
 The monitor reloads after upstream requests and uses a conditional source update
 to avoid overwriting concurrent edits. Changed DOI/deleted sources are skipped;
 a race at application is recorded as unapplied. Database/write errors abort the
-run rather than being mislabeled as provider errors. A new notice changes the
-review queue's assessed snapshot; repeating the same observation does not reopen
-an addressed notice. No automatic schedule changes occur.
+run rather than being mislabeled as provider errors. A new notice on the same
+DOI changes the review queue's assessed snapshot; repeating the same
+observation does not reopen an addressed notice. No automatic schedule changes
+occur.
 
 Provider progress and operational history are private. The admin page separates
 recorded attempts, metadata retrieval, cache reuse, outcome and provider coverage.

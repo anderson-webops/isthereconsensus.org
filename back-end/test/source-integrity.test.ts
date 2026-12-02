@@ -83,10 +83,22 @@ describe("source integrity observations", () => {
 		assert.equal(strongerCitationStatus("retracted", observation.suggestedStatus), "retracted");
 
 		const checkedAt = new Date("2026-09-10T12:00:00.000Z");
+		const earlierNotice = {
+			kinds: ["expression_of_concern" as const],
+			links: ["https://publisher.example/concern"]
+		};
 		const update = buildSourceIntegrityUpdate(
 			{
-				citationStatus: "expression_of_concern",
-				statusSources: ["https://publisher.example/concern"],
+				doi: observation.doi,
+				integrityMonitoring: {
+					crossref: {
+						doi: observation.doi,
+						attemptedAt: checkedAt,
+						retryAt: checkedAt,
+						outcome: "expression_of_concern",
+						notice: earlierNotice
+					}
+				},
 				evidenceProfile: {
 					publicationIntegrity: {
 						retracted: false,
@@ -100,9 +112,10 @@ describe("source integrity observations", () => {
 			checkedAt
 		);
 
-		assert.equal(update.nextStatus, "expression_of_concern");
-		assert.equal(update.statusChanged, false);
+		assert.deepEqual(update.notice, earlierNotice);
+		assert.equal(update.noticeChanged, false);
 		assert.equal(update.update.citationStatus, undefined);
 		assert.equal(update.update.statusSources, undefined);
+		assert.equal(update.update["evidenceProfile.publicationIntegrity.expressionOfConcern"], undefined);
 	});
 });

@@ -1,5 +1,5 @@
 import type mongoose from "mongoose";
-import type { IClaimSource } from "../models/schemas/ClaimSource.js";
+import type { IClaimSource, ProviderNoticeKind } from "../models/schemas/ClaimSource.js";
 import type { SourceIntegrityObservation, SourceIntegrityOutcome, SourceIntegrityProvider } from "./sourceIntegrity.js";
 import type { IntegrityClientResult } from "./sourceIntegrityClient.js";
 import { Claim } from "../models/schemas/Claim.js";
@@ -12,8 +12,7 @@ import {
 	normalizeDoi,
 	SOURCE_INTEGRITY_CLAIM_STATUSES,
 	SOURCE_INTEGRITY_PROVIDERS,
-	statusForUpdateType,
-	strongerCitationStatus
+	statusForUpdateType
 } from "./sourceIntegrity.js";
 import { SourceIntegrityClient } from "./sourceIntegrityClient.js";
 
@@ -62,7 +61,7 @@ function boundedInteger(value: number, minimum: number, maximum: number) {
 // Append only actual notice links, not rotating provider query URLs. Existing
 // human provenance is retained. Never silently truncate a new notice or churn
 // the queue's assessed snapshot when a routine check is repeated.
-function uniqueStatusSources(observation: SourceIntegrityObservation, existing: string[] = []) {
+function uniqueNoticeLinks(observation: SourceIntegrityObservation, existing: string[] = []) {
 	const notices = observation.signals.map(signal => signal.url).filter((value): value is string => Boolean(value));
 	const values = [
 		...new Set([
@@ -75,13 +74,10 @@ function uniqueStatusSources(observation: SourceIntegrityObservation, existing: 
 }
 
 export function buildSourceIntegrityUpdate(
-	source: Pick<MonitorSource, "citationStatus" | "evidenceProfile" | "statusSources" | "citationCheckedAt">,
+	source: Pick<MonitorSource, "doi" | "evidenceProfile" | "integrityMonitoring" | "citationCheckedAt">,
 	observation: SourceIntegrityObservation,
 	checkedAt: Date
 ) {
-	const previousStatus = source.citationStatus ?? "current";
-	const nextStatus = strongerCitationStatus(previousStatus, observation.suggestedStatus);
-	const statusChanged = nextStatus !== previousStatus;
 	const publicationIntegrity = source.evidenceProfile?.publicationIntegrity;
 	const later = (previous?: Date) => previous && previous > checkedAt
 		? previous
@@ -92,21 +88,29 @@ export function buildSourceIntegrityUpdate(
 		update["evidenceProfile.publicationIntegrity.citationStatusCheckedAt"]
 			= later(publicationIntegrity?.citationStatusCheckedAt);
 	}
-	if (observation.suggestedStatus) {
-		update.statusSources = uniqueStatusSources(observation, source.statusSources);
-		update.citationStatus = nextStatus;
-		const observed = new Set(observation.signals.map(signal => statusForUpdateType(signal.type)));
-		update["evidenceProfile.publicationIntegrity.retracted"]
-			= publicationIntegrity?.retracted === true || nextStatus === "retracted" || observed.has("retracted");
-		update["evidenceProfile.publicationIntegrity.expressionOfConcern"]
-			= publicationIntegrity?.expressionOfConcern === true || nextStatus === "expression_of_concern" || observed.has("expression_of_concern");
-		update["evidenceProfile.publicationIntegrity.correctionOrErratum"]
-			= publicationIntegrity?.correctionOrErratum === true || nextStatus === "corrected" || observed.has("corrected");
+	const previous = source.integrityMonitoring?.[observation.provider];
+	const previousNotice = previous?.doi === source.doi
+		? previous?.notice
+		: undefined;
+	const observedKinds = [
+		observation.suggestedStatus,
+		...observation.signals.map(signal => statusForUpdateType(signal.type))
+	].filter((kind): kind is ProviderNoticeKind => Boolean(kind && kind !== "current"));
+	if (!observedKinds.length || observation.outcome === "not_indexed") {
+		return { notice: previousNotice, noticeChanged: false, update };
 	}
+	const kinds = [
+		...new Set([
+			...(previousNotice?.kinds ?? []),
+			...observedKinds
+		])
+	].sort();
+	const links = uniqueNoticeLinks(observation, previousNotice?.links);
+	const noticeChanged = kinds.length !== (previousNotice?.kinds.length ?? 0)
+		|| links.length !== (previousNotice?.links.length ?? 0);
 	return {
-		previousStatus,
-		nextStatus,
-		statusChanged,
+		notice: { kinds, links },
+		noticeChanged,
 		update
 	};
 }
@@ -273,6 +277,10 @@ async function applyMonitorObservation(
 		applied: false
 	});
 	await context.client.renew();
+	const previousProgress = source.integrityMonitoring?.[provider];
+	const notice = sourceUpdate?.notice ?? (previousProgress?.doi === source.doi
+		? previousProgress?.notice
+		: undefined);
 	const updateResult = await ClaimSource.updateOne({
 		_id: source._id,
 		doi: source.doi,
@@ -285,7 +293,10 @@ async function applyMonitorObservation(
 				attemptedAt,
 				retryAt,
 				outcome,
-				checkedAt: monitoringCheckedAt(source, provider, state)
+				checkedAt: monitoringCheckedAt(source, provider, state),
+				...(notice
+					? { notice }
+					: {})
 			}
 		},
 		$inc: { __v: 1 }
@@ -297,7 +308,7 @@ async function applyMonitorObservation(
 		});
 		return;
 	}
-	if (sourceUpdate?.statusChanged) context.summary.changed += 1;
+	if (sourceUpdate?.noticeChanged) context.summary.changed += 1;
 	await SourceIntegrityCheck.updateOne({ _id: audit._id }, {
 		$set: {
 			applied: Boolean(sourceUpdate)
@@ -331,7 +342,7 @@ async function monitorCandidate(candidate: MonitorSource, provider: SourceIntegr
 	const state = monitorObservationState(source, doi, result, attemptedAt, context.staleDays);
 	recordMonitorOutcome(context.summary, state, result?.cached);
 	if (!context.apply) {
-		if (state.sourceUpdate?.statusChanged) context.summary.changed += 1;
+		if (state.sourceUpdate?.noticeChanged) context.summary.changed += 1;
 		return;
 	}
 	await applyMonitorObservation(source, provider, doi, attemptedAt, state, context);

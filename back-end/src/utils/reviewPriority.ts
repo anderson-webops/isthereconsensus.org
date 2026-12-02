@@ -3,6 +3,7 @@ import type { IClaimSource } from "../models/schemas/ClaimSource.js";
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { recordedDate } from "./claimReviewStatus.js";
+import { SOURCE_INTEGRITY_PROVIDERS } from "./sourceIntegrity.js";
 
 export const priorityReasons = [
 	"source_notice",
@@ -60,6 +61,12 @@ export const sourceNoticeDecision = z
  */
 export function sourceNoticeSnapshot(source: Partial<IClaimSource>) {
 	const integrity = source.evidenceProfile?.publicationIntegrity;
+	const observations = SOURCE_INTEGRITY_PROVIDERS.flatMap((provider) => {
+		const progress = source.integrityMonitoring?.[provider];
+		return progress?.doi === source.doi && progress?.notice
+			? [progress.notice]
+			: [];
+	});
 	return {
 		citationStatus: source.citationStatus ?? "current",
 		retracted: integrity?.retracted === true,
@@ -70,11 +77,27 @@ export function sourceNoticeSnapshot(source: Partial<IClaimSource>) {
 		integrityNotes: integrity?.integrityNotes ?? "",
 		statusSources: [
 			...new Set(source.statusSources ?? [])
+		].sort(),
+		observedKinds: [
+			...new Set(observations.flatMap(notice => notice.kinds))
+		].sort(),
+		observedLinks: [
+			...new Set(observations.flatMap(notice => notice.links))
 		].sort()
 	};
 }
 export type NoticeSnapshot = ReturnType<typeof sourceNoticeSnapshot>;
 export function noticeFingerprint(snapshot: NoticeSnapshot) {
+	const observations = snapshot.observedKinds?.length || snapshot.observedLinks?.length
+		? [
+				[
+					...new Set(snapshot.observedKinds)
+				].sort(),
+				[
+					...new Set(snapshot.observedLinks)
+				].sort()
+			]
+		: [];
 	return createHash("sha256")
 		.update(
 			JSON.stringify([
@@ -87,7 +110,8 @@ export function noticeFingerprint(snapshot: NoticeSnapshot) {
 				snapshot.integrityNotes,
 				[
 					...new Set(snapshot.statusSources)
-				].sort()
+				].sort(),
+				...observations
 			])
 		)
 		.digest("hex");
@@ -98,7 +122,27 @@ export function hasSourceNotice(snapshot: NoticeSnapshot) {
 		|| snapshot.retracted
 		|| snapshot.expressionOfConcern
 		|| snapshot.correctionOrErratum
+		|| Boolean(snapshot.observedKinds?.length)
 	);
+}
+
+function providerNoticeValues(field: "kinds" | "links") {
+	return {
+		$setUnion: SOURCE_INTEGRITY_PROVIDERS.map((provider) => {
+			const progress = `$integrityMonitoring.${provider}`;
+			return {
+				$cond: [
+					{
+						$eq: [`${progress}.doi`, "$doi"]
+					},
+					{
+						$ifNull: [`${progress}.notice.${field}`, []]
+					},
+					[]
+				]
+			};
+		})
+	};
 }
 
 export const sourceNoticeFilter = {
@@ -110,7 +154,17 @@ export const sourceNoticeFilter = {
 		},
 		{ "evidenceProfile.publicationIntegrity.retracted": true },
 		{ "evidenceProfile.publicationIntegrity.expressionOfConcern": true },
-		{ "evidenceProfile.publicationIntegrity.correctionOrErratum": true }
+		{ "evidenceProfile.publicationIntegrity.correctionOrErratum": true },
+		{
+			$expr: {
+				$gt: [
+					{
+						$size: providerNoticeValues("kinds")
+					},
+					0
+				]
+			}
+		}
 	]
 };
 
@@ -166,7 +220,9 @@ export function noticeStages(includeHistory = false): Exclude<PipelineStage, Pip
 					},
 					statusSources: {
 						$ifNull: ["$statusSources", []]
-					}
+					},
+					observedKinds: providerNoticeValues("kinds"),
+					observedLinks: providerNoticeValues("links")
 				}
 			}
 		},
@@ -206,14 +262,14 @@ export function noticeStages(includeHistory = false): Exclude<PipelineStage, Pip
 						...noticeFields.map(field => ({
 							$eq: [`$noticeReview.snapshot.${field}`, `$noticeSnapshot.${field}`]
 						})),
-						{
+						...["statusSources", "observedKinds", "observedLinks"].map(field => ({
 							$setEquals: [
 								{
-									$ifNull: ["$noticeReview.snapshot.statusSources", []]
+									$ifNull: [`$noticeReview.snapshot.${field}`, []]
 								},
-								"$noticeSnapshot.statusSources"
+								`$noticeSnapshot.${field}`
 							]
-						}
+						}))
 					]
 				}
 			}
@@ -289,7 +345,13 @@ export function priorityPipeline(now: Date): PipelineStage[] {
 										]
 									},
 									"$noticeSnapshot.retracted",
-									"$noticeSnapshot.expressionOfConcern"
+									"$noticeSnapshot.expressionOfConcern",
+									{
+										$in: ["retracted", "$noticeSnapshot.observedKinds"]
+									},
+									{
+										$in: ["expression_of_concern", "$noticeSnapshot.observedKinds"]
+									}
 								]
 							}
 						}

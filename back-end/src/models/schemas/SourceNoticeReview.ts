@@ -1,5 +1,6 @@
 import type { NoticeSnapshot } from "../../utils/reviewPriority.js";
 import mongoose, { Schema } from "mongoose";
+import { providerNoticeKinds } from "./ClaimSource.js";
 
 const snapshotSchema = new Schema<NoticeSnapshot>(
 	{
@@ -11,6 +12,15 @@ const snapshotSchema = new Schema<NoticeSnapshot>(
 		url: { type: String, default: "", maxlength: 500 },
 		integrityNotes: { type: String, default: "", maxlength: 1000 },
 		statusSources: {
+			type: [String],
+			default: []
+		},
+		observedKinds: {
+			type: [String],
+			enum: providerNoticeKinds,
+			default: []
+		},
+		observedLinks: {
 			type: [String],
 			default: []
 		}

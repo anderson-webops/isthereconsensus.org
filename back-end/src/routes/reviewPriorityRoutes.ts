@@ -298,7 +298,7 @@ export function createReviewPriorityRouter() {
 			const claim = await Claim.exists({ _id: req.params.id, status: visibleStatus });
 			const source
 				= claim
-					&& (await ClaimSource.findOne({ _id: req.params.sourceId, claim: req.params.id }).maxTimeMS(5000).lean());
+					&& (await ClaimSource.findOne({ _id: req.params.sourceId, claim: req.params.id }).select("+integrityMonitoring").maxTimeMS(5000).lean());
 			if (!source) return res.status(404).json({ error: "This source is not available for review." });
 			const snapshot = sourceNoticeSnapshot(source);
 			const { fingerprint, revision, decision, note } = parsed.data;

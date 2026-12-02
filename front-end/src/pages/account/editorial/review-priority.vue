@@ -60,8 +60,13 @@ function noticeLabel(source: Pick<NoticeRow, "snapshot">) {
 		labels.push("Expression of concern");
 	if (source.snapshot.correctionOrErratum || source.snapshot.citationStatus === "corrected")
 		labels.push("Correction");
-	return labels.join(", ");
+	return labels.join(", ") || "Provider observation";
 }
+const observedKindLabels: Record<string, string> = {
+	corrected: "Correction",
+	retracted: "Retraction",
+	expression_of_concern: "Expression of concern"
+};
 async function request<T>(path: string, body?: Record<string, unknown>) {
 	controller?.abort();
 	controller = new AbortController();
@@ -399,12 +404,10 @@ onBeforeUnmount(() => {
 				</details>
 				<h3>Source notices</h3>
 				<p>
-					Record how each notice was assessed. Marking it handled keeps the citation warning visible. A
-					changed notice needs a fresh decision.
+					Assess provider observations separately from public citation decisions.
 				</p>
 				<p v-if="!detail.pagination.total">
-					No citation warnings are recorded for this review. This does not establish that every source has
-					been checked.
+					No source notices recorded.
 				</p>
 				<article v-for="source in detail.sources" :key="source._id" class="source-notice">
 					<h4>{{ source.title }}</h4>
@@ -423,6 +426,14 @@ onBeforeUnmount(() => {
 							<a :href="safeExternalHttpUrl(url)" target="_blank" rel="noopener noreferrer">{{ url }}</a>
 						</li>
 					</ul>
+					<template v-if="source.snapshot.observedKinds?.length">
+						<p>Provider observations: {{ source.snapshot.observedKinds.map(kind => observedKindLabels[kind]).join(", ") }}</p>
+						<ul v-if="source.snapshot.observedLinks?.length">
+							<li v-for="url in source.snapshot.observedLinks.filter(value => safeExternalHttpUrl(value))" :key="url">
+								<a :href="safeExternalHttpUrl(url)" target="_blank" rel="noopener noreferrer">{{ url }}</a>
+							</li>
+						</ul>
+					</template>
 					<form @submit.prevent="decide(source)">
 						<label>Assessment and next step<textarea
 							v-model="sourceNotes[source._id]"
