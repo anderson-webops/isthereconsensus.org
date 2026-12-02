@@ -60,6 +60,7 @@
 	},
 	"overrides": {
 		"brace-expansion": "5.0.12",
+		"cross-spawn": "^7.1.0",
 		"minimatch": "11.0.9",
 		"js-yaml": "4.3.2",
 		"postcss": "8.5.28",
