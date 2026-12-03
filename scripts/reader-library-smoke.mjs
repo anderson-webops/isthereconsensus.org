@@ -1,7 +1,7 @@
 // Run after npm run build. Owns a fresh database, test accounts and loopback
 // servers only. Never reads .env or accepts a remote/database URI.
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { once } from "node:events";
 import { existsSync, mkdirSync, mkdtempSync, rmSync } from "node:fs";
@@ -35,6 +35,9 @@ import { createIsolatedBrowserPage } from "./isolated-browser-page.mjs";
 
 const directory = mkdtempSync(join(tmpdir(), "consensus-reader-smoke-"));
 const databaseName = `reader_library_smoke_${randomUUID().replaceAll("-", "")}`;
+const useDocker = process.argv.includes("--docker");
+const replicaName = "readerSmoke";
+const container = `consensus-reader-smoke-${randomUUID()}`;
 const children = new Set();
 const processes = new Map();
 const password = `Fixture-only-${randomUUID()}-Aa9!`;
@@ -42,6 +45,7 @@ const sessionSecret = randomUUID() + randomUUID();
 let backend;
 let browser;
 let databaseOwned = false;
+let containerOwned = false;
 let frontendPort;
 let backendPort;
 let base;
@@ -80,8 +84,8 @@ async function stop(child) {
 		clearTimeout(timeout);
 	}
 }
-async function waitFor(check, label, child) {
-	const deadline = Date.now() + 60_000;
+async function waitFor(check, label, child, timeoutMs = 60_000) {
+	const deadline = Date.now() + timeoutMs;
 	while (Date.now() < deadline) {
 		if (child && (child.exitCode !== null || child.signalCode !== null))
 			throw new Error(`${label}: ${processes.get(child)}`);
@@ -90,7 +94,7 @@ async function waitFor(check, label, child) {
 	}
 	throw new Error(`Timed out: ${label}${child ? `\n${processes.get(child)}` : ""}`);
 }
-async function ready(url, child) {
+async function ready(url, child, timeoutMs) {
 	await waitFor(
 		async () => {
 			try {
@@ -100,7 +104,8 @@ async function ready(url, child) {
 			}
 		},
 		"server readiness",
-		child
+		child,
+		timeoutMs
 	);
 }
 const proxy = http.createServer((request, response) => {
@@ -174,17 +179,28 @@ async function browserText(page, text) {
 }
 
 try {
-	const mongoPort = process.env.READER_SMOKE_MONGO_PORT
-		? Number(process.env.READER_SMOKE_MONGO_PORT)
+	const configuredMongoPort = process.env.READER_SMOKE_MONGO_PORT;
+	assert.ok(!useDocker || !configuredMongoPort, "Choose a Docker fixture or an existing disposable replica.");
+	const mongoPort = configuredMongoPort
+		? Number(configuredMongoPort)
 		: await freePort();
 	assert.ok(Number.isInteger(mongoPort) && mongoPort > 0 && mongoPort <= 65535);
-	if (!process.env.READER_SMOKE_MONGO_PORT) {
+	const replicaArgs = ["--replSet", replicaName, "--wiredTigerCacheSizeGB", "0.25", "--quiet"];
+	if (useDocker) {
+		execFileSync("docker", [
+			"run", "--rm", "--detach", "--name", container,
+			"--publish", `127.0.0.1:${mongoPort}:27017`,
+			"mongo:8.0.34@sha256:4a4ab5d4834207389e0d7270fac988e21ffedccecba77991a552f755df229907",
+			"--bind_ip_all", ...replicaArgs
+		], { timeout: 60_000 });
+		containerOwned = true;
+	} else if (!configuredMongoPort) {
 		const executable = [process.env.MONGOD_BINARY, "/opt/homebrew/bin/mongod", "/usr/bin/mongod"].find(
 			(path) => path && existsSync(path)
 		);
 		assert.ok(
 			executable,
-			"Install MongoDB locally or supply READER_SMOKE_MONGO_PORT for a disposable loopback MongoDB service."
+			"Install MongoDB locally, use --docker, or supply READER_SMOKE_MONGO_PORT for a disposable loopback replica."
 		);
 		start(
 			executable,
@@ -195,14 +211,12 @@ try {
 				String(mongoPort),
 				"--dbpath",
 				directory,
-				"--wiredTigerCacheSizeGB",
-				"0.25",
-				"--quiet"
+				...replicaArgs
 			],
 			{ PATH: process.env.PATH }
 		);
 	}
-	const uri = `mongodb://127.0.0.1:${mongoPort}/${databaseName}`;
+	const uri = `mongodb://127.0.0.1:${mongoPort}/${databaseName}?directConnection=true&w=1&journal=false`;
 	// Imported Mongoose models may auto-create collections as soon as their
 	// connection opens. Check ownership with the raw driver before that can race
 	// the empty-database assertion; never weaken the fresh-database safeguard.
@@ -217,6 +231,19 @@ try {
 				return false;
 			}
 		}, "disposable MongoDB");
+		const admin = ownershipProbe.db("admin");
+		if (!configuredMongoPort) {
+			await admin.command({
+				replSetInitiate: {
+					_id: replicaName,
+					members: [{ _id: 0, host: `127.0.0.1:${useDocker ? 27017 : mongoPort}` }]
+				}
+			});
+		}
+		await waitFor(async () => {
+			const hello = await admin.command({ hello: 1 });
+			return Boolean(hello.setName && hello.isWritablePrimary);
+		}, "disposable MongoDB replica primary");
 		assert.equal(
 			await ownershipProbe.db(databaseName).listCollections().hasNext(),
 			false,
@@ -243,8 +270,9 @@ try {
 	};
 	async function startBackend() {
 		const started = Date.now();
+		const timeoutMs = backend ? 60_000 : 180_000;
 		backend = start(process.execPath, [resolve("back-end/dist/server.js")], backendEnv);
-		await ready(`http://127.0.0.1:${backendPort}/healthz`, backend);
+		await ready(`http://127.0.0.1:${backendPort}/healthz`, backend, timeoutMs);
 		console.log(`Disposable backend ready in ${Date.now() - started}ms.`);
 	}
 	await startBackend();
@@ -854,22 +882,26 @@ try {
 	}));
 	throw error;
 } finally {
-	await browser?.close();
-	await Promise.all(
-		[...children]
-			.filter((child) => child !== backend)
-			.filter((child) => !child.spawnargs.includes("--dbpath"))
-			.map(stop)
-	);
-	await stop(backend);
-	proxy.closeAllConnections();
-	await new Promise((done) => proxy.close(done));
-	if (databaseOwned && mongoose.connection.readyState === 1) {
-		assert.equal(mongoose.connection.name, databaseName);
-		assert.match(databaseName, /^reader_library_smoke_[a-f\d]{32}$/);
-		await mongoose.connection.dropDatabase();
+	try {
+		await browser?.close();
+		await Promise.all(
+			[...children]
+				.filter((child) => child !== backend)
+				.filter((child) => !child.spawnargs.includes("--dbpath"))
+				.map(stop)
+		);
+		await stop(backend);
+		proxy.closeAllConnections();
+		await new Promise((done) => proxy.close(done));
+		if (databaseOwned && mongoose.connection.readyState === 1) {
+			assert.equal(mongoose.connection.name, databaseName);
+			assert.match(databaseName, /^reader_library_smoke_[a-f\d]{32}$/);
+			await mongoose.connection.dropDatabase();
+		}
+	} finally {
+		await mongoose.disconnect();
+		await Promise.all([...children].map(stop));
+		if (containerOwned) execFileSync("docker", ["rm", "--force", container], { timeout: 30_000 });
+		rmSync(directory, { recursive: true, force: true });
 	}
-	await mongoose.disconnect();
-	await Promise.all([...children].map(stop));
-	rmSync(directory, { recursive: true, force: true });
 }
