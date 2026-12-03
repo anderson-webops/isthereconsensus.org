@@ -16,13 +16,13 @@ import {
 	registrationSchema
 } from "../utils/accountValidation.js";
 import { adminIsEnabled } from "../utils/adminAccess.js";
+import { ADMIN_SESSION_MAX_AGE_MS, adminSessionIsValid } from "../utils/adminSession.js";
 import { verifyCaptcha } from "../utils/captcha.js";
 import { logError } from "../utils/safeLog.js";
 
 type Entity = IUser | IAdmin;
 
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
-const ADMIN_SESSION_MAX_AGE_MS = 8 * 60 * 60 * 1000;
 const TERMS_VERSION = "2026-04-11";
 const dummyPasswordHash = argon2.hash("not-a-real-account-password");
 
@@ -68,6 +68,7 @@ function setSession(req: Parameters<RequestHandler>[0], entity: Entity) {
 	}
 	else {
 		session.adminID = undefined;
+		session.adminExpiresAt = undefined;
 		session.userID = entity._id.toString();
 	}
 }
@@ -90,6 +91,9 @@ function configureLoginSession(req: Parameters<RequestHandler>[0], entity: Entit
 	const options = (req.sessionOptions ??= {});
 	const admin = entity instanceof Admin;
 	const remember = !admin && rememberRequested;
+	if (admin) {
+		(req.session as CustomSession).adminExpiresAt = Date.now() + ADMIN_SESSION_MAX_AGE_MS;
+	}
 	options.maxAge = admin
 		? ADMIN_SESSION_MAX_AGE_MS
 		: remember ? THIRTY_DAYS_MS : undefined;
@@ -206,6 +210,8 @@ export const logout: RequestHandler = async (req, res) => {
 	const session = req.session as CustomSession;
 	clearSession(req);
 
+	if (session?.adminID && !adminSessionIsValid(session)) return res.sendStatus(200);
+
 	try {
 		const entity = hasAmbiguousIdentity(session)
 			? null
@@ -233,7 +239,7 @@ export const logout: RequestHandler = async (req, res) => {
 
 export const me: RequestHandler = async (req, res) => {
 	const session = req.session as CustomSession | undefined;
-	if (hasAmbiguousIdentity(session)) {
+	if (hasAmbiguousIdentity(session) || (session?.adminID && !adminSessionIsValid(session))) {
 		clearSession(req);
 		return res.json({ currentUser: null, currentAdmin: null });
 	}

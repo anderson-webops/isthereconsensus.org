@@ -16,7 +16,7 @@ function payload(records = original.records) {
 }
 
 describe("Europe PMC complementary metadata", () => {
-	it("interprets a verified original's incoming notices and preserves both independent flags", () => {
+	it("keeps independent provider notices separate from editorial citation fields", () => {
 		const observation = parseEuropePmcIntegrityResponse(payload(), original.records[0].doi);
 		assert.equal(observation.provider, "europepmc");
 		assert.equal(observation.outcome, "retracted");
@@ -31,10 +31,11 @@ describe("Europe PMC complementary metadata", () => {
 			} as any
 		};
 		const result = buildSourceIntegrityUpdate(before, observation, new Date());
-		assert.equal(result.update["evidenceProfile.publicationIntegrity.retracted"], true);
-		assert.equal(result.update["evidenceProfile.publicationIntegrity.expressionOfConcern"], true);
-		assert.equal(result.update["evidenceProfile.publicationIntegrity.correctionOrErratum"], true);
-		assert.equal(result.update["evidenceProfile.publicationIntegrity.integrityNotes"], undefined);
+		assert.deepEqual(result.notice?.kinds, ["expression_of_concern", "retracted"]);
+		assert.deepEqual(Object.keys(result.update).sort(), [
+			"citationCheckedAt",
+			"evidenceProfile.publicationIntegrity.citationStatusCheckedAt"
+		]);
 	});
 
 	it("does not mistake a retraction or concern notice for its affected paper", () => {
@@ -158,23 +159,46 @@ describe("Europe PMC complementary metadata", () => {
 	it("preserves stable notice provenance on repeated checks and does not reduce a check date", () => {
 		const observation = parseEuropePmcIntegrityResponse(payload(), original.records[0].doi);
 		const newer = new Date("2026-09-12T12:00:00Z");
-		const result = buildSourceIntegrityUpdate({
-			citationStatus: "retracted",
-			citationCheckedAt: newer,
-			evidenceProfile: {} as any,
-			statusSources: [
-				"https://publisher.example/manual",
-				...observation.signals.map(signal => signal.url!)
-			]
-		}, observation, new Date("2026-09-11"));
-		assert.equal(result.update.citationCheckedAt, newer);
-		assert.deepEqual(result.update.statusSources, [
+		const doi = original.records[0].doi;
+		const links = [
 			"https://publisher.example/manual",
 			...observation.signals.map(signal => signal.url!)
-		]);
-		assert.throws(() => buildSourceIntegrityUpdate({
+		];
+		const result = buildSourceIntegrityUpdate({
+			doi,
+			citationCheckedAt: newer,
 			evidenceProfile: {} as any,
-			statusSources: Array.from({ length: 200 }, (_, i) => `https://example.org/${i}`)
+			integrityMonitoring: {
+				europepmc: {
+					doi,
+					attemptedAt: newer,
+					retryAt: newer,
+					outcome: "retracted",
+					notice: {
+						kinds: ["expression_of_concern", "retracted"],
+						links
+					}
+				}
+			}
+		}, observation, new Date("2026-09-11"));
+		assert.equal(result.update.citationCheckedAt, newer);
+		assert.deepEqual(result.notice?.links, links);
+		assert.equal(result.noticeChanged, false);
+		assert.throws(() => buildSourceIntegrityUpdate({
+			doi,
+			evidenceProfile: {} as any,
+			integrityMonitoring: {
+				europepmc: {
+					doi,
+					attemptedAt: newer,
+					retryAt: newer,
+					outcome: "retracted",
+					notice: {
+						kinds: ["retracted"],
+						links: Array.from({ length: 200 }, (_, index) => `https://example.org/${index}`)
+					}
+				}
+			}
 		}, observation, newer), /notice_capacity_requires_review/);
 	});
 

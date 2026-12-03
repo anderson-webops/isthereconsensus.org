@@ -53,7 +53,7 @@ import { CLAIM_SOURCE_TITLE_MAX_LENGTH, ClaimSource } from "./models/schemas/Cla
 import { EvidenceLandscapeReview } from "./models/schemas/EvidenceLandscapeReview.js";
 import { ExpertApplication } from "./models/schemas/ExpertApplication.js";
 import { Question } from "./models/schemas/Question.js";
-import { QuestionFlag } from "./models/schemas/QuestionFlag.js";
+import { QuestionFlag, submitQuestionFlag } from "./models/schemas/QuestionFlag.js";
 import { SourceIntegrityCheck } from "./models/schemas/SourceIntegrityCheck.js";
 import { Topic } from "./models/schemas/Topic.js";
 import { TopicSentimentVote } from "./models/schemas/TopicSentimentVote.js";
@@ -2469,30 +2469,19 @@ async function main() {
 			}
 
 			const actor = currentActor(req);
-			const flagIdentity = {
+			if (question.status === "archived") {
+				return res.status(409).json({ error: "Archived questions cannot be flagged." });
+			}
+			const { flag, created } = await submitQuestionFlag({
 				question: question._id,
-				reporter: actor.id,
+				reporter: new mongoose.Types.ObjectId(actor.id),
 				reporterModel: actor.model
-			};
-			const upsertResult = await QuestionFlag.updateOne(
-				flagIdentity,
-				{
-					$set: {
-						reporterName: actor.name,
-						reason,
-						note,
-						status: "open",
-						reviewNote: "",
-						reviewedBy: undefined,
-						reviewedAt: undefined
-					},
-					$setOnInsert: flagIdentity
-				},
-				{ upsert: true }
-			);
-			const flag = await QuestionFlag.findOne(flagIdentity).lean();
+			}, { reporterName: actor.name, reason, note });
+			if (flag?.status !== "open") {
+				return res.status(409).json({ error: "This flag has already been reviewed." });
+			}
 
-			if (actor.model === "User" && upsertResult.upsertedCount === 1) {
+			if (actor.model === "User" && created) {
 				await User.findByIdAndUpdate(actor.id, {
 					$inc: { trustScore: 1 }
 				});
