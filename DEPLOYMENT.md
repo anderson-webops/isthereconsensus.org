@@ -42,6 +42,9 @@ protected adapter acceptance. Existing host-owned service identities, listeners,
 configuration and retained rollback controls are independent of repository defaults.
 Database-aware recovery and exact-prior-runtime acceptance remain separate from
 source checks and publication; database compatibility is not yet asserted.
+Editorial source writes require MongoDB transaction support from a replica
+set or mongos. The transaction preserves the claim revision, source and
+evidence-review state as one change.
 
 The frontend's public API base is distinct from its private SSR API address.
 `NUXT_INTERNAL_DIAGNOSTICS_KEY` remains private and is not embedded in browser assets.
