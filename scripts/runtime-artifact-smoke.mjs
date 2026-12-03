@@ -319,6 +319,11 @@ try {
 		const inspector = new packagedMongoose.mongo.MongoClient(mongoUri);
 		try {
 			await inspector.connect();
+			for (const collection of ["accountemailchallenges", "accountemailissuebudgets"]) {
+				const indexes = await inspector.db().collection(collection).indexes();
+				assert.ok(indexes.some(index => index.key.expiresAt === 1 && index.expireAfterSeconds === 0),
+					`Explicit initialization must provision the ${collection} expiry index.`);
+			}
 			const snapshot = () => snapshotRetainedDatabase(inspector.db(), packagedMongoose.mongo.BSON.EJSON.serialize);
 			const retainedState = await snapshot();
 			const apiPort = await ephemeralPort();
@@ -327,6 +332,7 @@ try {
 				path.join(artifactRoot, "back-end/dist/server.js"),
 				artifactRoot,
 				cleanEnvironment({
+					ACCOUNT_MAIL_FROM: "consensus-fixture@example.invalid",
 					CAPTCHA_SECRET: "artifact-captcha-secret-0000000000000000",
 					DOTENV_CONFIG_PATH: emptyEnvironment,
 					HOST: "127.0.0.1",

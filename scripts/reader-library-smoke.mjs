@@ -296,15 +296,17 @@ try {
 		savedComparisonSlugs: ["electricity-emissions"]
 	};
 	const absent = new mongoose.Types.ObjectId().toString();
-	const userA = await api("/auth/register", {
+	await User.create([
+		{ name: "Reader A", email: "reader-a@example.test", password },
+		{ name: "Reader B", email: "reader-b@example.test", password }
+	]);
+	const userA = await api("/auth/login", {
 		method: "POST",
-		body: { name: "Reader A", email: "reader-a@example.test", password, acceptTerms: true },
-		status: 201
+		body: { email: "reader-a@example.test", password }
 	});
-	const userB = await api("/auth/register", {
+	const userB = await api("/auth/login", {
 		method: "POST",
-		body: { name: "Reader B", email: "reader-b@example.test", password, acceptTerms: true },
-		status: 201
+		body: { email: "reader-b@example.test", password }
 	});
 	const actor = await Admin.create({ name: "Fixture editor", email: "editor@example.test", password, enabled: true });
 	const editor = await api("/auth/login", { method: "POST", body: { email: "editor@example.test", password } });

@@ -249,6 +249,7 @@ jobs:
           RUNTIME_ARTIFACT_EXPECT_COMMIT: ${{ github.sha }}
           RUNTIME_ARTIFACT_MONGO_URI: mongodb://127.0.0.1:${{ job.services.mongodb.ports['27017'] }}/isthereconsensus_artifact_acceptance
         run: |
+          bash scripts/prepare-ci-mail-fixture.sh
           npm run artifact:build
           npm run artifact:verify
           npm run artifact:smoke
@@ -340,6 +341,7 @@ jobs:
           RUNTIME_ARTIFACT_MONGO_URI: mongodb://127.0.0.1:${{ job.services.mongodb.ports['27017'] }}/consensus_native_acceptance
         run: |
           set -euo pipefail
+          bash scripts/prepare-ci-mail-fixture.sh
           npm ci --include=optional --strict-allow-scripts
           npm run verify:install-scripts
           npm audit

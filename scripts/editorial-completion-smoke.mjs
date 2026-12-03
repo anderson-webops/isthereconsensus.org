@@ -229,6 +229,7 @@ try {
 	const port = await freePort();
 	const base = `http://127.0.0.1:${port}/api`;
 	api = start(process.execPath, ["back-end/dist/server.js"], {
+		ACCOUNT_MAIL_FROM: "consensus-fixture@example.invalid",
 		PATH: process.env.PATH,
 		NODE_ENV: "production",
 		HOST: "127.0.0.1",

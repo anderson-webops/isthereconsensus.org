@@ -235,6 +235,7 @@ try {
 	const backendPort = await port();
 	const base = `http://127.0.0.1:${backendPort}`;
 	const environment = {
+		ACCOUNT_MAIL_FROM: "consensus-fixture@example.invalid",
 		PATH: process.env.PATH,
 		HOST: "127.0.0.1",
 		PORT: String(backendPort),

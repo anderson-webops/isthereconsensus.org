@@ -4,6 +4,8 @@ import { seedClaims } from "../data/seedClaims.js";
 import { seedTopics } from "../data/seedTopics.js";
 import { resolveMongoConfiguration } from "../utils/mongoConfiguration.js";
 import { logError } from "../utils/safeLog.js";
+import "../models/schemas/AccountEmailChallenge.js";
+import "../models/schemas/AccountEmailIssueBudget.js";
 import "dotenv/config";
 
 export function parseSeedContentMode(value: string | undefined): "insert" | "sync" {

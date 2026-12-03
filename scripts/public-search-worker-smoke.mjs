@@ -241,6 +241,7 @@ try {
 	const backend = start(process.execPath, [
 		resolve("back-end/dist/server.js")
 	], {
+		ACCOUNT_MAIL_FROM: "consensus-fixture@example.invalid",
 		PATH: process.env.PATH,
 		NODE_ENV: "production",
 		HOST: "127.0.0.1",
