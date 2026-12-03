@@ -53,6 +53,11 @@ export const emailChangeSchema = z.object({
 	currentPassword: z.string().min(1).max(1024)
 });
 
+export const emailVerificationSchema = z.object({
+	requestId: z.string().regex(/^[0-9a-f]{24}$/),
+	code: z.string().regex(/^[\w-]{32}$/)
+});
+
 export const passwordChangeSchema = z.object({
 	currentPassword: z.string().min(1).max(1024),
 	newPassword: accountPasswordSchema

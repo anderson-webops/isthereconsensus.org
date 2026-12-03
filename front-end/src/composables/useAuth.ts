@@ -87,10 +87,18 @@ export function useAuth() {
 	}
 
 	async function register(payload: RegisterPayload) {
-		const response = await $fetch<AuthResponse>(apiUrl("/auth/register"), {
+		return $fetch<{ requestId: string; message: string }>(apiUrl("/auth/register"), {
 			method: "POST",
 			credentials: "include",
 			body: payload
+		});
+	}
+
+	async function confirmRegistration(requestId: string, code: string) {
+		const response = await $fetch<AuthResponse>(apiUrl("/auth/register/confirm"), {
+			method: "POST",
+			credentials: "include",
+			body: { requestId, code }
 		});
 		user.value = response.currentUser ?? null;
 		admin.value = response.currentAdmin ?? null;
@@ -109,10 +117,18 @@ export function useAuth() {
 	}
 
 	async function changeEmail(payload: ChangeEmailPayload) {
-		const response = await $fetch<AuthResponse>(apiUrl("/auth/email"), {
+		return $fetch<{ requestId: string; message: string }>(apiUrl("/auth/email"), {
 			method: "PATCH",
 			credentials: "include",
 			body: payload
+		});
+	}
+
+	async function confirmEmailChange(requestId: string, code: string) {
+		const response = await $fetch<AuthResponse>(apiUrl("/auth/email/confirm"), {
+			method: "POST",
+			credentials: "include",
+			body: { requestId, code }
 		});
 		user.value = response.currentUser ?? null;
 		admin.value = response.currentAdmin ?? null;
@@ -137,8 +153,10 @@ export function useAuth() {
 		refreshAuth,
 		login,
 		register,
+		confirmRegistration,
 		logout,
 		changeEmail,
+		confirmEmailChange,
 		changePassword
 	};
 }

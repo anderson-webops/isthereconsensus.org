@@ -4,22 +4,28 @@ import process from "node:process";
 import { afterEach, describe, it } from "node:test";
 import mongoose from "mongoose";
 import { listAccountActivity } from "../src/controllers/accountActivityController.js";
-import { login, registerUser } from "../src/controllers/authController.js";
+import { confirmRegistration, login, registerUser } from "../src/controllers/authController.js";
 import { requireAdmin } from "../src/middleware/auth.js";
 import { AccountActivityLog } from "../src/models/schemas/AccountActivityLog.js";
+import { AccountEmailChallenge } from "../src/models/schemas/AccountEmailChallenge.js";
 import { Admin } from "../src/models/schemas/Admin.js";
 import { User } from "../src/models/schemas/User.js";
 import { sanitizeAccountActivityMetadata } from "../src/utils/accountActivity.js";
+import { accountEmailVerification } from "../src/utils/accountEmailVerification.js";
 
 const originalCaptchaSecret = process.env.CAPTCHA_SECRET;
 const originals = {
 	accountActivityCreate: AccountActivityLog.create,
 	accountActivityFind: AccountActivityLog.find,
 	accountActivityCountDocuments: AccountActivityLog.countDocuments,
+	challengeCreate: AccountEmailChallenge.create,
+	challengeFindOneAndUpdate: AccountEmailChallenge.findOneAndUpdate,
+	mailReserve: accountEmailVerification.reserve,
+	mailSend: accountEmailVerification.send,
 	adminFindById: Admin.findById,
 	adminFindOne: Admin.findOne,
 	adminExists: Admin.exists,
-	userCreate: User.create,
+	userSave: User.prototype.save,
 	userFindOne: User.findOne,
 	userExists: User.exists
 };
@@ -86,10 +92,14 @@ afterEach(() => {
 	AccountActivityLog.create = originals.accountActivityCreate;
 	AccountActivityLog.find = originals.accountActivityFind;
 	AccountActivityLog.countDocuments = originals.accountActivityCountDocuments;
+	AccountEmailChallenge.create = originals.challengeCreate;
+	AccountEmailChallenge.findOneAndUpdate = originals.challengeFindOneAndUpdate;
+	accountEmailVerification.reserve = originals.mailReserve;
+	accountEmailVerification.send = originals.mailSend;
 	Admin.findById = originals.adminFindById;
 	Admin.findOne = originals.adminFindOne;
 	Admin.exists = originals.adminExists;
-	User.create = originals.userCreate;
+	User.prototype.save = originals.userSave;
 	User.findOne = originals.userFindOne;
 	User.exists = originals.userExists;
 });
@@ -98,10 +108,29 @@ describe("account activity logging", () => {
 	it("creates an audit row after successful public user registration", async () => {
 		delete process.env.CAPTCHA_SECRET;
 		const createdLogs: any[] = [];
-		const user = testUser("new.member@example.com");
+		const challengeId = new mongoose.Types.ObjectId();
+		let issuedChallenge: any;
+		let sentCode = "";
+		accountEmailVerification.reserve = (async () => true) as any;
+		AccountEmailChallenge.create = (async (input: any) => {
+			issuedChallenge = {
+				...input,
+				_id: challengeId,
+				createdAt: new Date()
+			};
+			return issuedChallenge;
+		}) as any;
+		AccountEmailChallenge.findOneAndUpdate = (() => ({
+			select: async () => issuedChallenge
+		})) as any;
+		accountEmailVerification.send = (async (_address: string, code: string) => {
+			sentCode = code;
+		}) as any;
 		User.exists = (async () => null) as any;
 		Admin.exists = (async () => null) as any;
-		User.create = (async () => user) as any;
+		User.prototype.save = (async function (this: any) {
+			return this;
+		}) as any;
 		AccountActivityLog.create = (async (entry: any) => {
 			createdLogs.push(entry);
 			return entry;
@@ -117,7 +146,17 @@ describe("account activity logging", () => {
 			headers: { "user-agent": "test-agent", "x-request-id": "req-register" },
 			session: {}
 		});
-		const res = await runHandler(registerUser, req, mockResponse());
+		const pending = await runHandler(registerUser, req, mockResponse());
+		assert.equal(pending.statusCode, 202);
+		assert.equal(createdLogs.length, 0);
+		assert.deepEqual(req.session, {});
+		const res = await runHandler(confirmRegistration, mockRequest({
+			body: {
+				requestId: challengeId.toString(),
+				code: sentCode
+			},
+			session: req.session
+		}), mockResponse());
 
 		assert.equal(res.statusCode, 201);
 		assert.equal(createdLogs.length, 1);

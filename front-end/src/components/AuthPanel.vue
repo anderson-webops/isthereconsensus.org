@@ -21,7 +21,19 @@ const props = withDefaults(
 const config = useRuntimeConfig();
 const captchaRequired = computed(() => !!config.public.captchaSiteKey);
 
-const { currentAccount, isLoggedIn, role, ready, login, register, logout, changeEmail, changePassword } = useAuth();
+const {
+	currentAccount,
+	isLoggedIn,
+	role,
+	ready,
+	login,
+	register,
+	confirmRegistration,
+	logout,
+	changeEmail,
+	confirmEmailChange,
+	changePassword
+} = useAuth();
 
 const mode = ref<"login" | "register">("login");
 const loginEmail = ref("");
@@ -33,9 +45,13 @@ const registerEmail = ref("");
 const registerPassword = ref("");
 const registerCaptcha = ref("");
 const acceptedTerms = ref(false);
+const registerRequestId = ref("");
+const registerCode = ref("");
 
 const emailUpdate = ref("");
 const emailCurrentPassword = ref("");
+const emailRequestId = ref("");
+const emailCode = ref("");
 const currentPassword = ref("");
 const newPassword = ref("");
 
@@ -84,14 +100,15 @@ async function handleRegister() {
 	}
 	busy.value = true;
 	try {
-		await register({
+		const pending = await register({
 			name: registerName.value.trim(),
 			email: registerEmail.value.trim(),
 			password: registerPassword.value,
 			captchaToken: registerCaptcha.value,
 			acceptTerms: acceptedTerms.value
 		});
-		authSuccess.value = "Account created. You are now signed in.";
+		registerRequestId.value = pending.requestId;
+		authSuccess.value = "Check your email for a verification code.";
 		registerPassword.value = "";
 		acceptedTerms.value = false;
 	}
@@ -101,6 +118,31 @@ async function handleRegister() {
 	finally {
 		busy.value = false;
 	}
+}
+
+async function handleConfirmRegistration() {
+	authError.value = "";
+	busy.value = true;
+	try {
+		await confirmRegistration(registerRequestId.value, registerCode.value.trim());
+		authSuccess.value = "Account created.";
+		registerRequestId.value = "";
+		registerCode.value = "";
+		acceptedTerms.value = false;
+	}
+	catch {
+		authError.value = "Unable to verify that code. Check it and try again.";
+	}
+	finally {
+		busy.value = false;
+	}
+}
+
+function restartRegistrationVerification() {
+	registerRequestId.value = "";
+	registerCode.value = "";
+	authError.value = "";
+	authSuccess.value = "";
 }
 
 async function handleLogout() {
@@ -124,12 +166,12 @@ async function handleChangeEmail() {
 	accountError.value = "";
 	busy.value = true;
 	try {
-		await changeEmail({
+		const pending = await changeEmail({
 			email: emailUpdate.value.trim(),
 			currentPassword: emailCurrentPassword.value
 		});
-		accountMessage.value = "Email updated.";
-		emailUpdate.value = "";
+		emailRequestId.value = pending.requestId;
+		accountMessage.value = "Check the new address for a verification code.";
 		emailCurrentPassword.value = "";
 	}
 	catch {
@@ -138,6 +180,32 @@ async function handleChangeEmail() {
 	finally {
 		busy.value = false;
 	}
+}
+
+async function handleConfirmEmailChange() {
+	accountMessage.value = "";
+	accountError.value = "";
+	busy.value = true;
+	try {
+		await confirmEmailChange(emailRequestId.value, emailCode.value.trim());
+		accountMessage.value = "Email updated.";
+		emailRequestId.value = "";
+		emailCode.value = "";
+		emailUpdate.value = "";
+	}
+	catch {
+		accountError.value = "Unable to verify that code. Check it and try again.";
+	}
+	finally {
+		busy.value = false;
+	}
+}
+
+function restartEmailVerification() {
+	emailRequestId.value = "";
+	emailCode.value = "";
+	accountError.value = "";
+	accountMessage.value = "";
 }
 
 async function handleChangePassword() {
@@ -202,7 +270,7 @@ async function handleChangePassword() {
 					</div>
 				</div>
 				<div class="account-details__body">
-					<form class="account-form setting-card" @submit.prevent="handleChangeEmail">
+					<form v-if="!emailRequestId" class="account-form setting-card" @submit.prevent="handleChangeEmail">
 						<div class="setting-card__intro">
 							<h3>Email</h3>
 							<p>Change the address used for sign-in and account notices.</p>
@@ -242,6 +310,27 @@ async function handleChangePassword() {
 								</button>
 							</div>
 						</div>
+					</form>
+					<form v-else class="account-form setting-card" @submit.prevent="handleConfirmEmailChange">
+						<label class="field-label" for="email-verification-code">Email verification code</label>
+						<input
+							id="email-verification-code"
+							v-model="emailCode"
+							autocomplete="one-time-code"
+							maxlength="32"
+							required
+						/>
+						<button class="button button--primary" type="submit" :disabled="busy || !emailCode">
+							Verify email
+						</button>
+						<button
+							class="button button--ghost"
+							type="button"
+							:disabled="busy"
+							@click="restartEmailVerification"
+						>
+							Request a new code
+						</button>
 					</form>
 
 					<form class="account-form setting-card" @submit.prevent="handleChangePassword">
@@ -330,7 +419,7 @@ async function handleChangePassword() {
 				</button>
 			</form>
 
-			<form v-else class="auth-form" @submit.prevent="handleRegister">
+			<form v-else-if="!registerRequestId" class="auth-form" @submit.prevent="handleRegister">
 				<label class="field-label" for="register-name">Name</label>
 				<input
 					id="register-name"
@@ -378,6 +467,27 @@ async function handleChangePassword() {
 				<p class="muted">
 					Admin accounts are managed separately.
 				</p>
+			</form>
+			<form v-else class="auth-form" @submit.prevent="handleConfirmRegistration">
+				<label class="field-label" for="register-verification-code">Email verification code</label>
+				<input
+					id="register-verification-code"
+					v-model="registerCode"
+					autocomplete="one-time-code"
+					maxlength="32"
+					required
+				/>
+				<button class="button button--primary" type="submit" :disabled="busy || !registerCode">
+					Verify email
+				</button>
+				<button
+					class="button button--ghost"
+					type="button"
+					:disabled="busy"
+					@click="restartRegistrationVerification"
+				>
+					Request a new code
+				</button>
 			</form>
 
 			<p v-if="authSuccess" class="success">

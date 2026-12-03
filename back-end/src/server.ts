@@ -47,6 +47,8 @@ import {
 	rankRelatedClaimSlugs
 } from "./data/atlasCollections.js";
 import { optionalAuth, requireAdmin, requireAuth, requireEditorial } from "./middleware/auth.js";
+import { AccountEmailChallenge } from "./models/schemas/AccountEmailChallenge.js";
+import { AccountEmailIssueBudget } from "./models/schemas/AccountEmailIssueBudget.js";
 import { Claim } from "./models/schemas/Claim.js";
 import { ClaimRevision } from "./models/schemas/ClaimRevision.js";
 import { CLAIM_SOURCE_TITLE_MAX_LENGTH, ClaimSource } from "./models/schemas/ClaimSource.js";
@@ -65,6 +67,7 @@ import { createReaderLibraryRouter } from "./routes/readerLibraryRoutes.js";
 import { createReviewPriorityRouter } from "./routes/reviewPriorityRoutes.js";
 import { buildSetupStatus } from "./setup/buildSetupStatus.js";
 import { recordAccountActivity } from "./utils/accountActivity.js";
+import { assertAccountEmailDeliveryReady } from "./utils/accountEmailVerification.js";
 import {
 	normalizeHttpOrigin,
 	normalizeHttpUrl,
@@ -195,6 +198,7 @@ async function main() {
 	);
 
 	const SESSION_SECRET = validatedSessionSecret(isProd, diagnosticsEnabled, internalDiagnosticsKey);
+	await assertAccountEmailDeliveryReady(isProd);
 
 	app.use(express.json({
 		inflate: false,
@@ -336,6 +340,10 @@ async function main() {
 		serverSelectionTimeoutMS: 10_000,
 		connectTimeoutMS: 10_000
 	});
+	await Promise.all([
+		AccountEmailChallenge.init(),
+		AccountEmailIssueBudget.init()
+	]);
 	console.log(`Connected to MongoDB using ${mongoSource} configuration.`);
 	const c = mongoose.connection;
 

@@ -8,6 +8,11 @@ export function passwordPlugin<T extends Document & { password: string }>(
 	schema.pre("save", async function (this: HydratedDocument<T>) {
 		if (!this.isModified("password")) return;
 
+		if (this.$locals.verifiedEmailPasswordHash === this.password) {
+			this.$locals.verifiedEmailPasswordHash = undefined;
+			return;
+		}
+
 		this.password = await argon2.hash(this.password);
 	});
 
