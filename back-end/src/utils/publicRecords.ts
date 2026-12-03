@@ -191,6 +191,7 @@ export function toEditorialClaim(value: unknown) {
 	const {
 		reviewedBy: _reviewedBy,
 		maintenance: _maintenance,
+		sourceRevision: _sourceRevision,
 		sources,
 		...claimFields
 	} = claim;

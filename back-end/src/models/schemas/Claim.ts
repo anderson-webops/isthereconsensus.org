@@ -246,6 +246,7 @@ export interface IClaim {
 	independenceSummary?: string;
 	lastRetractionCheckAt?: Date;
 	changeLog: IClaimChangeLogEntry[];
+	sourceRevision: number;
 	readerUpdates?: IReaderUpdate[];
 	lastReviewedAt?: Date;
 	reviewDateBasis?: ReviewDateBasis;
@@ -994,6 +995,12 @@ const claimSchema: Schema<IClaim> = new Schema(
 			select: false
 		},
 		publishedAt: { type: Date },
+		sourceRevision: {
+			type: Number,
+			required: true,
+			default: 0,
+			min: 0
+		},
 		reviewedBy: { type: Schema.Types.ObjectId }
 	},
 	{ timestamps: true, optimisticConcurrency: true }

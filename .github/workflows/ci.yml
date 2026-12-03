@@ -254,12 +254,13 @@ jobs:
           npm run artifact:smoke
           npm audit --prefix .runtime-artifact/back-end --omit=dev
 
-      - name: Reader library persistence and browser checks
+      - name: Reader content browser checks
         env:
           READER_SMOKE_MONGO_PORT: ${{ job.services.mongodb.ports['27017'] }}
-        run: |
-          node scripts/content-first-smoke.mjs
-          node scripts/reader-library-smoke.mjs
+        run: node scripts/content-first-smoke.mjs
+
+      - name: Reader library persistence and browser checks
+        run: node scripts/reader-library-smoke.mjs --docker
 
       - name: Explicit owner-approved content release rehearsal
         run: node scripts/editorial-audit-smoke.mjs --docker

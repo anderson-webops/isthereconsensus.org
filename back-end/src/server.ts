@@ -1,4 +1,4 @@
-import type { QueryFilter } from "mongoose";
+import type { ClientSession, QueryFilter } from "mongoose";
 import type {
 	ClaimConsensusBand,
 	ClaimStatus,
@@ -74,6 +74,7 @@ import { verifyCaptcha } from "./utils/captcha.js";
 import { normalizeCitationStatusSources } from "./utils/citationStatusSources.js";
 import { buildClaimCitationBundle } from "./utils/claimCitations.js";
 import { ClaimNarrativeValidationError, normalizeClaimNarratives } from "./utils/claimNarratives.js";
+import { ClaimSourceMutationError, invalidateEvidenceLandscapeApproval, mutateClaimSources } from "./utils/claimSourceMutation.js";
 import { claimWorkflowTransitionAllowed } from "./utils/claimWorkflow.js";
 import { getActorFromRequest } from "./utils/community.js";
 import { canReadDiagnostics } from "./utils/diagnostics.js";
@@ -469,15 +470,22 @@ async function main() {
 		return false;
 	}
 
-	function invalidateEvidenceLandscapeApproval(claim: Pick<IClaim, "evidenceLandscape">) {
-		const workflow = claim.evidenceLandscape.workflow;
-		workflow.status = workflow.status === "changes_requested"
-			? "changes_requested"
-			: "draft";
-		workflow.reviewedById = undefined;
-		workflow.approvedById = undefined;
-		workflow.publishedAt = undefined;
-		claim.evidenceLandscape.publicFlags.showEvidenceLandscape = false;
+	function allowedClaimMutationStatuses(req: express.Request): ClaimStatus[] {
+		return req.currentAdmin
+			? ["draft", "needs_update"]
+			: ["draft"];
+	}
+
+	function respondToClaimSourceMutationError(res: express.Response, error: unknown) {
+		if (error instanceof ClaimSourceMutationError) {
+			res.status(error.status).json({ error: error.message });
+			return true;
+		}
+		if (error instanceof mongoose.Error.VersionError) {
+			res.status(409).json({ error: "Claim or source changed. Please reload." });
+			return true;
+		}
+		return false;
 	}
 
 	function normalizeAskKind(value: unknown) {
@@ -1218,8 +1226,8 @@ async function main() {
 			: null;
 	}
 
-	async function loadClaimSources(claimId: mongoose.Types.ObjectId) {
-		return ClaimSource.find({ claim: claimId }).sort({ order: 1, createdAt: 1 }).lean();
+	async function loadClaimSources(claimId: mongoose.Types.ObjectId, session?: ClientSession) {
+		return ClaimSource.find({ claim: claimId }).sort({ order: 1, createdAt: 1 }).session(session ?? null).lean();
 	}
 
 	function publicClaimSourceCountsFor(
@@ -1380,11 +1388,11 @@ async function main() {
 		toStatus?: string;
 		notes?: string;
 		changedFields?: string[];
-	}) {
-		const claim = await Claim.findById(params.claimId).lean();
+	}, session?: ClientSession) {
+		const claim = await Claim.findById(params.claimId).session(session ?? null).lean();
 		if (!claim) return null;
-		const sources = await loadClaimSources(params.claimId);
-		return EvidenceLandscapeReview.create({
+		const sources = await loadClaimSources(params.claimId, session);
+		return new EvidenceLandscapeReview({
 			claimId: params.claimId,
 			action: params.action,
 			fromStatus: params.fromStatus ?? "",
@@ -1400,7 +1408,7 @@ async function main() {
 					evidenceProfile: source.evidenceProfile
 				}))
 			}
-		});
+		}).save({ session });
 	}
 
 	function evidenceLandscapeCadenceMonths(landscape: IClaimEvidenceLandscape) {
@@ -3393,41 +3401,42 @@ async function main() {
 				return res.status(400).json({ error: "Invalid source id." });
 			}
 
-			const source = await ClaimSource.findById(sourceId);
-			if (!source) return res.status(404).json({ error: "Source not found." });
-			const claim = await Claim.findById(source.claim);
-			if (!claim) return res.status(404).json({ error: "Claim not found." });
-			if (!requireClaimMutationAccess(req, res, claim)) return;
-
+			const existing = await ClaimSource.findById(sourceId).select("claim").lean();
+			if (!existing) return res.status(404).json({ error: "Source not found." });
 			const actor = currentActor(req);
-			const fromStatus = claim.evidenceLandscape.workflow.status;
-			source.evidenceProfile = normalizeSourceEvidenceProfile(req.body, source.evidenceProfile);
-			source.evidenceProfile.reviewer.codedById = new mongoose.Types.ObjectId(actor.id);
-			source.evidenceProfile.reviewer.codedAt = new Date();
-			source.evidenceProfile.reviewer.reviewedById = undefined;
-			source.evidenceProfile.reviewer.reviewedAt = undefined;
-			await source.save();
-
-			invalidateEvidenceLandscapeApproval(claim);
-			await claim.save();
-
-			await createEvidenceLandscapeReviewEvent({
-				claimId: claim._id,
-				action: "source_coding_updated",
-				actorId: actor.id,
-				actorModel: actor.model,
-				fromStatus,
-				toStatus: claim.evidenceLandscape.workflow.status,
-				changedFields: Object.keys(typeof req.body === "object" && req.body
-					? req.body
-					: {})
-			});
+			const editedSource = await mutateClaimSources(
+				existing.claim as mongoose.Types.ObjectId,
+				allowedClaimMutationStatuses(req),
+				async (claim, session, fromStatus) => {
+					const source = await ClaimSource.findOne({ _id: sourceId, claim: claim._id }).session(session);
+					if (!source) throw new ClaimSourceMutationError(404, "Source not found.");
+					source.evidenceProfile = normalizeSourceEvidenceProfile(req.body, source.evidenceProfile);
+					source.evidenceProfile.reviewer.codedById = new mongoose.Types.ObjectId(actor.id);
+					source.evidenceProfile.reviewer.codedAt = new Date();
+					source.evidenceProfile.reviewer.reviewedById = undefined;
+					source.evidenceProfile.reviewer.reviewedAt = undefined;
+					await source.save({ session });
+					await createEvidenceLandscapeReviewEvent({
+						claimId: claim._id,
+						action: "source_coding_updated",
+						actorId: actor.id,
+						actorModel: actor.model,
+						fromStatus,
+						toStatus: claim.evidenceLandscape.workflow.status,
+						changedFields: Object.keys(typeof req.body === "object" && req.body
+							? req.body
+							: {})
+					}, session);
+					return source;
+				}
+			);
 
 			return res.json({
-				source: toEditorialClaimSource(source.toObject())
+				source: toEditorialClaimSource(editedSource.toObject())
 			});
 		}
 		catch (error) {
+			if (respondToClaimSourceMutationError(res, error)) return;
 			logError("API request failed", error);
 			return res.status(500).json({ error: "Failed to update source evidence profile." });
 		}
@@ -3735,29 +3744,31 @@ async function main() {
 				});
 			}
 
-			const source = await ClaimSource.create({
-				claim: claim._id,
-				kind: normalizeClaimSourceKind(req.body?.kind),
-				title: sourceTitle,
-				publisher: normalizeText(req.body?.publisher, 160),
-				year: req.body?.year
-					? normalizeInteger(req.body?.year, 0, 9999, new Date().getUTCFullYear())
-					: undefined,
-				url: sourceUrl,
-				doi: normalizeText(req.body?.doi, 200),
-				pmid: normalizeText(req.body?.pmid, 40),
-				pmcid: normalizeText(req.body?.pmcid, 40),
-				isAnchor: normalizeBoolean(req.body?.isAnchor),
-				appraisal: normalizeSourceAppraisal(req.body?.appraisal),
-				citationStatus: normalizeCitationStatus(req.body?.citationStatus),
-				citationCheckedAt: normalizeDate(req.body?.citationCheckedAt),
-				statusSources,
-				stance: normalizeClaimSourceStance(req.body?.stance),
-				note: normalizeText(req.body?.note, 1000),
-				order: normalizeInteger(req.body?.order, 0, 999, 0)
+			const source = await mutateClaimSources(claim._id, allowedClaimMutationStatuses(req), async (currentClaim, session) => {
+				const created = new ClaimSource({
+					claim: currentClaim._id,
+					kind: normalizeClaimSourceKind(req.body?.kind),
+					title: sourceTitle,
+					publisher: normalizeText(req.body?.publisher, 160),
+					year: req.body?.year
+						? normalizeInteger(req.body?.year, 0, 9999, new Date().getUTCFullYear())
+						: undefined,
+					url: sourceUrl,
+					doi: normalizeText(req.body?.doi, 200),
+					pmid: normalizeText(req.body?.pmid, 40),
+					pmcid: normalizeText(req.body?.pmcid, 40),
+					isAnchor: normalizeBoolean(req.body?.isAnchor),
+					appraisal: normalizeSourceAppraisal(req.body?.appraisal),
+					citationStatus: normalizeCitationStatus(req.body?.citationStatus),
+					citationCheckedAt: normalizeDate(req.body?.citationCheckedAt),
+					statusSources,
+					stance: normalizeClaimSourceStance(req.body?.stance),
+					note: normalizeText(req.body?.note, 1000),
+					order: normalizeInteger(req.body?.order, 0, 999, 0)
+				});
+				await created.save({ session });
+				return created;
 			});
-			invalidateEvidenceLandscapeApproval(claim);
-			await claim.save();
 
 			const actor = currentActor(req);
 			await createClaimRevision({
@@ -3772,6 +3783,7 @@ async function main() {
 			});
 		}
 		catch (error) {
+			if (respondToClaimSourceMutationError(res, error)) return;
 			logError("API request failed", error);
 			return res.status(500).json({ error: "Failed to add source." });
 		}
@@ -3844,21 +3856,24 @@ async function main() {
 				return res.status(400).json({ error: "Invalid source id." });
 			}
 
-			const source = await ClaimSource.findOne({ _id: sourceId, claim: claimId });
-			if (!source) return res.status(404).json({ error: "Source not found." });
+			const initialSource = await ClaimSource.findOne({ _id: sourceId, claim: claimId }).select("_id").lean();
+			if (!initialSource) return res.status(404).json({ error: "Source not found." });
 			const claim = await Claim.findById(claimId);
 			if (!claim) return res.status(404).json({ error: "Claim not found." });
 			if (!requireClaimMutationAccess(req, res, claim)) return;
 
-			const identificationError = applySourceIdentification(source, req.body);
-			if (identificationError !== undefined) return res.status(400).json({ error: identificationError });
-			const appraisalError = applySourceAppraisal(source, req.body);
-			if (appraisalError !== undefined) return res.status(400).json({ error: appraisalError });
-			source.evidenceProfile.reviewer.reviewedById = undefined;
-			source.evidenceProfile.reviewer.reviewedAt = undefined;
-			await source.save();
-			invalidateEvidenceLandscapeApproval(claim);
-			await claim.save();
+			const source = await mutateClaimSources(claim._id, allowedClaimMutationStatuses(req), async (currentClaim, session) => {
+				const currentSource = await ClaimSource.findOne({ _id: sourceId, claim: currentClaim._id }).session(session);
+				if (!currentSource) throw new ClaimSourceMutationError(404, "Source not found.");
+				const identificationError = applySourceIdentification(currentSource, req.body);
+				if (identificationError !== undefined) throw new ClaimSourceMutationError(400, identificationError);
+				const appraisalError = applySourceAppraisal(currentSource, req.body);
+				if (appraisalError !== undefined) throw new ClaimSourceMutationError(400, appraisalError);
+				currentSource.evidenceProfile.reviewer.reviewedById = undefined;
+				currentSource.evidenceProfile.reviewer.reviewedAt = undefined;
+				await currentSource.save({ session });
+				return currentSource;
+			});
 
 			const actor = currentActor(req);
 			await createClaimRevision({
@@ -3873,6 +3888,7 @@ async function main() {
 			});
 		}
 		catch (error) {
+			if (respondToClaimSourceMutationError(res, error)) return;
 			logError("API request failed", error);
 			return res.status(500).json({ error: "Failed to update source." });
 		}
@@ -3893,10 +3909,11 @@ async function main() {
 			const claim = await Claim.findById(claimId);
 			if (!claim) return res.status(404).json({ error: "Claim not found." });
 			if (!requireClaimMutationAccess(req, res, claim)) return;
-			const source = await ClaimSource.findOneAndDelete({ _id: sourceId, claim: claimId });
-			if (!source) return res.status(404).json({ error: "Source not found." });
-			invalidateEvidenceLandscapeApproval(claim);
-			await claim.save();
+			await mutateClaimSources(claim._id, allowedClaimMutationStatuses(req), async (currentClaim, session) => {
+				const source = await ClaimSource.findOneAndDelete({ _id: sourceId, claim: currentClaim._id }).session(session);
+				if (!source) throw new ClaimSourceMutationError(404, "Source not found.");
+				return source;
+			});
 
 			const actor = currentActor(req);
 			await createClaimRevision({
@@ -3909,6 +3926,7 @@ async function main() {
 			return res.sendStatus(204);
 		}
 		catch (error) {
+			if (respondToClaimSourceMutationError(res, error)) return;
 			logError("API request failed", error);
 			return res.status(500).json({ error: "Failed to remove source." });
 		}
