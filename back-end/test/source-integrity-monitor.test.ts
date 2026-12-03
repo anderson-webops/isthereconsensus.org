@@ -138,6 +138,20 @@ it("applies only to the reloaded source identity and records audit application",
 		updatedAt: fixture.source.updatedAt
 	});
 	assert.equal(fixture.audits[0]?.applied, false);
+	const persisted = fixture.sourceUpdates[0]?.update as { $set: Record<string, unknown> };
+	assert.equal(persisted.$set.citationStatus, undefined);
+	assert.equal(persisted.$set.statusSources, undefined);
+	assert.deepEqual(persisted.$set["integrityMonitoring.crossref"], {
+		doi: fixture.source.doi,
+		attemptedAt: now,
+		retryAt: new Date(now.getTime() + 30 * 86400000),
+		outcome: "corrected",
+		checkedAt: now,
+		notice: {
+			kinds: ["corrected"],
+			links: ["https://publisher.example/notice"]
+		}
+	});
 	assert.deepEqual(fixture.auditUpdates, [
 		{
 			$set: { applied: true }
@@ -240,7 +254,19 @@ it("does not advance checked time when the provider has no indexed record", asyn
 
 it("leaves capacity failures for review without losing existing notices", async (context) => {
 	const fixture = monitorFixture(context);
-	fixture.source.statusSources = Array.from({ length: 200 }, (_value, index) => `https://publisher.example/previous-${index}`);
+	const links = Array.from({ length: 200 }, (_value, index) => `https://publisher.example/previous-${index}`);
+	fixture.source.integrityMonitoring = {
+		crossref: {
+			doi: fixture.source.doi,
+			attemptedAt: new Date(0),
+			retryAt: new Date(0),
+			outcome: "corrected",
+			notice: {
+				kinds: ["corrected"],
+				links
+			}
+		}
+	};
 	const summary = await run(true);
 	assert.equal(summary.errors, 1);
 	assert.equal(summary.changed, 0);
@@ -251,7 +277,8 @@ it("leaves capacity failures for review without losing existing notices", async 
 			$set: { applied: false }
 		}
 	]);
-	assert.equal(fixture.source.statusSources.length, 200);
+	const persisted = fixture.sourceUpdates[0]?.update as { $set: Record<string, { notice?: { links: string[] } }> };
+	assert.deepEqual(persisted.$set["integrityMonitoring.crossref"]?.notice?.links, links);
 });
 
 it("closes its client when the bounded batch deadline is reached", async (context) => {

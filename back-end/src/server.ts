@@ -53,7 +53,7 @@ import { CLAIM_SOURCE_TITLE_MAX_LENGTH, ClaimSource } from "./models/schemas/Cla
 import { EvidenceLandscapeReview } from "./models/schemas/EvidenceLandscapeReview.js";
 import { ExpertApplication } from "./models/schemas/ExpertApplication.js";
 import { Question } from "./models/schemas/Question.js";
-import { QuestionFlag } from "./models/schemas/QuestionFlag.js";
+import { QuestionFlag, submitQuestionFlag } from "./models/schemas/QuestionFlag.js";
 import { SourceIntegrityCheck } from "./models/schemas/SourceIntegrityCheck.js";
 import { Topic } from "./models/schemas/Topic.js";
 import { TopicSentimentVote } from "./models/schemas/TopicSentimentVote.js";
@@ -114,6 +114,7 @@ import {
 	toReporterQuestionFlag
 } from "./utils/publicRecords.js";
 import { createPublicClaimSearch, PublicSearchStateUnavailableError } from "./utils/publicSearchWorker.js";
+import { linkRoutableQuestion, questionCanBeRouted } from "./utils/questionRouting.js";
 import { planReaderPublication } from "./utils/readerUpdates.js";
 import { classifyPublicRequestError } from "./utils/requestErrors.js";
 import {
@@ -2477,30 +2478,19 @@ async function main() {
 			}
 
 			const actor = currentActor(req);
-			const flagIdentity = {
+			if (question.status === "archived") {
+				return res.status(409).json({ error: "Archived questions cannot be flagged." });
+			}
+			const { flag, created } = await submitQuestionFlag({
 				question: question._id,
-				reporter: actor.id,
+				reporter: new mongoose.Types.ObjectId(actor.id),
 				reporterModel: actor.model
-			};
-			const upsertResult = await QuestionFlag.updateOne(
-				flagIdentity,
-				{
-					$set: {
-						reporterName: actor.name,
-						reason,
-						note,
-						status: "open",
-						reviewNote: "",
-						reviewedBy: undefined,
-						reviewedAt: undefined
-					},
-					$setOnInsert: flagIdentity
-				},
-				{ upsert: true }
-			);
-			const flag = await QuestionFlag.findOne(flagIdentity).lean();
+			}, { reporterName: actor.name, reason, note });
+			if (flag?.status !== "open") {
+				return res.status(409).json({ error: "This flag has already been reviewed." });
+			}
 
-			if (actor.model === "User" && upsertResult.upsertedCount === 1) {
+			if (actor.model === "User" && created) {
 				await User.findByIdAndUpdate(actor.id, {
 					$inc: { trustScore: 1 }
 				});
@@ -3984,19 +3974,22 @@ async function main() {
 			]);
 			if (!question) return res.status(404).json({ error: "Question not found." });
 			if (!claim) return res.status(404).json({ error: "Claim not found." });
+			if (!questionCanBeRouted(question)) {
+				return res.status(409).json({ error: "This question is not available for editorial routing." });
+			}
 			if (claim.status === "archived") {
 				return res.status(422).json({ error: "Archived claims cannot receive new question links." });
 			}
-			if (question.topic.toString() !== claim.topic.toString()) {
+			const topicId = question.topic.toString();
+			if (topicId !== claim.topic.toString()) {
 				return res.status(400).json({ error: "Claim must belong to the same topic as the question." });
 			}
 
 			const actor = currentActor(req);
-			question.claim = claim._id;
-			question.routingStatus = "linked";
-			question.linkedBy = new mongoose.Types.ObjectId(actor.id);
-			question.linkedAt = new Date();
-			await question.save();
+			const linked = await linkRoutableQuestion(question._id, topicId, claim._id, new mongoose.Types.ObjectId(actor.id));
+			if (!linked) {
+				return res.status(409).json({ error: "Question routing changed. Please reload." });
+			}
 
 			const populated = await Question.findById(question._id).populate("topic").populate("claim").lean();
 			return res.json({
@@ -4022,6 +4015,9 @@ async function main() {
 
 			const question = await Question.findById(questionId).populate("topic");
 			if (!question) return res.status(404).json({ error: "Question not found." });
+			if (!questionCanBeRouted(question)) {
+				return res.status(409).json({ error: "This question is not available for editorial routing." });
+			}
 			const topic = question.topic as { _id: mongoose.Types.ObjectId; slug: string; title: string };
 			const title = normalizeText(req.body?.title, 220) || question.title;
 			const slug = slugify(normalizeText(req.body?.slug, 220) || title);
@@ -4042,11 +4038,11 @@ async function main() {
 			});
 
 			const actor = currentActor(req);
-			question.claim = claim._id;
-			question.routingStatus = "linked";
-			question.linkedBy = new mongoose.Types.ObjectId(actor.id);
-			question.linkedAt = new Date();
-			await question.save();
+			const linked = await linkRoutableQuestion(question._id, topic._id, claim._id, new mongoose.Types.ObjectId(actor.id));
+			if (!linked) {
+				await Claim.deleteOne({ _id: claim._id, status: "draft" });
+				return res.status(409).json({ error: "Question routing changed. Please reload." });
+			}
 
 			await createClaimRevision({
 				claimId: claim._id,

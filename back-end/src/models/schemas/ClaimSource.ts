@@ -24,6 +24,8 @@ export type ClaimSourceKind
 export type ClaimSourceStance = "supports" | "context" | "debate";
 export type ClaimSourceAppraisal = "high" | "moderate" | "low" | "not_appraised";
 export type ClaimSourceCitationStatus = "current" | "corrected" | "retracted" | "expression_of_concern";
+export const providerNoticeKinds = ["corrected", "retracted", "expression_of_concern"] as const;
+export type ProviderNoticeKind = (typeof providerNoticeKinds)[number];
 export type ClaimSourceEvidencePosition = (typeof EVIDENCE_SOURCE_POSITION_BUCKETS)[number];
 export type ClaimSourceEvidenceTier = (typeof EVIDENCE_TIERS)[number];
 export type ClaimSourceStudyDesign = (typeof EVIDENCE_STUDY_DESIGNS)[number];
@@ -98,6 +100,7 @@ export interface IntegrityProviderProgress {
 	checkedAt?: Date;
 	outcome: string;
 	retryAt: Date;
+	notice?: { kinds: ProviderNoticeKind[]; links: string[] };
 }
 
 export interface IClaimSource {
@@ -388,7 +391,21 @@ const integrityProgressSchema = new Schema<IntegrityProviderProgress>({
 	attemptedAt: { type: Date, required: true },
 	checkedAt: { type: Date },
 	outcome: { type: String, required: true },
-	retryAt: { type: Date, required: true }
+	retryAt: { type: Date, required: true },
+	notice: {
+		type: new Schema({
+			kinds: {
+				type: [String],
+				enum: providerNoticeKinds,
+				required: true
+			},
+			links: {
+				type: [String],
+				required: true
+			}
+		}, { _id: false }),
+		default: undefined
+	}
 }, { _id: false });
 
 const claimSourceSchema: Schema<IClaimSource> = new Schema(

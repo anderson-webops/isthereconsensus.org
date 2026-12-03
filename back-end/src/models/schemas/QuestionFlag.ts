@@ -12,6 +12,8 @@ export interface IQuestionFlag {
 	reviewNote?: string;
 	reviewedBy?: mongoose.Types.ObjectId;
 	reviewedAt?: Date;
+	createdAt?: Date;
+	updatedAt?: Date;
 }
 
 const questionFlagSchema: Schema<IQuestionFlag> = new Schema(
@@ -73,3 +75,29 @@ const questionFlagSchema: Schema<IQuestionFlag> = new Schema(
 questionFlagSchema.index({ question: 1, reporter: 1, reporterModel: 1 }, { unique: true });
 
 export const QuestionFlag: Model<IQuestionFlag> = mongoose.model<IQuestionFlag>("QuestionFlag", questionFlagSchema);
+
+export async function submitQuestionFlag(
+	identity: Pick<IQuestionFlag, "question" | "reporter" | "reporterModel">,
+	submission: Pick<IQuestionFlag, "reporterName" | "reason" | "note">
+) {
+	const submittedAt = new Date();
+	const result = await QuestionFlag.findOneAndUpdate(
+		identity,
+		{
+			$setOnInsert: {
+				...submission,
+				status: "open",
+				createdAt: submittedAt,
+				updatedAt: submittedAt
+			}
+		},
+		{
+			upsert: true,
+			returnDocument: "after",
+			includeResultMetadata: true,
+			runValidators: true,
+			timestamps: false
+		}
+	);
+	return { flag: result.value?.toObject() ?? null, created: result.lastErrorObject?.updatedExisting === false };
+}
