@@ -159,9 +159,14 @@ export async function checkSourceIntegrity({
 	const afterAbsent = await ClaimSource.findById(absent._id).select("+integrityMonitoring").lean();
 	assert.equal(afterAbsent.citationCheckedAt.toISOString(), beforeEurope.citationCheckedAt.toISOString());
 	assert.equal(afterAbsent.integrityMonitoring.europepmc.checkedAt, undefined);
-	const afterFlag = await ClaimSource.findById(flagged._id).lean();
-	assert.equal(afterFlag.citationStatus, "retracted");
-	assert.equal(afterFlag.evidenceProfile.publicationIntegrity.expressionOfConcern, true);
+	const afterFlag = await ClaimSource.findById(flagged._id).select("+integrityMonitoring").lean();
+	assert.equal(afterFlag.citationStatus, flagged.citationStatus);
+	assert.deepEqual(afterFlag.statusSources, [...flagged.statusSources]);
+	assert.equal(
+		afterFlag.evidenceProfile.publicationIntegrity.expressionOfConcern,
+		flagged.evidenceProfile.publicationIntegrity.expressionOfConcern
+	);
+	assert.deepEqual(afterFlag.integrityMonitoring.europepmc.notice.kinds, ["expression_of_concern", "retracted"]);
 	assert.equal(afterFlag.evidenceProfile.publicationIntegrity.integrityNotes, "Preserved editorial assessment.");
 	assert.deepEqual(
 		await Claim.findById(claim._id).lean(),
@@ -212,10 +217,11 @@ export async function checkSourceIntegrity({
 	assert.equal(recovered.entry.observation.outcome, "no_registered_update");
 	await recoveredClient.close();
 	// Repeating successful observations must not reopen a handled notice, while a
-	// newly linked notice does. Audit expiry must not erase the persistent warning.
+	// newly linked notice does. Audit expiry must not erase the retained notice.
 	const detail = (await api(`/admin/review-priority/${claim._id}`, { cookie: adminCookie })).data;
 	const notice = detail.sources.find((item) => item._id === String(flagged._id));
 	assert.ok(notice);
+	assert.equal(notice.addressed, false);
 	await api(`/admin/review-priority/${claim._id}/sources/${flagged._id}`, {
 		method: "PATCH",
 		cookie: adminCookie,
@@ -227,7 +233,9 @@ export async function checkSourceIntegrity({
 		}
 	});
 	await SourceIntegrityCheck.deleteMany({ source: flagged._id });
-	assert.equal((await ClaimSource.findById(flagged._id).lean()).citationStatus, "retracted");
+	const retained = await ClaimSource.findById(flagged._id).select("+integrityMonitoring").lean();
+	assert.equal(retained.citationStatus, flagged.citationStatus);
+	assert.deepEqual(retained.integrityMonitoring.europepmc.notice, afterFlag.integrityMonitoring.europepmc.notice);
 	now += 31 * 86400000;
 	await runSourceIntegrityMonitor({
 		...options,
@@ -265,7 +273,7 @@ export async function checkSourceIntegrity({
 	assert.equal(repeated.addressed, true);
 	await ClaimSource.updateOne(
 		{ _id: flagged._id },
-		{ $addToSet: { statusSources: "https://europepmc.org/article/MED/126" } }
+		{ $addToSet: { "integrityMonitoring.europepmc.notice.links": "https://europepmc.org/article/MED/126" } }
 	);
 	const changed = (await api(`/admin/review-priority/${claim._id}`, { cookie: adminCookie })).data.sources.find(
 		(item) => item._id === String(flagged._id)
@@ -289,6 +297,7 @@ export async function checkSourceIntegrity({
 	);
 	const publicText = JSON.stringify((await api(`/topics/${review.topic.slug}/claims/${claim.slug}`)).data);
 	assert.ok(!publicText.includes("integrityMonitoring"));
+	assert.ok(!publicText.includes("https://europepmc.org/article/MED/126"));
 	await restartBackend();
 	assert.equal(
 		(await api("/admin/source-integrity?provider=europepmc&limit=2", { cookie: adminCookie })).data.pagination

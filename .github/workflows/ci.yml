@@ -162,7 +162,7 @@ jobs:
           npm audit --prefix search-worker/runtime --workspaces=false
           npm audit --prefix search-worker/runtime --workspaces=false --omit=dev
           npm run audit:qs
-          npm audit signatures
+          bash scripts/audit-registry-signatures.sh
           UNIMPORT_VERIFICATION_OUTPUT="$RUNNER_TEMP/consensus-unimport-source-verification" npm run verify:unimport-source
           npm run test:unimport
           npm run verify:native-lock
@@ -348,7 +348,7 @@ jobs:
           npm audit --prefix search-worker/runtime --workspaces=false
           npm audit --prefix search-worker/runtime --workspaces=false --omit=dev
           npm run audit:qs
-          npm audit signatures
+          bash scripts/audit-registry-signatures.sh
           UNIMPORT_VERIFICATION_OUTPUT="$RUNNER_TEMP/consensus-unimport-source-verification" npm run verify:unimport-source
           npm run test:unimport
           npm run verify:native-lock

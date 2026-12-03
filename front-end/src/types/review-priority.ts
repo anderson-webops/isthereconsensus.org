@@ -43,6 +43,8 @@ export interface NoticeRow {
 		correctionOrErratum: boolean;
 		url: string;
 		statusSources: string[];
+		observedKinds?: string[];
+		observedLinks?: string[];
 		integrityNotes: string;
 	};
 	history: Array<{

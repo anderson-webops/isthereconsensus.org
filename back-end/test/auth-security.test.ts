@@ -208,6 +208,19 @@ describe("account security", () => {
 		assert.equal(req.session.adminID, admin._id.toString());
 		assert.equal(req.session.userID, undefined);
 		assert.equal(req.sessionOptions.maxAge, 8 * 60 * 60 * 1000);
+		assert.ok(req.session.adminExpiresAt > Date.now());
+		assert.ok(req.session.adminExpiresAt <= Date.now() + req.sessionOptions.maxAge);
+
+		(admin as any).save = async () => admin;
+		const previousExpiry = Date.now() + 60_000;
+		req.session.adminExpiresAt = previousExpiry;
+		req.currentAdmin = admin;
+		req.body = {
+			currentPassword: "correct current password",
+			newPassword: "new synthetic account password"
+		};
+		assert.equal((await runHandler(changePassword, req)).statusCode, 200);
+		assert.equal(req.session.adminExpiresAt, previousExpiry);
 	});
 
 	it("rejects a disabled admin even when the submitted password is correct", async () => {
@@ -258,10 +271,15 @@ describe("account security", () => {
 			editAdmins: false,
 			saveEdit: "Edit"
 		});
-		Admin.findById = (async () => admin) as any;
+		let accountReads = 0;
+		Admin.findById = (async () => {
+			accountReads += 1;
+			return admin;
+		}) as any;
 		const req: any = {
 			session: {
 				adminID: admin._id.toString(),
+				adminExpiresAt: Date.now() + 60_000,
 				sessionVersion: 7
 			}
 		};
@@ -271,6 +289,54 @@ describe("account security", () => {
 		assert.equal(response.statusCode, 403);
 		assert.equal(req.session, null);
 		assert.deepEqual(response.body, { error: "Session expired" });
+		assert.equal(accountReads, 1);
+	});
+
+	it("enforces the admin lifetime across protected, account-status, optional-auth and logout handlers", async () => {
+		const admin = new Admin({
+			_id: new mongoose.Types.ObjectId(),
+			enabled: true,
+			name: "Administrator",
+			email: "admin@example.com",
+			password: "existing-password-hash",
+			sessionVersion: 2
+		});
+		let accountReads = 0;
+		Admin.findById = (async () => {
+			accountReads += 1;
+			return admin;
+		}) as any;
+		const adminID = admin._id.toString();
+		const requestWithExpiry = (adminExpiresAt?: number): any => ({
+			session: { adminID, sessionVersion: 2, adminExpiresAt }
+		});
+		const expiredAt = Date.now() - 1;
+		const tooFarAhead = Date.now() + 9 * 60 * 60 * 1000;
+		for (const adminExpiresAt of [undefined, expiredAt, tooFarAhead]) {
+			const req = requestWithExpiry(adminExpiresAt);
+			assert.equal((await runHandler(requireAdmin, req)).statusCode, 403);
+			assert.equal(req.session, null);
+		}
+
+		const statusRequest = requestWithExpiry(expiredAt);
+		const optionalRequest = requestWithExpiry(expiredAt);
+		const logoutRequest = requestWithExpiry(expiredAt);
+		assert.deepEqual((await runHandler(me, statusRequest)).body, { currentUser: null, currentAdmin: null });
+		assert.equal(statusRequest.session, null);
+		let continued = false;
+		await optionalAuth(optionalRequest, mockResponse() as any, () => {
+			continued = true;
+		});
+		assert.ok(continued);
+		assert.equal(optionalRequest.session, null);
+		assert.equal((await runHandler(logout, logoutRequest)).statusCode, 200);
+		assert.equal(logoutRequest.session, null);
+		assert.equal(accountReads, 0);
+
+		const current = requestWithExpiry(Date.now() + 60_000);
+		assert.equal((await runHandler(requireAdmin, current)).statusCode, 200);
+		assert.equal(current.currentAdmin, admin);
+		assert.equal(accountReads, 1);
 	});
 
 	it("invalidates a cookie whose session version no longer matches the account", async () => {
