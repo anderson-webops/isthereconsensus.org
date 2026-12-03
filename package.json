@@ -81,7 +81,7 @@
 		"listhen": "file:vendor/listhen",
 		"minimatch": "11.0.9",
 		"mongoose": "^9.12.1",
-		"oxc-parser": "0.160.0",
+		"oxc-parser": "^0.161.0",
 		"prettier": "^3.10.1",
 		"puppeteer": "^25.18.1",
 		"picomatch": "file:vendor/picomatch-4.0.7-webops.1.tgz",
