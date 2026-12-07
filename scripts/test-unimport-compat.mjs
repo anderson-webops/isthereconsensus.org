@@ -41,9 +41,9 @@ test("Nuxt uses the exact maintained payload bound to the workspace lock", async
 		assert.equal(createHash("sha256").update(await readFile(path.join(installed, name))).digest("hex"), expected, `Installed Unimport differs: ${name}`);
 	const lock = JSON.parse(await readFile(path.join(root, "package-lock.json"), "utf8"));
 	const location = path.relative(root, installed).split(path.sep).join("/");
-	assert.equal(lock.packages[location].version, "7.0.3+webops.4");
-	assert.equal(lock.packages[location].resolved, "file:vendor/unimport-7.0.3-webops.4.tgz");
-	const archive = await readFile(path.join(root, "vendor/unimport-7.0.3-webops.4.tgz"));
+	assert.equal(lock.packages[location].version, "7.0.3+webops.5");
+	assert.equal(lock.packages[location].resolved, "file:vendor/unimport-7.0.3-webops.5.tgz");
+	const archive = await readFile(path.join(root, "vendor/unimport-7.0.3-webops.5.tgz"));
 	assert.equal(lock.packages[location].integrity, `sha512-${createHash("sha512").update(archive).digest("base64")}`);
 });
 
@@ -132,5 +132,5 @@ test("actual auto-import injection and generated declarations preserve the publi
 test("runtime exports the upstream version and package metadata identifies the maintained distribution", async () => {
 	const manifest = JSON.parse(await readFile(path.resolve(path.dirname(packagePath), "../package.json"), "utf8"));
 	assert.equal(version, "7.0.3");
-	assert.equal(manifest.version, "7.0.3+webops.4");
+	assert.equal(manifest.version, "7.0.3+webops.5");
 });
