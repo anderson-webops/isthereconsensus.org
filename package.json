@@ -79,7 +79,7 @@
 		"eslint-plugin-vue": "^10.12.1",
 		"globals": "^17.14.0",
 		"listhen": "file:vendor/listhen",
-		"minimatch": "11.0.9",
+		"minimatch": "11.0.10",
 		"mongoose": "^9.12.1",
 		"oxc-parser": "^0.161.0",
 		"prettier": "^3.10.1",
