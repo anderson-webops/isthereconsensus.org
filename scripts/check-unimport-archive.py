@@ -19,8 +19,8 @@ parser.add_argument('--installed-prefix', type=Path)
 arguments = parser.parse_args()
 original = SOURCE.verify_source()
 qualification = json.loads((SOURCE.SOURCE / 'QUALIFIED.json').read_text())
-SOURCE.require(qualification['schemaVersion'] == 2 and qualification['repository'] == 'anderson-webops/vitesse-nuxt-template' and qualification['commit'] == '1ee35a5d9395c0f1f6b9a284ef78e636b781b7c0', 'Review changed canonical source qualification')
-SOURCE.require(qualification['compilerArchive'] == 'vendor/unimport-7.0.3-webops.4.tgz', 'Review changed compiler archive path')
+SOURCE.require(qualification['schemaVersion'] == 2 and qualification['repository'] == 'anderson-webops/vitesse-nuxt-template' and qualification['commit'] == 'b460c8d3d434117cd4f8becdd4e7203d2805fa67', 'Review changed canonical source qualification')
+SOURCE.require(qualification['compilerArchive'] == 'vendor/unimport-7.0.3-webops.5.tgz', 'Review changed compiler archive path')
 expected_inputs = {'scripts/check-unimport-source.py', 'scripts/build-unimport-source.py', 'scripts/unimport-build.config.mjs', 'vendor/unimport/build/package.json', 'vendor/unimport/build/package-lock.json', 'vendor/unimport/runtime/package.json', 'vendor/unimport/runtime/package-lock.json', 'vendor/unimport/source-formatting.json'}
 SOURCE.require(set(qualification['inputs']) == expected_inputs, 'The complete qualified source recipe is required')
 for filename, digest in qualification['inputs'].items():
@@ -52,7 +52,7 @@ SOURCE.require(files['UPSTREAM-PACKAGE.json'] == original['package.json'], 'Orig
 prepared = BUILD.maintained_source(original)
 SOURCE.require(provenance['patches'] == {name: hashlib.sha256(prepared[name]).hexdigest() for name in original if original[name] != prepared[name]}, 'Review changed compiler source patches')
 metadata = json.loads(files['package.json'])
-SOURCE.require(metadata['name'] == 'unimport' and metadata['version'] == '7.0.3+webops.4', 'Qualified compiler package identity mismatch')
+SOURCE.require(metadata['name'] == 'unimport' and metadata['version'] == '7.0.3+webops.5', 'Qualified compiler package identity mismatch')
 SOURCE.require(all(not value.startswith(('file:', 'link:', 'workspace:')) for value in metadata['dependencies'].values()), 'Compiler runtime requirements must remain portable')
 if arguments.installed:
     BUILD.verify_installed(payload, ROOT)

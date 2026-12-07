@@ -9,7 +9,7 @@ import tarfile
 
 
 ROOT = Path(__file__).resolve().parent.parent
-COMPILER = "vendor/unimport-7.0.3-webops.4.tgz"
+COMPILER = "vendor/unimport-7.0.3-webops.5.tgz"
 MATCHER = "vendor/picomatch-4.0.7-webops.1.tgz"
 
 
@@ -33,7 +33,7 @@ def main():
         cwd=ROOT, check=True,
     )
     packages = json.loads((ROOT / "package-lock.json").read_text())["packages"]
-    check_entry(packages["node_modules/unimport"], COMPILER, "7.0.3+webops.4")
+    check_entry(packages["node_modules/unimport"], COMPILER, "7.0.3+webops.5")
     check_entry(packages["node_modules/picomatch"], MATCHER, "4.0.7-webops.1")
     consumers = []
     for placement, entry in packages.items():
@@ -41,7 +41,7 @@ def main():
             continue
         if entry.get("version", "").startswith("6."):
             continue
-        check_entry(entry, COMPILER, "7.0.3+webops.4")
+        check_entry(entry, COMPILER, "7.0.3+webops.5")
         directory = ROOT / placement
         if not directory.is_relative_to(ROOT) or ".." in Path(placement).parts:
             raise ValueError("Compiler installation must remain within the checkout")
