@@ -40,6 +40,7 @@ import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
 import { rockClaims } from "./claim-expansion-2026-12-rocks.js";
 import { skywatchingClaims } from "./claim-expansion-2026-12-skywatching.js";
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
+import { speechPerceptionClaims } from "./claim-expansion-2026-12-speech-perception.js";
 import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
 import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-measurements.js";
 import { winterRoadClaims } from "./claim-expansion-2026-12-winter-roads.js";
@@ -255,6 +256,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-language-2026-12-12",
 		claims: languageClaims,
 		dataSha256: "577f148de083ee4b82b0faa6553cca4a4b8f1231669ff89c45bf320b1c983f5d"
+	},
+	{
+		id: "catalog-3001-speech-perception-2026-12-12",
+		claims: speechPerceptionClaims,
+		dataSha256: "6fddc3e6dc69ed1e6674a4de8f1a5d222c0a7795a6fa8c931d2eb814e00878e6"
 	}
 ];
 
