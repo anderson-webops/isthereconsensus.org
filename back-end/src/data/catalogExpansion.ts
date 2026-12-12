@@ -32,6 +32,7 @@ import { accessibilityClaims } from "./claim-expansion-2026-12-accessibility.js"
 import { acousticsClaims } from "./claim-expansion-2026-12-acoustics.js";
 import { bridgeEngineeringClaims } from "./claim-expansion-2026-12-bridge-engineering.js";
 import { busServiceClaims } from "./claim-expansion-2026-12-bus-service.js";
+import { cameraOpticsClaims } from "./claim-expansion-2026-12-camera-optics.js";
 import { cartographyClaims } from "./claim-expansion-2026-12-cartography.js";
 import { coastalWaterLevelClaims } from "./claim-expansion-2026-12-coastal-water-levels.js";
 import { coastalWaveClaims } from "./claim-expansion-2026-12-coastal-waves.js";
@@ -285,6 +286,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-bridge-engineering-2026-12-12",
 		claims: bridgeEngineeringClaims,
 		dataSha256: "75ed0d106623e39dd1278391b59597ac7141558f92c632f04f25e44283a2f221"
+	},
+	{
+		id: "catalog-3001-camera-optics-2026-12-12",
+		claims: cameraOpticsClaims,
+		dataSha256: "889ace7586ef8e724ee3cfd433b74f8ecaaa55c542df4c203d3cab7d38a16c9e"
 	}
 ];
 
