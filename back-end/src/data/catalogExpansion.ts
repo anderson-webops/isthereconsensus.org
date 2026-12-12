@@ -34,6 +34,7 @@ import { guidedPracticeClaims } from "./claim-expansion-2026-12-guided-practice.
 import { learningClaims } from "./claim-expansion-2026-12-learning.js";
 import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
 import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
+import { skywatchingClaims } from "./claim-expansion-2026-12-skywatching.js";
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
 import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
 import { winterRoadClaims } from "./claim-expansion-2026-12-winter-roads.js";
@@ -219,6 +220,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-winter-roads-2026-12-12",
 		claims: winterRoadClaims,
 		dataSha256: "e357fc7ba5297496daff56e434fad45bc2df743711d3b856c9cc9f5347a3a760"
+	},
+	{
+		id: "catalog-3001-skywatching-2026-12-12",
+		claims: skywatchingClaims,
+		dataSha256: "9e9bfda98ae86c4996c9d3433f4d06d456849b318d0bb311caa2197e1da4f61f"
 	}
 ];
 
