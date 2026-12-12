@@ -38,6 +38,7 @@ import { cartographyClaims } from "./claim-expansion-2026-12-cartography.js";
 import { coastalWaterLevelClaims } from "./claim-expansion-2026-12-coastal-water-levels.js";
 import { coastalWaveClaims } from "./claim-expansion-2026-12-coastal-waves.js";
 import { electricPowerClaims } from "./claim-expansion-2026-12-electric-power.js";
+import { everydayMachineClaims } from "./claim-expansion-2026-12-everyday-machines.js";
 import { guidedPracticeClaims } from "./claim-expansion-2026-12-guided-practice.js";
 import { languageClaims } from "./claim-expansion-2026-12-language.js";
 import { learningClaims } from "./claim-expansion-2026-12-learning.js";
@@ -315,6 +316,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-observing-space-2026-12-12",
 		claims: observingSpaceClaims,
 		dataSha256: "0989ecf636367808d3447c67626bd39a9282c77667559ef8dbdd3edabb519cb8"
+	},
+	{
+		id: "catalog-3001-everyday-machines-2026-12-12",
+		claims: everydayMachineClaims,
+		dataSha256: "f487f1f5efe0d00db229d95bf3a947992d7be6c259e15411f8151ca60ec31686"
 	}
 ];
 
