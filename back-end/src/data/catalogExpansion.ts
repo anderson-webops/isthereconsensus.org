@@ -37,6 +37,7 @@ import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
 import { skywatchingClaims } from "./claim-expansion-2026-12-skywatching.js";
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
 import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
+import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-measurements.js";
 import { winterRoadClaims } from "./claim-expansion-2026-12-winter-roads.js";
 
 export const CATALOG_ENTRY_GOAL = 3001;
@@ -225,6 +226,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-skywatching-2026-12-12",
 		claims: skywatchingClaims,
 		dataSha256: "9e9bfda98ae86c4996c9d3433f4d06d456849b318d0bb311caa2197e1da4f61f"
+	},
+	{
+		id: "catalog-3001-weather-measurements-2026-12-12",
+		claims: weatherMeasurementClaims,
+		dataSha256: "7553f8b91057357e80bae8b467efe5821cf28875fef3fde0df62723fc84ec826"
 	}
 ];
 
