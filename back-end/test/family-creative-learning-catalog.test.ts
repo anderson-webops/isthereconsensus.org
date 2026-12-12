@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { CATALOG_ENTRY_GOAL, catalogExpansionClaims, catalogExpansionReleases } from "../src/data/catalogExpansion.js";
+import { catalogExpansionReleases } from "../src/data/catalogExpansion.js";
 import { novemberDigestiveHealthClaims } from "../src/data/claim-expansion-2026-11-digestive-health.js";
 import {
 	novemberFamilyCreativeLearningClaims,
@@ -17,14 +17,15 @@ function claim(slug: string) {
 }
 
 describe("family, creative practice and learning catalog", () => {
-	it("reaches the source target while preserving earlier reviewed content", () => {
-		assert.equal(CATALOG_ENTRY_GOAL, 1501);
-		assert.equal(defaultClaims.length, 1501);
-		assert.equal(catalogExpansionClaims.length, 500);
+	it("preserves the 1501-entry source baseline", () => {
+		const baselineReleases = catalogExpansionReleases.filter(release => release.id.startsWith("catalog-1501-"));
+		const baselineClaims = baselineReleases.flatMap(release => release.claims);
+		assert.equal(baselineClaims.length, 500);
+		assert.deepEqual(defaultClaims.slice(1001, 1501), baselineClaims);
 		assert.equal(defaultTopics.length, 47);
 		assert.deepEqual(defaultClaims.slice(0, 1001), legacyDefaultClaims);
 		assert.equal(novemberFamilyCreativeLearningClaims.length, 23);
-		assert.equal(catalogExpansionReleases.length, 30);
+		assert.equal(baselineReleases.length, 30);
 		assert.equal(
 			readerExpansionValueHash(novemberFamilyCreativeLearningClaims),
 			"810f7a60a9ee93dd1cb99fa8a5a81d2211eb9df3528a21bd2a9ace0ee92c656c"
@@ -33,7 +34,7 @@ describe("family, creative practice and learning catalog", () => {
 			readerExpansionValueHash(novemberDigestiveHealthClaims),
 			"34c287fb221326474cd6007a32ab9bf1ea6a7851ce213878fde10d507bf1c8a7"
 		);
-		assert.equal(catalogExpansionReleases.at(-1)?.claims, novemberFamilyCreativeLearningClaims);
+		assert.equal(baselineReleases.at(-1)?.claims, novemberFamilyCreativeLearningClaims);
 	});
 	it("retains honest methods, source types and article-specific scope", () => {
 		const citations = novemberFamilyCreativeLearningClaims.flatMap(entry => entry.sources);

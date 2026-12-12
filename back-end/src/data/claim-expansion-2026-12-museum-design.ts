@@ -99,7 +99,10 @@ export const museumDesignClaims = [
 			"A review of 11 studies found a small average advantage for originals. In eight of the studies, the original and copy were shown in different settings in a way that made the two effects hard to separate. After accounting for that problem, the advantage was no longer clear.",
 			"One experiment showed originals and reproductions in both a museum and a lab. People rated the museum displays more positively on liking and interest, but the researchers did not detect a separate advantage for viewing the original."
 		],
-		openQuestions: ["Do originals have a larger effect when the copy cannot reproduce scale, texture or lighting?"],
+		openQuestions: [
+			"Do originals have a larger effect when the copy cannot reproduce scale, texture or lighting?",
+			"Does knowing which artwork is the original change ratings when the two versions look similar?"
+		],
 		whatWouldChangeMinds: ["Larger studies comparing physically similar displays in the same place and measuring qualities such as awe separately from liking."],
 		misconceptions: ["A rating of how much someone likes a work does not measure its historical value or whether they would rather see the original."],
 		editorSummary: "An original's apparent advantage can reflect the gallery experience, the quality of the copy, or both.",

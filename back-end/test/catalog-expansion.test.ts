@@ -33,9 +33,9 @@ import { validateApprovedReaderRelease } from "../src/utils/approvedReaderPublic
 import { publishCatalogExpansion, validateCatalogExpansion } from "../src/utils/catalogExpansionPublication.js";
 import { readerExpansionValueHash } from "../src/utils/readerExpansionProposal.js";
 
-describe("self-reviewed expansion toward 1501 canonical reviews", () => {
+describe("self-reviewed expansion toward 3001 canonical reviews", () => {
 	it("adds distinct reviewed cohorts and retains the complete legacy catalog", async () => {
-		assert.equal(CATALOG_ENTRY_GOAL, 1501);
+		assert.equal(CATALOG_ENTRY_GOAL, 3001);
 		assert.equal(legacyDefaultClaims.length, 1001);
 		assert.equal(novemberLearningClaims.length, 8);
 		assert.equal(novemberUrbanClaims.length, 10);
@@ -57,14 +57,14 @@ describe("self-reviewed expansion toward 1501 canonical reviews", () => {
 		assert.equal(novemberLanguageCommunicationClaims.length, 20);
 		assert.equal(novemberArtsCreativityClaims.length, 20);
 		assert.equal(novemberWeatherForecastingClaims.length, 20);
-		assert.equal(catalogExpansionClaims.length, 500);
-		assert.equal(defaultClaims.length, 1501);
+		assert.equal(catalogExpansionClaims.length, 508);
+		assert.equal(defaultClaims.length, 1509);
 		assert.deepEqual(defaultClaims.slice(0, legacyDefaultClaims.length), legacyDefaultClaims);
 		assert.deepEqual(await validateCatalogExpansion(), {
-			entries: 500,
-			citations: 1561,
-			catalog: 1501,
-			target: 1501
+			entries: 508,
+			citations: 1580,
+			catalog: 1509,
+			target: 3001
 		});
 		assert.deepEqual(await validateApprovedReaderRelease(), { reviews: 201, citations: 461 });
 	});
@@ -1374,7 +1374,12 @@ describe("self-reviewed expansion toward 1501 canonical reviews", () => {
 			assert.ok(claim.searchCutoffAt && Number.isFinite(Date.parse(claim.searchCutoffAt)));
 			assert.ok(claim.changeLog);
 			assert.equal(claim.changeLog.some(entry => entry.kind === "publication"), false);
-			assert.ok(claim.sources.every(source => source.appraisal === "not_appraised" && source.citationCheckedAt === claim.searchCutoffAt));
+			const cutoff = claim.searchCutoffAt.slice(0, 10);
+			assert.ok(claim.sources.every(source =>
+				source.appraisal === "not_appraised"
+				&& source.citationCheckedAt
+				&& source.citationCheckedAt.slice(0, 10) === cutoff
+				&& Date.parse(source.citationCheckedAt) <= Date.parse(claim.searchCutoffAt!)));
 			assert.equal(new Set(claim.sources.map(source => source.doi || source.url)).size, claim.sources.length);
 		}
 		assert.ok(catalogExpansionClaims.some(claim => claim.consensusBand === "mixed"));
@@ -1395,7 +1400,7 @@ describe("self-reviewed expansion toward 1501 canonical reviews", () => {
 			defaultClaims.push(...Array.from({ length: CATALOG_ENTRY_GOAL - originalLength + 1 }, (_, index) => ({ ...defaultClaims[0], slug: `archived-inventory-fixture-${index}` })));
 			const report = await validateCatalogExpansion();
 			assert.equal(report.catalog, CATALOG_ENTRY_GOAL + 1);
-			assert.equal(report.target, 1501);
+			assert.equal(report.target, 3001);
 			assert.equal(report.entries, catalogExpansionClaims.length);
 		}
 		finally {

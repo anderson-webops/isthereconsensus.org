@@ -28,8 +28,12 @@ import { novemberVisionHearingClaims } from "./claim-expansion-2026-11-vision-he
 import { novemberWeatherForecastingClaims } from "./claim-expansion-2026-11-weather-forecasting.js";
 import { novemberWomensHealthSupportClaims } from "./claim-expansion-2026-11-womens-health-support.js";
 import { novemberWorkplaceClaims } from "./claim-expansion-2026-11-workplace.js";
+import { learningClaims } from "./claim-expansion-2026-12-learning.js";
+import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
+import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
+import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
 
-export const CATALOG_ENTRY_GOAL = 1501;
+export const CATALOG_ENTRY_GOAL = 3001;
 export const catalogExpansionReleases = [
 	{
 		id: "catalog-1501-learning-2026-11-06",
@@ -180,6 +184,16 @@ export const catalogExpansionReleases = [
 		id: "catalog-1501-family-creative-learning-2026-11-13",
 		claims: novemberFamilyCreativeLearningClaims,
 		dataSha256: "810f7a60a9ee93dd1cb99fa8a5a81d2211eb9df3528a21bd2a9ace0ee92c656c"
+	},
+	{
+		id: "catalog-3001-learning-arts-energy-2026-12-12",
+		claims: [
+			...learningClaims,
+			...multimediaClaims,
+			...museumDesignClaims.filter(claim => claim.slug === "do-viewers-rate-original-artworks-higher-than-reproductions"),
+			...solarOutputClaims
+		],
+		dataSha256: "a5964c62392c5e06630703bf4aecf2ff85abda99204788a8b0f4aaacf5736bfd"
 	}
 ];
 
