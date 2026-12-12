@@ -26,6 +26,7 @@ import { novemberUrbanClaims, novemberUrbanResearchCheckedAt } from "../src/data
 import { novemberWeatherForecastingClaims, novemberWeatherForecastingResearchCheckedAt } from "../src/data/claim-expansion-2026-11-weather-forecasting.js";
 import { novemberWomensHealthSupportClaims, novemberWomensHealthSupportResearchCheckedAt } from "../src/data/claim-expansion-2026-11-womens-health-support.js";
 import { novemberWorkplaceClaims, novemberWorkplaceResearchCheckedAt } from "../src/data/claim-expansion-2026-11-workplace.js";
+import { trialMethodsClaims } from "../src/data/claim-expansion-2026-12-trial-methods.js";
 import { defaultClaims, legacyDefaultClaims } from "../src/data/claims.js";
 import { defaultTopics } from "../src/data/topics.js";
 import { SourcePublication } from "../src/models/schemas/SourcePublication.js";
@@ -57,16 +58,22 @@ describe("self-reviewed expansion toward 3001 canonical reviews", () => {
 		assert.equal(novemberLanguageCommunicationClaims.length, 20);
 		assert.equal(novemberArtsCreativityClaims.length, 20);
 		assert.equal(novemberWeatherForecastingClaims.length, 20);
-		assert.equal(catalogExpansionClaims.length, 518);
-		assert.equal(defaultClaims.length, 1519);
+		assert.equal(catalogExpansionClaims.length, 523);
+		assert.equal(defaultClaims.length, 1524);
 		assert.deepEqual(defaultClaims.slice(0, legacyDefaultClaims.length), legacyDefaultClaims);
 		assert.deepEqual(await validateCatalogExpansion(), {
-			entries: 518,
-			citations: 1610,
-			catalog: 1519,
+			entries: 523,
+			citations: 1620,
+			catalog: 1524,
 			target: 3001
 		});
 		assert.deepEqual(await validateApprovedReaderRelease(), { reviews: 201, citations: 461 });
+	});
+	it("preserves the linked correction to the regression-to-the-mean reference", () => {
+		assert.equal(trialMethodsClaims.length, 5);
+		const source = trialMethodsClaims.flatMap(claim => claim.sources).find(source => source.doi === "10.1093/ije/dyh299");
+		assert.equal(source?.citationStatus, "corrected");
+		assert.ok(source?.statusSources?.includes("https://doi.org/10.1093/ije/dyv161"));
 	});
 	it("seals twenty weather reviews with qualified certainty and distinct scopes", () => {
 		assert.equal(readerExpansionValueHash(novemberWeatherForecastingClaims), "95f35883a45414bdcd8ceb81e50409bba462355c892f56d57be30a3e0c92415d");

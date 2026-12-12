@@ -35,6 +35,7 @@ import { learningClaims } from "./claim-expansion-2026-12-learning.js";
 import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
 import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
+import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
 
 export const CATALOG_ENTRY_GOAL = 3001;
 export const catalogExpansionReleases = [
@@ -207,6 +208,11 @@ export const catalogExpansionReleases = [
 			...museumDesignClaims.filter(claim => claim.slug === "do-explanatory-museum-labels-change-how-people-look-at-art" || claim.slug === "does-gallery-layout-change-which-artworks-visitors-notice")
 		],
 		dataSha256: "3c6fbbe4e8b543b381c948e4d6be73d280b56cf06ae77e57439356c703abc9d8"
+	},
+	{
+		id: "catalog-3001-trial-methods-2026-12-12",
+		claims: trialMethodsClaims,
+		dataSha256: "6939db52828fd146fecf87585869d00b8b9349cec90fca3dcfd1ecc36686a320"
 	}
 ];
 
