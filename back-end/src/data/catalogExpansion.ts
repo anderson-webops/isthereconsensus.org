@@ -36,6 +36,7 @@ import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
 import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
 import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
+import { winterRoadClaims } from "./claim-expansion-2026-12-winter-roads.js";
 
 export const CATALOG_ENTRY_GOAL = 3001;
 export const catalogExpansionReleases = [
@@ -213,6 +214,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-trial-methods-2026-12-12",
 		claims: trialMethodsClaims,
 		dataSha256: "6939db52828fd146fecf87585869d00b8b9349cec90fca3dcfd1ecc36686a320"
+	},
+	{
+		id: "catalog-3001-winter-roads-2026-12-12",
+		claims: winterRoadClaims,
+		dataSha256: "e357fc7ba5297496daff56e434fad45bc2df743711d3b856c9cc9f5347a3a760"
 	}
 ];
 
