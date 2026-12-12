@@ -30,6 +30,7 @@ import { novemberWomensHealthSupportClaims } from "./claim-expansion-2026-11-wom
 import { novemberWorkplaceClaims } from "./claim-expansion-2026-11-workplace.js";
 import { accessibilityClaims } from "./claim-expansion-2026-12-accessibility.js";
 import { acousticsClaims } from "./claim-expansion-2026-12-acoustics.js";
+import { bridgeEngineeringClaims } from "./claim-expansion-2026-12-bridge-engineering.js";
 import { busServiceClaims } from "./claim-expansion-2026-12-bus-service.js";
 import { cartographyClaims } from "./claim-expansion-2026-12-cartography.js";
 import { coastalWaterLevelClaims } from "./claim-expansion-2026-12-coastal-water-levels.js";
@@ -279,6 +280,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-electric-power-2026-12-12",
 		claims: electricPowerClaims,
 		dataSha256: "dc2e5e6b4a0d95744f1ecff49049fd3b8ba79f95d7b896e2c4e684503bcf197b"
+	},
+	{
+		id: "catalog-3001-bridge-engineering-2026-12-12",
+		claims: bridgeEngineeringClaims,
+		dataSha256: "75ed0d106623e39dd1278391b59597ac7141558f92c632f04f25e44283a2f221"
 	}
 ];
 
