@@ -46,6 +46,7 @@ import { rockClaims } from "./claim-expansion-2026-12-rocks.js";
 import { skywatchingClaims } from "./claim-expansion-2026-12-skywatching.js";
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
 import { speechPerceptionClaims } from "./claim-expansion-2026-12-speech-perception.js";
+import { statisticalComparisonClaims } from "./claim-expansion-2026-12-statistical-comparisons.js";
 import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
 import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-measurements.js";
 import { winterRoadClaims } from "./claim-expansion-2026-12-winter-roads.js";
@@ -291,6 +292,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-camera-optics-2026-12-12",
 		claims: cameraOpticsClaims,
 		dataSha256: "889ace7586ef8e724ee3cfd433b74f8ecaaa55c542df4c203d3cab7d38a16c9e"
+	},
+	{
+		id: "catalog-3001-statistical-comparisons-2026-12-12",
+		claims: statisticalComparisonClaims,
+		dataSha256: "ca9af2160e03a85ba948a9cb1d9922724bc2d80f50939f202e4588ffb1ba0fb2"
 	}
 ];
 
