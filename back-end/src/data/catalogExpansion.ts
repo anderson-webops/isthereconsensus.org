@@ -41,6 +41,7 @@ import { electricPowerClaims } from "./claim-expansion-2026-12-electric-power.js
 import { guidedPracticeClaims } from "./claim-expansion-2026-12-guided-practice.js";
 import { languageClaims } from "./claim-expansion-2026-12-language.js";
 import { learningClaims } from "./claim-expansion-2026-12-learning.js";
+import { materialSurfaceClaims } from "./claim-expansion-2026-12-material-surfaces.js";
 import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
 import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
 import { rockClaims } from "./claim-expansion-2026-12-rocks.js";
@@ -303,6 +304,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-atmospheric-optics-2026-12-12",
 		claims: atmosphericOpticsClaims,
 		dataSha256: "4fc95baea16edf4b8996d4b147a0f646ebc62cfe044bc144f2da258fd6cc7eef"
+	},
+	{
+		id: "catalog-3001-material-surfaces-2026-12-12",
+		claims: materialSurfaceClaims,
+		dataSha256: "b1e54dd5263120e0acabc621b383f862d037362c3da54d81ae7142c9b82a8890"
 	}
 ];
 
