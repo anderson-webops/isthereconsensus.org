@@ -29,6 +29,7 @@ import { novemberWeatherForecastingClaims } from "./claim-expansion-2026-11-weat
 import { novemberWomensHealthSupportClaims } from "./claim-expansion-2026-11-womens-health-support.js";
 import { novemberWorkplaceClaims } from "./claim-expansion-2026-11-workplace.js";
 import { accessibilityClaims } from "./claim-expansion-2026-12-accessibility.js";
+import { acousticsClaims } from "./claim-expansion-2026-12-acoustics.js";
 import { busServiceClaims } from "./claim-expansion-2026-12-bus-service.js";
 import { coastalWaveClaims } from "./claim-expansion-2026-12-coastal-waves.js";
 import { guidedPracticeClaims } from "./claim-expansion-2026-12-guided-practice.js";
@@ -237,6 +238,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-coastal-waves-2026-12-12",
 		claims: coastalWaveClaims,
 		dataSha256: "1868302255ff1d60fe25caccc425f3e53d720016672aaa326706d29782629abf"
+	},
+	{
+		id: "catalog-3001-acoustics-2026-12-12",
+		claims: acousticsClaims,
+		dataSha256: "3ddff52a2204bf5ac939a1cb545057eadcfc7530c9b3d87a5d54ed5d999d80bd"
 	}
 ];
 
