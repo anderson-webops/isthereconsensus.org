@@ -32,6 +32,7 @@ import { accessibilityClaims } from "./claim-expansion-2026-12-accessibility.js"
 import { acousticsClaims } from "./claim-expansion-2026-12-acoustics.js";
 import { busServiceClaims } from "./claim-expansion-2026-12-bus-service.js";
 import { cartographyClaims } from "./claim-expansion-2026-12-cartography.js";
+import { coastalWaterLevelClaims } from "./claim-expansion-2026-12-coastal-water-levels.js";
 import { coastalWaveClaims } from "./claim-expansion-2026-12-coastal-waves.js";
 import { guidedPracticeClaims } from "./claim-expansion-2026-12-guided-practice.js";
 import { languageClaims } from "./claim-expansion-2026-12-language.js";
@@ -267,6 +268,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-cartography-2026-12-12",
 		claims: cartographyClaims,
 		dataSha256: "963823fb6a1fcbcae0554333089752223fef9558ab00678e5ed3f093968674a5"
+	},
+	{
+		id: "catalog-3001-coastal-water-levels-2026-12-12",
+		claims: coastalWaterLevelClaims,
+		dataSha256: "b070b64ff182f9dc5dd4cda4306e16b06f4b323ef4256d960eae53cd8b8498ef"
 	}
 ];
 
