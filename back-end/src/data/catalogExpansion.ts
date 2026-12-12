@@ -31,6 +31,7 @@ import { novemberWorkplaceClaims } from "./claim-expansion-2026-11-workplace.js"
 import { accessibilityClaims } from "./claim-expansion-2026-12-accessibility.js";
 import { acousticsClaims } from "./claim-expansion-2026-12-acoustics.js";
 import { busServiceClaims } from "./claim-expansion-2026-12-bus-service.js";
+import { cartographyClaims } from "./claim-expansion-2026-12-cartography.js";
 import { coastalWaveClaims } from "./claim-expansion-2026-12-coastal-waves.js";
 import { guidedPracticeClaims } from "./claim-expansion-2026-12-guided-practice.js";
 import { languageClaims } from "./claim-expansion-2026-12-language.js";
@@ -261,6 +262,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-speech-perception-2026-12-12",
 		claims: speechPerceptionClaims,
 		dataSha256: "6fddc3e6dc69ed1e6674a4de8f1a5d222c0a7795a6fa8c931d2eb814e00878e6"
+	},
+	{
+		id: "catalog-3001-cartography-2026-12-12",
+		claims: cartographyClaims,
+		dataSha256: "963823fb6a1fcbcae0554333089752223fef9558ab00678e5ed3f093968674a5"
 	}
 ];
 
