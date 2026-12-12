@@ -36,6 +36,7 @@ import { guidedPracticeClaims } from "./claim-expansion-2026-12-guided-practice.
 import { learningClaims } from "./claim-expansion-2026-12-learning.js";
 import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
 import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
+import { rockClaims } from "./claim-expansion-2026-12-rocks.js";
 import { skywatchingClaims } from "./claim-expansion-2026-12-skywatching.js";
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
 import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
@@ -243,6 +244,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-acoustics-2026-12-12",
 		claims: acousticsClaims,
 		dataSha256: "3ddff52a2204bf5ac939a1cb545057eadcfc7530c9b3d87a5d54ed5d999d80bd"
+	},
+	{
+		id: "catalog-3001-rocks-2026-12-12",
+		claims: rockClaims,
+		dataSha256: "a49b3431bc60ee50b636e67f38f6b3c3d8193a700222ea353350b24ca26a7017"
 	}
 ];
 
