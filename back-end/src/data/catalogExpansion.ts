@@ -44,6 +44,7 @@ import { learningClaims } from "./claim-expansion-2026-12-learning.js";
 import { materialSurfaceClaims } from "./claim-expansion-2026-12-material-surfaces.js";
 import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
 import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
+import { observingSpaceClaims } from "./claim-expansion-2026-12-observing-space.js";
 import { rockClaims } from "./claim-expansion-2026-12-rocks.js";
 import { skywatchingClaims } from "./claim-expansion-2026-12-skywatching.js";
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
@@ -309,6 +310,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-material-surfaces-2026-12-12",
 		claims: materialSurfaceClaims,
 		dataSha256: "b1e54dd5263120e0acabc621b383f862d037362c3da54d81ae7142c9b82a8890"
+	},
+	{
+		id: "catalog-3001-observing-space-2026-12-12",
+		claims: observingSpaceClaims,
+		dataSha256: "0989ecf636367808d3447c67626bd39a9282c77667559ef8dbdd3edabb519cb8"
 	}
 ];
 
