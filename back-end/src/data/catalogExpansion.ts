@@ -28,6 +28,9 @@ import { novemberVisionHearingClaims } from "./claim-expansion-2026-11-vision-he
 import { novemberWeatherForecastingClaims } from "./claim-expansion-2026-11-weather-forecasting.js";
 import { novemberWomensHealthSupportClaims } from "./claim-expansion-2026-11-womens-health-support.js";
 import { novemberWorkplaceClaims } from "./claim-expansion-2026-11-workplace.js";
+import { accessibilityClaims } from "./claim-expansion-2026-12-accessibility.js";
+import { busServiceClaims } from "./claim-expansion-2026-12-bus-service.js";
+import { guidedPracticeClaims } from "./claim-expansion-2026-12-guided-practice.js";
 import { learningClaims } from "./claim-expansion-2026-12-learning.js";
 import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
 import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
@@ -194,6 +197,16 @@ export const catalogExpansionReleases = [
 			...solarOutputClaims
 		],
 		dataSha256: "a5964c62392c5e06630703bf4aecf2ff85abda99204788a8b0f4aaacf5736bfd"
+	},
+	{
+		id: "catalog-3001-accessibility-transit-education-museums-2026-12-12",
+		claims: [
+			...accessibilityClaims,
+			...busServiceClaims,
+			...guidedPracticeClaims,
+			...museumDesignClaims.filter(claim => claim.slug === "do-explanatory-museum-labels-change-how-people-look-at-art" || claim.slug === "does-gallery-layout-change-which-artworks-visitors-notice")
+		],
+		dataSha256: "3c6fbbe4e8b543b381c948e4d6be73d280b56cf06ae77e57439356c703abc9d8"
 	}
 ];
 

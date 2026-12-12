@@ -1,6 +1,7 @@
 import { researchSource, reviewedEntry } from "./claim-expansion-2026-11-shared.js";
 
 const checkedAt = "2026-12-12T21:43:00.000Z";
+const referencesCheckedAt = "2026-12-12T21:58:18.000Z";
 
 export const guidedPracticeClaims = [
 	reviewedEntry(
@@ -41,6 +42,17 @@ export const guidedPracticeClaims = [
 			],
 			sources: [
 				researchSource(
+					"Organizing Instruction and Study to Improve Student Learning",
+					"Institute of Education Sciences",
+					2007,
+					"https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf#page=21",
+					"",
+					"The practice guide recommends mixing worked solutions with independent practice and describes omitting more steps as learners gain skill. The broader recommendation is not an effect estimate for omitting steps alone.",
+					"guideline",
+					"supports",
+					referencesCheckedAt
+				),
+				researchSource(
 					"From Example Study to Problem Solving: Smooth Transitions Help Learning",
 					"The Journal of Experimental Education",
 					2002,
@@ -64,6 +76,6 @@ export const guidedPracticeClaims = [
 				)
 			]
 		},
-		checkedAt
+		referencesCheckedAt
 	)
 ];

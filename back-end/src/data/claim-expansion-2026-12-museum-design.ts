@@ -1,6 +1,7 @@
 import { researchSource, reviewedEntry } from "./claim-expansion-2026-11-shared.js";
 
 const checkedAt = "2026-12-12T21:51:00.000Z";
+const referencesCheckedAt = "2026-12-12T21:58:18.000Z";
 const topicSlug = "arts-and-creativity";
 
 export const museumDesignClaims = [
@@ -13,7 +14,10 @@ export const museumDesignClaims = [
 			"At a modern art museum in Florence, visitors who got detailed labels on their second visit spent longer looking at the paintings and rated them as less complex. A comparison group saw short labels on both visits, helping distinguish the change in labels from the effect of a second look.",
 			"At Amsterdam's Rijksmuseum, visitors who read labels about colonial history spent more time looking at the text at first than visitors who read labels focused on what the paintings showed. The two styles also elicited different comments about the works."
 		],
-		openQuestions: ["Which kinds of explanation help people notice more without telling them what to think?"],
+		openQuestions: [
+			"Which kinds of explanation help people notice more without telling them what to think?",
+			"Do visitors notice different things if they read the label before rather than after their first look?"
+		],
 		whatWouldChangeMinds: ["Field trials across museums that vary text length separately from content and test what visitors remember after the visit."],
 		misconceptions: ["Looking longer at a painting or label does not by itself show that a visitor understood it better."],
 		editorSummary: "A label can direct attention to the work's visual details or its history, depending on what the text explains.",
@@ -23,6 +27,17 @@ export const museumDesignClaims = [
 		uncertainty: "The studies involved a small selection of paintings. Neither establishes the best label length or style for all visitors.",
 		searchDatabases: ["Consensus.app targeted paper search", "Publisher and university article records", "Crossref publication and update records"],
 		sources: [
+			researchSource(
+				"Complete Guide to Adult Audience Interpretive Materials",
+				"J. Paul Getty Museum",
+				2011,
+				"https://www.getty.edu/education/museum_educators/downloads/aaim_completeguide.pdf#page=4",
+				"",
+				"The Getty's guide explains how interpretive labels can encourage close looking or supply context. It describes design goals rather than an experimental outcome.",
+				"technical_reference",
+				"context",
+				referencesCheckedAt
+			),
 			researchSource(
 				"Psychophysiological and behavioral responses to descriptive labels in modern art museums",
 				"PLOS ONE",
@@ -46,7 +61,7 @@ export const museumDesignClaims = [
 				checkedAt
 			)
 		]
-	}, checkedAt),
+	}, referencesCheckedAt),
 	reviewedEntry({
 		topicSlug,
 		slug: "does-gallery-layout-change-which-artworks-visitors-notice",
@@ -56,7 +71,10 @@ export const museumDesignClaims = [
 			"In two experiments, how visible a work was, on its own and alongside other works, influenced how visitors divided their attention. More total looking time was associated with better recognition right after the visit, whether that time came from longer looks or several shorter ones.",
 			"At Vienna's Belvedere, visitors generally looked at paintings longer after the collection was rearranged. Interest in particular works was more stable. The rearrangement changed several things at once, so that study cannot isolate placement from changes such as the labels."
 		],
-		openQuestions: ["Do layout effects on recognition last a day or a week after the visit?"],
+		openQuestions: [
+			"Do layout effects on recognition last a day or a week after the visit?",
+			"How does placement affect visitors who view the same display from different heights?"
+		],
 		whatWouldChangeMinds: ["Studies moving the same artworks between positions while keeping labels and lighting constant, with delayed tests of recognition."],
 		misconceptions: ["A longer look can help with recognizing a work without making it a visitor's favorite."],
 		editorSummary: "Sight lines shape how visitors divide their time; the interests they bring shape what they seek out.",
@@ -66,6 +84,17 @@ export const museumDesignClaims = [
 		uncertainty: "Short recognition tests do not establish lasting memory, and a museum-wide rearrangement changes more than sight lines.",
 		searchDatabases: ["Consensus.app targeted paper search", "Publisher and university article records", "Crossref publication and update records"],
 		sources: [
+			researchSource(
+				"Smithsonian Guidelines for Accessible Exhibition Design",
+				"Smithsonian Institution",
+				undefined,
+				"https://www.sifacilities.si.edu/sites/default/files/Files/Accessibility/accessible-exhibition-design1.pdf#page=7",
+				"",
+				"The guidance addresses how placement and furniture change sight lines for seated and standing visitors. It does not estimate attention or recall.",
+				"technical_reference",
+				"context",
+				referencesCheckedAt
+			),
 			researchSource(
 				"How the Visitors’ Cognitive Engagement Is Driven (but Not Dictated) by the Visibility and Co-visibility of Art Exhibits",
 				"Frontiers in Psychology",
@@ -89,7 +118,7 @@ export const museumDesignClaims = [
 				checkedAt
 			)
 		]
-	}, checkedAt),
+	}, referencesCheckedAt),
 	reviewedEntry({
 		topicSlug,
 		slug: "do-viewers-rate-original-artworks-higher-than-reproductions",
