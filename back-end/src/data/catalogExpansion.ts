@@ -30,6 +30,7 @@ import { novemberWomensHealthSupportClaims } from "./claim-expansion-2026-11-wom
 import { novemberWorkplaceClaims } from "./claim-expansion-2026-11-workplace.js";
 import { accessibilityClaims } from "./claim-expansion-2026-12-accessibility.js";
 import { acousticsClaims } from "./claim-expansion-2026-12-acoustics.js";
+import { atmosphericOpticsClaims } from "./claim-expansion-2026-12-atmospheric-optics.js";
 import { bridgeEngineeringClaims } from "./claim-expansion-2026-12-bridge-engineering.js";
 import { busServiceClaims } from "./claim-expansion-2026-12-bus-service.js";
 import { cameraOpticsClaims } from "./claim-expansion-2026-12-camera-optics.js";
@@ -297,6 +298,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-statistical-comparisons-2026-12-12",
 		claims: statisticalComparisonClaims,
 		dataSha256: "ca9af2160e03a85ba948a9cb1d9922724bc2d80f50939f202e4588ffb1ba0fb2"
+	},
+	{
+		id: "catalog-3001-atmospheric-optics-2026-12-12",
+		claims: atmosphericOpticsClaims,
+		dataSha256: "4fc95baea16edf4b8996d4b147a0f646ebc62cfe044bc144f2da258fd6cc7eef"
 	}
 ];
 
