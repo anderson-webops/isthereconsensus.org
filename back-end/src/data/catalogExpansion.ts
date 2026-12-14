@@ -68,6 +68,7 @@ import { digitalAudioClaims } from "./claim-expansion-2026-12-digital-audio.js";
 import { digitalImagingClaims } from "./claim-expansion-2026-12-digital-imaging.js";
 import { digitalMapsClaims } from "./claim-expansion-2026-12-digital-maps.js";
 import { digitalPreservationClaims } from "./claim-expansion-2026-12-digital-preservation.js";
+import { disabilityStatisticsClaims } from "./claim-expansion-2026-12-disability-statistics.js";
 import { earthObservationClaims } from "./claim-expansion-2026-12-earth-observation.js";
 import { earthquakeRecordsClaims } from "./claim-expansion-2026-12-earthquake-records.js";
 import { economicHeadlineClaims } from "./claim-expansion-2026-12-economic-headlines.js";
@@ -112,6 +113,7 @@ import { measurementClaims } from "./claim-expansion-2026-12-measurement.js";
 import { mechanicalOscillationClaims } from "./claim-expansion-2026-12-mechanical-oscillations.js";
 import { mediaAudienceClaims } from "./claim-expansion-2026-12-media-audience.js";
 import { metalPropertiesClaims } from "./claim-expansion-2026-12-metal-properties.js";
+import { mortalityReportingClaims } from "./claim-expansion-2026-12-mortality-reporting.js";
 import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
 import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
 import { nightSkyVisibilityClaims } from "./claim-expansion-2026-12-night-sky-visibility.js";
@@ -1029,6 +1031,16 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-solution-chemistry-2026-12-14",
 		claims: solutionChemistryClaims,
 		dataSha256: "bb11545c16a8928ed804f586b153d9be0a26b822c645831a90d6d1ea8e1a7a73"
+	},
+	{
+		id: "catalog-3001-mortality-reporting-2026-12-14",
+		claims: mortalityReportingClaims,
+		dataSha256: "c8bed5d36fbb33912826073aa928c87f858c83403e18218ca840ce2c13ff5cdb"
+	},
+	{
+		id: "catalog-3001-disability-statistics-2026-12-14",
+		claims: disabilityStatisticsClaims,
+		dataSha256: "346af17f2058bbea33a13ca8b0a0951e57c17f2dcd85616a7686fce644859c96"
 	}
 ];
 
