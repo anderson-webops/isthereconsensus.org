@@ -74,6 +74,7 @@ import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
 import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
 import { observingSpaceClaims } from "./claim-expansion-2026-12-observing-space.js";
 import { oceanCirculationClaims } from "./claim-expansion-2026-12-ocean-circulation.js";
+import { oceanMappingClaims } from "./claim-expansion-2026-12-ocean-mapping.js";
 import { pollingMethodsClaims } from "./claim-expansion-2026-12-polling-methods.js";
 import { populationMeasureClaims } from "./claim-expansion-2026-12-population-measures.js";
 import { positioningClaims } from "./claim-expansion-2026-12-positioning.js";
@@ -561,6 +562,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-inflation-measurements-2026-12-14",
 		claims: inflationMeasurementsClaims,
 		dataSha256: "c6e763869a3e3f5579c22d30c2146478e71d74d3e1ed6e230c195b853877afb7"
+	},
+	{
+		id: "catalog-3001-ocean-mapping-2026-12-14",
+		claims: oceanMappingClaims,
+		dataSha256: "f01d6864af5165b728088269c01eb314e40822078e719640243bf4fe746d9ed8"
 	}
 ];
 
