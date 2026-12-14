@@ -93,6 +93,7 @@ import { lakeSystemsClaims } from "./claim-expansion-2026-12-lake-systems.js";
 import { landslidesClaims } from "./claim-expansion-2026-12-landslides.js";
 import { languageClaims } from "./claim-expansion-2026-12-language.js";
 import { learningClaims } from "./claim-expansion-2026-12-learning.js";
+import { libraryStatisticsClaims } from "./claim-expansion-2026-12-library-statistics.js";
 import { lightPolarizationClaims } from "./claim-expansion-2026-12-light-polarization.js";
 import { lightingMeasurementsClaims } from "./claim-expansion-2026-12-lighting-measurements.js";
 import { materialRecoveryClaims } from "./claim-expansion-2026-12-material-recovery.js";
@@ -909,6 +910,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-port-freight-2026-12-14",
 		claims: portFreightClaims,
 		dataSha256: "bcb9b2d886547291eaa68bcc064e436f59925732d56aa4c579151366386b71f2"
+	},
+	{
+		id: "catalog-3001-library-statistics-2026-12-14",
+		claims: libraryStatisticsClaims,
+		dataSha256: "8968d28207ba81bc37124401938140060dc18fa98b575d88b2f7bd44b747c345"
 	}
 ];
 
