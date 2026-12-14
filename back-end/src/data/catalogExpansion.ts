@@ -65,6 +65,7 @@ import { electricityMetricsClaims } from "./claim-expansion-2026-12-electricity-
 import { everydayFluidsClaims } from "./claim-expansion-2026-12-everyday-fluids.js";
 import { everydayHeatClaims } from "./claim-expansion-2026-12-everyday-heat.js";
 import { everydayMachineClaims } from "./claim-expansion-2026-12-everyday-machines.js";
+import { everydayMagnetismClaims } from "./claim-expansion-2026-12-everyday-magnetism.js";
 import { evidenceSynthesisClaims } from "./claim-expansion-2026-12-evidence-synthesis.js";
 import { fisheryAssessmentsClaims } from "./claim-expansion-2026-12-fishery-assessments.js";
 import { floodMappingClaims } from "./claim-expansion-2026-12-flood-mapping.js";
@@ -819,6 +820,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-everyday-fluids-2026-12-14",
 		claims: everydayFluidsClaims,
 		dataSha256: "65b7f381b03992d03962b766844474d9d2e281d610e59837533e3997896de24e"
+	},
+	{
+		id: "catalog-3001-everyday-magnetism-2026-12-14",
+		claims: everydayMagnetismClaims,
+		dataSha256: "03f9e082e7babc77e067446f57ca7c9c62a161e8018441b4fa340aee0a9a7e57"
 	}
 ];
 
