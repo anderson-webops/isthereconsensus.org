@@ -65,6 +65,7 @@ import { economicHeadlineClaims } from "./claim-expansion-2026-12-economic-headl
 import { educationStatisticsClaims } from "./claim-expansion-2026-12-education-statistics.js";
 import { electricPowerClaims } from "./claim-expansion-2026-12-electric-power.js";
 import { electricityMetricsClaims } from "./claim-expansion-2026-12-electricity-metrics.js";
+import { electrostaticsClaims } from "./claim-expansion-2026-12-electrostatics.js";
 import { everydayFluidsClaims } from "./claim-expansion-2026-12-everyday-fluids.js";
 import { everydayHeatClaims } from "./claim-expansion-2026-12-everyday-heat.js";
 import { everydayMachineClaims } from "./claim-expansion-2026-12-everyday-machines.js";
@@ -879,6 +880,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-wetland-inventory-2026-12-14",
 		claims: wetlandInventoryClaims,
 		dataSha256: "5af2ac093de12bec138ad107fb678045c0e83736729197a1d46a6d1d822a236f"
+	},
+	{
+		id: "catalog-3001-electrostatics-2026-12-14",
+		claims: electrostaticsClaims,
+		dataSha256: "ef25a23520dcfcf808674ad1a63e94136103be3df4fb027190dc3184f59e940b"
 	}
 ];
 
