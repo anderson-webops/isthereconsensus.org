@@ -58,13 +58,13 @@ describe("self-reviewed expansion toward 3001 canonical reviews", () => {
 		assert.equal(novemberLanguageCommunicationClaims.length, 20);
 		assert.equal(novemberArtsCreativityClaims.length, 20);
 		assert.equal(novemberWeatherForecastingClaims.length, 20);
-		assert.equal(catalogExpansionClaims.length, 1054);
-		assert.equal(defaultClaims.length, 2055);
+		assert.equal(catalogExpansionClaims.length, 1068);
+		assert.equal(defaultClaims.length, 2069);
 		assert.deepEqual(defaultClaims.slice(0, legacyDefaultClaims.length), legacyDefaultClaims);
 		assert.deepEqual(await validateCatalogExpansion(), {
-			entries: 1054,
-			citations: 2687,
-			catalog: 2055,
+			entries: 1068,
+			citations: 2715,
+			catalog: 2069,
 			target: 3001
 		});
 		assert.deepEqual(await validateApprovedReaderRelease(), { reviews: 201, citations: 461 });

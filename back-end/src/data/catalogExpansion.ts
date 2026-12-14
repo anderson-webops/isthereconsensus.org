@@ -101,6 +101,7 @@ import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-meas
 import { windOperationsClaims } from "./claim-expansion-2026-12-wind-operations.js";
 import { windowGlassClaims } from "./claim-expansion-2026-12-window-glass.js";
 import { winterRoadClaims } from "./claim-expansion-2026-12-winter-roads.js";
+import { woodMaterialsClaims } from "./claim-expansion-2026-12-wood-materials.js";
 
 export const CATALOG_ENTRY_GOAL = 3001;
 export const catalogExpansionReleases = [
@@ -603,6 +604,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-labor-measurements-2026-12-14",
 		claims: laborMeasurementsClaims,
 		dataSha256: "f9759d5ff64fa92a69f54c7d68bf4fc8823b3cffa5b7a616d613d195ea9448d4"
+	},
+	{
+		id: "catalog-3001-wood-materials-2026-12-14",
+		claims: woodMaterialsClaims,
+		dataSha256: "f01c1010e1290238a119bf7606d42c231183e66a5357ad3dfbee71277f5cc2e3"
 	}
 ];
 
