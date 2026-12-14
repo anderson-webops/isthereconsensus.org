@@ -80,6 +80,7 @@ import { floodMappingClaims } from "./claim-expansion-2026-12-flood-mapping.js";
 import { foodLabelClaims } from "./claim-expansion-2026-12-food-labels.js";
 import { forecastInterpretationClaims } from "./claim-expansion-2026-12-forecast-interpretation.js";
 import { forestInventoryClaims } from "./claim-expansion-2026-12-forest-inventory.js";
+import { geologicMapsClaims } from "./claim-expansion-2026-12-geologic-maps.js";
 import { geothermalSystemsClaims } from "./claim-expansion-2026-12-geothermal-systems.js";
 import { glacierLandscapeClaims } from "./claim-expansion-2026-12-glacier-landscapes.js";
 import { groundwaterClaims } from "./claim-expansion-2026-12-groundwater.js";
@@ -957,6 +958,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-media-audience-2026-12-14",
 		claims: mediaAudienceClaims,
 		dataSha256: "ba1aa135fc7ff6919e461b1c96a68b737813aa9b8c6611b795e1834dbe215455"
+	},
+	{
+		id: "catalog-3001-geologic-maps-2026-12-14",
+		claims: geologicMapsClaims,
+		dataSha256: "4b1e7e8b78a14bec0221c51d24b1ca7f2fe4c4293fd7be2458222509debe0d2c"
 	}
 ];
 
