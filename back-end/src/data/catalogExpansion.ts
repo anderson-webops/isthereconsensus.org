@@ -150,6 +150,7 @@ import { volcanoProcessesClaims } from "./claim-expansion-2026-12-volcano-proces
 import { wasteStatisticsClaims } from "./claim-expansion-2026-12-waste-statistics.js";
 import { waterDistributionClaims } from "./claim-expansion-2026-12-water-distribution.js";
 import { waterQualityMeasurementsClaims } from "./claim-expansion-2026-12-water-quality-measurements.js";
+import { waterUseStatisticsClaims } from "./claim-expansion-2026-12-water-use-statistics.js";
 import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-measurements.js";
 import { weatherRadarClaims } from "./claim-expansion-2026-12-weather-radar.js";
 import { wetlandInventoryClaims } from "./claim-expansion-2026-12-wetland-inventory.js";
@@ -939,6 +940,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-construction-spending-2026-12-14",
 		claims: constructionSpendingClaims,
 		dataSha256: "d1783c60d9fb9a4cfa8847a5824a23496728a169bcd21e3b16105e42f955d98e"
+	},
+	{
+		id: "catalog-3001-water-use-statistics-2026-12-14",
+		claims: waterUseStatisticsClaims,
+		dataSha256: "9a77dd22f8e2b983360a6b7c1f7a031bd39e5173fe79fb327dc649415c528f63"
 	}
 ];
 
