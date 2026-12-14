@@ -57,6 +57,7 @@ import { groundwaterClaims } from "./claim-expansion-2026-12-groundwater.js";
 import { guidedPracticeClaims } from "./claim-expansion-2026-12-guided-practice.js";
 import { historicalSourcesClaims } from "./claim-expansion-2026-12-historical-sources.js";
 import { householdIndicatorsClaims } from "./claim-expansion-2026-12-household-indicators.js";
+import { housingStatisticsClaims } from "./claim-expansion-2026-12-housing-statistics.js";
 import { hydropowerClaims } from "./claim-expansion-2026-12-hydropower.js";
 import { lakeSystemsClaims } from "./claim-expansion-2026-12-lake-systems.js";
 import { languageClaims } from "./claim-expansion-2026-12-language.js";
@@ -513,6 +514,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-lighting-measurements-2026-12-14",
 		claims: lightingMeasurementsClaims,
 		dataSha256: "1457451fdc8141731a078dfbd381bf5c0a8377c609f6513bda5c31bec234349e"
+	},
+	{
+		id: "catalog-3001-housing-statistics-2026-12-14",
+		claims: housingStatisticsClaims,
+		dataSha256: "9ed02bb399b4e813c90431a9d29b9d9e686488d4b47956ed5ab945dd82b37428"
 	}
 ];
 
