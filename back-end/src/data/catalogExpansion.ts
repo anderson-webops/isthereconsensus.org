@@ -75,6 +75,7 @@ import { everydayHeatClaims } from "./claim-expansion-2026-12-everyday-heat.js";
 import { everydayMachineClaims } from "./claim-expansion-2026-12-everyday-machines.js";
 import { everydayMagnetismClaims } from "./claim-expansion-2026-12-everyday-magnetism.js";
 import { evidenceSynthesisClaims } from "./claim-expansion-2026-12-evidence-synthesis.js";
+import { farmStructureStatisticsClaims } from "./claim-expansion-2026-12-farm-structure-statistics.js";
 import { fisheryAssessmentsClaims } from "./claim-expansion-2026-12-fishery-assessments.js";
 import { floodMappingClaims } from "./claim-expansion-2026-12-flood-mapping.js";
 import { foodLabelClaims } from "./claim-expansion-2026-12-food-labels.js";
@@ -969,6 +970,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-soil-survey-2026-12-14",
 		claims: soilSurveyClaims,
 		dataSha256: "fb965080bfaa8be689df398a2683dbb8162642472c207fc3b4d1912efaee8546"
+	},
+	{
+		id: "catalog-3001-farm-structure-statistics-2026-12-14",
+		claims: farmStructureStatisticsClaims,
+		dataSha256: "53236d299fb69eb1966b4964cd3cb4af3936b9eec7f0b3670f2a20f324f3c30b"
 	}
 ];
 
