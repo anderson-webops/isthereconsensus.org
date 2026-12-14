@@ -97,6 +97,7 @@ import { timekeepingClaims } from "./claim-expansion-2026-12-timekeeping.js";
 import { tradeStatisticsClaims } from "./claim-expansion-2026-12-trade-statistics.js";
 import { transitMeasurementsClaims } from "./claim-expansion-2026-12-transit-measurements.js";
 import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
+import { utilityBillingClaims } from "./claim-expansion-2026-12-utility-billing.js";
 import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-measurements.js";
 import { windOperationsClaims } from "./claim-expansion-2026-12-wind-operations.js";
 import { windowGlassClaims } from "./claim-expansion-2026-12-window-glass.js";
@@ -609,6 +610,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-wood-materials-2026-12-14",
 		claims: woodMaterialsClaims,
 		dataSha256: "f01c1010e1290238a119bf7606d42c231183e66a5357ad3dfbee71277f5cc2e3"
+	},
+	{
+		id: "catalog-3001-utility-billing-2026-12-14",
+		claims: utilityBillingClaims,
+		dataSha256: "572fd1b95fa034615e9a31f02ece62d1b0fdda2c1d69f60457d7377d15b9fbe5"
 	}
 ];
 
