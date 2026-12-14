@@ -110,6 +110,7 @@ import { observingSpaceClaims } from "./claim-expansion-2026-12-observing-space.
 import { oceanCirculationClaims } from "./claim-expansion-2026-12-ocean-circulation.js";
 import { oceanMappingClaims } from "./claim-expansion-2026-12-ocean-mapping.js";
 import { paperAndPrintingClaims } from "./claim-expansion-2026-12-paper-and-printing.js";
+import { parkVisitationClaims } from "./claim-expansion-2026-12-park-visitation.js";
 import { pavementPerformanceClaims } from "./claim-expansion-2026-12-pavement-performance.js";
 import { photovoltaicPerformanceClaims } from "./claim-expansion-2026-12-photovoltaic-performance.js";
 import { pollingMethodsClaims } from "./claim-expansion-2026-12-polling-methods.js";
@@ -945,6 +946,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-water-use-statistics-2026-12-14",
 		claims: waterUseStatisticsClaims,
 		dataSha256: "9a77dd22f8e2b983360a6b7c1f7a031bd39e5173fe79fb327dc649415c528f63"
+	},
+	{
+		id: "catalog-3001-park-visitation-2026-12-14",
+		claims: parkVisitationClaims,
+		dataSha256: "a95926183157b001975a2ee78ef04640353558d621ac80faf7bc1113281c7ac4"
 	}
 ];
 
