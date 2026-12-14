@@ -76,6 +76,7 @@ import { speechPerceptionClaims } from "./claim-expansion-2026-12-speech-percept
 import { statisticalComparisonClaims } from "./claim-expansion-2026-12-statistical-comparisons.js";
 import { streamflowClaims } from "./claim-expansion-2026-12-streamflow.js";
 import { timekeepingClaims } from "./claim-expansion-2026-12-timekeeping.js";
+import { tradeStatisticsClaims } from "./claim-expansion-2026-12-trade-statistics.js";
 import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
 import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-measurements.js";
 import { winterRoadClaims } from "./claim-expansion-2026-12-winter-roads.js";
@@ -471,6 +472,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-soil-measurements-2026-12-13",
 		claims: soilMeasurementsClaims,
 		dataSha256: "13e980830f6521af2ebc7eb9257ed0cb8e638414f4fc4c13d006c7761c4fec1a"
+	},
+	{
+		id: "catalog-3001-trade-statistics-2026-12-13",
+		claims: tradeStatisticsClaims,
+		dataSha256: "e139dddb671283782671df4551865c15edf1d1d60fcd4e4641e3061d27b058b1"
 	}
 ];
 
