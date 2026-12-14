@@ -79,6 +79,7 @@ import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
 import { observingSpaceClaims } from "./claim-expansion-2026-12-observing-space.js";
 import { oceanCirculationClaims } from "./claim-expansion-2026-12-ocean-circulation.js";
 import { oceanMappingClaims } from "./claim-expansion-2026-12-ocean-mapping.js";
+import { paperAndPrintingClaims } from "./claim-expansion-2026-12-paper-and-printing.js";
 import { pavementPerformanceClaims } from "./claim-expansion-2026-12-pavement-performance.js";
 import { pollingMethodsClaims } from "./claim-expansion-2026-12-polling-methods.js";
 import { populationMeasureClaims } from "./claim-expansion-2026-12-population-measures.js";
@@ -681,6 +682,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-textile-properties-2026-12-14",
 		claims: textilePropertiesClaims,
 		dataSha256: "07742ac4bf34138be6619ac20a9f2b4dc0813a9922ca132949454141fde20228"
+	},
+	{
+		id: "catalog-3001-paper-and-printing-2026-12-14",
+		claims: paperAndPrintingClaims,
+		dataSha256: "c329f25e435fb54cd1b5f1adaa9ce301dda81e4d4adb9d4d00f95521f2741922"
 	}
 ];
 
