@@ -130,6 +130,7 @@ import { terrainMappingClaims } from "./claim-expansion-2026-12-terrain-mapping.
 import { textilePropertiesClaims } from "./claim-expansion-2026-12-textile-properties.js";
 import { timeUseStatisticsClaims } from "./claim-expansion-2026-12-time-use-statistics.js";
 import { timekeepingClaims } from "./claim-expansion-2026-12-timekeeping.js";
+import { tourismStatisticsClaims } from "./claim-expansion-2026-12-tourism-statistics.js";
 import { tradeStatisticsClaims } from "./claim-expansion-2026-12-trade-statistics.js";
 import { transitMeasurementsClaims } from "./claim-expansion-2026-12-transit-measurements.js";
 import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
@@ -861,6 +862,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-crop-statistics-2026-12-14",
 		claims: cropStatisticsClaims,
 		dataSha256: "01443cc1bbf3f002fc82f6a57cabf17333f8aa7bab93b24ca69a0008d617ce34"
+	},
+	{
+		id: "catalog-3001-tourism-statistics-2026-12-14",
+		claims: tourismStatisticsClaims,
+		dataSha256: "bb3df2cf6bfe811c04702b5f0c6d93976f66e519f5dcb9339a601bf5fbd68e3e"
 	}
 ];
 
