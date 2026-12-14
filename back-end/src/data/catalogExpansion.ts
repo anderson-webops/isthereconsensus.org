@@ -74,6 +74,7 @@ import { fisheryAssessmentsClaims } from "./claim-expansion-2026-12-fishery-asse
 import { floodMappingClaims } from "./claim-expansion-2026-12-flood-mapping.js";
 import { foodLabelClaims } from "./claim-expansion-2026-12-food-labels.js";
 import { forecastInterpretationClaims } from "./claim-expansion-2026-12-forecast-interpretation.js";
+import { forestInventoryClaims } from "./claim-expansion-2026-12-forest-inventory.js";
 import { geothermalSystemsClaims } from "./claim-expansion-2026-12-geothermal-systems.js";
 import { glacierLandscapeClaims } from "./claim-expansion-2026-12-glacier-landscapes.js";
 import { groundwaterClaims } from "./claim-expansion-2026-12-groundwater.js";
@@ -867,6 +868,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-tourism-statistics-2026-12-14",
 		claims: tourismStatisticsClaims,
 		dataSha256: "bb3df2cf6bfe811c04702b5f0c6d93976f66e519f5dcb9339a601bf5fbd68e3e"
+	},
+	{
+		id: "catalog-3001-forest-inventory-2026-12-14",
+		claims: forestInventoryClaims,
+		dataSha256: "09f4d7fda700ddf3455a6853c9d3948dd8e741a9a7513f3620b9e51bb4dee107"
 	}
 ];
 
