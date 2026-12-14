@@ -91,6 +91,7 @@ import { speechPerceptionClaims } from "./claim-expansion-2026-12-speech-percept
 import { statisticalComparisonClaims } from "./claim-expansion-2026-12-statistical-comparisons.js";
 import { stellarMeasurementsClaims } from "./claim-expansion-2026-12-stellar-measurements.js";
 import { streamflowClaims } from "./claim-expansion-2026-12-streamflow.js";
+import { telescopeMeasurementsClaims } from "./claim-expansion-2026-12-telescope-measurements.js";
 import { timekeepingClaims } from "./claim-expansion-2026-12-timekeeping.js";
 import { tradeStatisticsClaims } from "./claim-expansion-2026-12-trade-statistics.js";
 import { transitMeasurementsClaims } from "./claim-expansion-2026-12-transit-measurements.js";
@@ -591,6 +592,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-archaeological-chronology-2026-12-14",
 		claims: archaeologicalChronologyClaims,
 		dataSha256: "678757c4e987a2a8bc3172d8d610d700d99ff65ed714f79b68f92be814cde71a"
+	},
+	{
+		id: "catalog-3001-telescope-measurements-2026-12-14",
+		claims: telescopeMeasurementsClaims,
+		dataSha256: "727fa695bd589ef4d463e40d49bf103e26292a8543aa957104469f38c582c329"
 	}
 ];
 
