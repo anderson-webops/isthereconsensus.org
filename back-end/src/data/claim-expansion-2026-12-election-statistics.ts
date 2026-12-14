@@ -34,7 +34,7 @@ export const electionStatisticsClaims = [
 		]
 	}),
 	electionStatisticsEntry({
-		slug: "-is-voting-age-citizen-population-the-same-as-voting-eligible-population",
+		slug: "is-voting-age-citizen-population-the-same-as-voting-eligible-population",
 		title: "Is the citizen voting-age population the same as the voting-eligible population?",
 		bottomLine: "No. The citizen voting-age population estimates U.S. citizens aged 18 or older. A voting-eligible population estimate also tries to account for eligibility conditions and, in some national estimates, eligible citizens living abroad. Check which measure a source uses rather than treating the names as interchangeable.",
 		stableCore: ["Citizen voting-age population is defined by citizenship and age.", "Voting-eligible estimates apply further adjustments."],
@@ -51,7 +51,7 @@ export const electionStatisticsClaims = [
 		]
 	}),
 	electionStatisticsEntry({
-		slug: "-do-votes-in-the-top-race-equal-the-total-number-of-ballots-counted",
+		slug: "do-votes-in-the-top-race-equal-the-total-number-of-ballots-counted",
 		title: "Do votes in the top race equal the total number of ballots counted?",
 		bottomLine: "Not necessarily. A voter can leave a contest blank and still cast a ballot with choices in other contests. Votes for the highest office are sometimes used as a substitute when total ballots are unavailable. That number can be lower than the number of counted ballots.",
 		stableCore: ["Ballots and votes for one office have different units.", "Some turnout series use votes in a contest as a fallback."],
@@ -68,7 +68,7 @@ export const electionStatisticsClaims = [
 		]
 	}),
 	electionStatisticsEntry({
-		slug: "-is-census-reported-voting-the-same-as-an-official-ballot-count",
+		slug: "is-census-reported-voting-the-same-as-an-official-ballot-count",
 		title: "Is Census-reported voting the same as an official ballot count?",
 		bottomLine: "No. The Census Bureau's voting supplement estimates participation from survey responses. Election officials report administrative counts of ballots and votes. These can differ because they measure different populations or events and because survey answers and nonresponse affect the estimates.",
 		stableCore: ["Census turnout figures summarize responses to a survey.", "Official election results come from election administration records."],
@@ -85,7 +85,7 @@ export const electionStatisticsClaims = [
 		]
 	}),
 	electionStatisticsEntry({
-		slug: "-do-inactive-registration-records-count-as-ballots-cast",
+		slug: "do-inactive-registration-records-count-as-ballots-cast",
 		title: "Do inactive voter registration records count as ballots cast?",
 		bottomLine: "No. Inactive is a voter registration status, not a record that someone participated in an election. Some jurisdictions include inactive records in registration totals, while others do not report the same categories. Compare actual ballot counts when examining turnout rather than reading participation from registration status.",
 		stableCore: ["Registration status and ballot participation are separate fields.", "Jurisdictions differ in how status categories appear in published totals."],
@@ -102,7 +102,7 @@ export const electionStatisticsClaims = [
 		]
 	}),
 	electionStatisticsEntry({
-		slug: "-are-voter-registration-transactions-the-number-of-newly-registered-people",
+		slug: "are-voter-registration-transactions-the-number-of-newly-registered-people",
 		title: "Are voter registration transactions a count of people newly registered?",
 		bottomLine: "No. A transaction can be an update to an existing registration as well as an application from a new voter. The Election Assistance Commission reports these separately when jurisdictions can provide the detail. A year with many transactions can therefore have fewer new registrations than the transaction total suggests.",
 		stableCore: ["One record category describes activity, not necessarily new people.", "Updates are distinct from first-time registration in a jurisdiction."],
@@ -119,7 +119,7 @@ export const electionStatisticsClaims = [
 		]
 	}),
 	electionStatisticsEntry({
-		slug: "-does-the-number-of-mail-ballots-sent-tell-you-how-many-were-counted",
+		slug: "does-the-number-of-mail-ballots-sent-tell-you-how-many-were-counted",
 		title: "Does the number of mail ballots sent tell you how many were counted?",
 		bottomLine: "No. Sending, returning and counting a ballot are separate steps. Some voters who are sent a ballot may vote another way or not vote at all. Some returned ballots may not be counted. Use the published count of accepted or counted ballots for questions about votes included in results.",
 		stableCore: ["Ballots sent and returned are distinct counts.", "Returned ballots can have different outcomes after review."],
@@ -136,7 +136,7 @@ export const electionStatisticsClaims = [
 		]
 	}),
 	electionStatisticsEntry({
-		slug: "-can-a-ballot-returned-at-a-drop-box-still-count-as-a-mail-ballot",
+		slug: "can-a-ballot-returned-at-a-drop-box-still-count-as-a-mail-ballot",
 		title: "Can a ballot returned at a drop box still count as a mail ballot?",
 		bottomLine: "Yes. In election administration reports, mail ballot can describe the type of ballot, even if the voter returns it by drop box or in person where allowed. The number of mail ballots and the number returned through the postal system are therefore different measures.",
 		stableCore: ["Ballot type and return channel are separate attributes.", "A report can track drop-box returns within mail-ballot voting."],
@@ -153,7 +153,7 @@ export const electionStatisticsClaims = [
 		]
 	}),
 	electionStatisticsEntry({
-		slug: "-does-a-mail-ballot-rejection-rate-usually-use-ballots-sent-as-its-denominator",
+		slug: "does-a-mail-ballot-rejection-rate-usually-use-ballots-sent-as-its-denominator",
 		title: "Does the EAC’s mail-ballot rejection rate use all ballots that were sent?",
 		bottomLine: "No. The Election Assistance Commission's reporting compares rejected mail ballots with returned mail ballots. Ballots that were never returned are not rejected. Dividing the same rejections by every ballot issued would produce a different rate, answering a different question.",
 		stableCore: ["Returned ballots are the relevant base for this rejection rate.", "An unreturned ballot and a rejected ballot are different outcomes."],
@@ -170,7 +170,7 @@ export const electionStatisticsClaims = [
 		]
 	}),
 	electionStatisticsEntry({
-		slug: "-are-all-provisional-ballots-counted-in-full",
+		slug: "are-all-provisional-ballots-counted-in-full",
 		title: "Are all provisional ballots counted in full?",
 		bottomLine: "No. A provisional ballot can be held for an eligibility review. Election administration reports distinguish provisional ballots counted in full, counted in part, and rejected. A tally of provisional ballots submitted therefore cannot tell you the final number of votes counted for a particular contest.",
 		stableCore: ["A provisional submission still requires review.", "A counted-in-part ballot can contribute votes to some contests only."],
@@ -187,7 +187,7 @@ export const electionStatisticsClaims = [
 		]
 	}),
 	electionStatisticsEntry({
-		slug: "-does-a-dash-in-election-administration-survey-data-mean-zero",
+		slug: "does-a-dash-in-election-administration-survey-data-mean-zero",
 		title: "Does a dash in Election Administration and Voting Survey tables mean zero?",
 		bottomLine: "Not necessarily. In the report's mail-ballot tables, a dash can reflect unavailable data, an inapplicable item, a valid skip or a blank response. A reported zero is different. Check that table's note rather than replacing all dashes with zeros when building totals.",
 		stableCore: ["The table distinguishes missing or inapplicable responses from reported figures.", "The meaning of a display symbol comes from the table notes."],
@@ -204,7 +204,7 @@ export const electionStatisticsClaims = [
 		]
 	}),
 	electionStatisticsEntry({
-		slug: "-are-election-night-results-final-election-results",
+		slug: "are-election-night-results-final-election-results",
 		title: "Are election-night results the final election results?",
 		bottomLine: "No. Election-night totals are generally unofficial. Election officials can still count eligible ballots, verify tabulations and complete the canvass before certification. Read the status and date attached to a result before comparing it with other figures or treating it as final.",
 		stableCore: ["Unofficial reporting can continue while eligible ballots are processed.", "Certification is separate from releasing an early total."],
@@ -221,7 +221,7 @@ export const electionStatisticsClaims = [
 		]
 	}),
 	electionStatisticsEntry({
-		slug: "-is-a-post-election-audit-always-a-recount-of-every-ballot",
+		slug: "is-a-post-election-audit-always-a-recount-of-every-ballot",
 		title: "Is a post-election audit always a recount of every ballot?",
 		bottomLine: "No. An audit can check a sample of ballots or other evidence against the tabulation. A recount is a new count for the contest or set of ballots specified under the applicable procedure. These processes serve different purposes, and their scope depends on the jurisdiction and type of review.",
 		stableCore: ["An audit can use a sample to verify part of the evidence.", "A recount revisits the tally under a defined set of rules."],

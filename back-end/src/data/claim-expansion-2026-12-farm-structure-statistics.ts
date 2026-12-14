@@ -34,7 +34,7 @@ export const farmStructureStatisticsClaims = [
 		]
 	}),
 	farmStatisticsEntry({
-		slug: "-does-land-in-farms-count-only-cropland",
+		slug: "does-land-in-farms-count-only-cropland",
 		title: "Does “land in farms” count only cropland?",
 		bottomLine: "No. USDA's land-in-farms series can include pasture, grazing land, woodland and other land that is part of a farm's operation. Harvested cropland is a narrower measure. A change in land in farms need not represent the same change in acres planted or harvested.",
 		stableCore: ["Land in farms covers more uses than crop production.", "Harvested cropland is reported as a separate category."],
@@ -51,7 +51,7 @@ export const farmStructureStatisticsClaims = [
 		]
 	}),
 	farmStatisticsEntry({
-		slug: "-does-usda-count-rented-acreage-in-the-operators-farm-size",
+		slug: "does-usda-count-rented-acreage-in-the-operators-farm-size",
 		title: "Does USDA count rented acreage in the operator’s farm size?",
 		bottomLine: "Yes. The land-in-farms measure includes land the operator owns and operates and land rented from others as part of that operation. A 300-acre farm can therefore include land the operator does not own. The size of the operated farm and the operator's landholdings answer different questions.",
 		stableCore: ["Operation size can include both owned and rented land.", "An owner and an operator can be different people."],
@@ -68,7 +68,7 @@ export const farmStructureStatisticsClaims = [
 		]
 	}),
 	farmStatisticsEntry({
-		slug: "-does-the-number-of-farm-producers-equal-the-number-of-farms",
+		slug: "does-the-number-of-farm-producers-equal-the-number-of-farms",
 		title: "Does the number of farm producers equal the number of farms?",
 		bottomLine: "No. A farm is an operation, while the Census of Agriculture can count several people involved in its decisions as producers. In the 2022 census producer tables, data could be collected for up to four producers per farm. The producer total can therefore rise or fall differently from the farm count.",
 		stableCore: ["The farm and the producer are different reporting units.", "More than one person can share decisions on a farm."],
@@ -85,7 +85,7 @@ export const farmStructureStatisticsClaims = [
 		]
 	}),
 	farmStatisticsEntry({
-		slug: "-does-the-usda-landlord-survey-count-each-tenant-only-once",
+		slug: "does-the-usda-landlord-survey-count-each-tenant-only-once",
 		title: "Does USDA’s agricultural landlord survey count each tenant only once?",
 		bottomLine: "No. In USDA's 2024 landlord survey publication, the number of tenants counts rental arrangements reported by landlords. If two landlords both rent acreage to the same tenant, each can report that tenant. A total of arrangements cannot establish how many distinct tenants rent agricultural land.",
 		stableCore: ["The published tenant count uses landlord-reported relationships.", "One tenant can rent land from multiple landlords."],
@@ -102,7 +102,7 @@ export const farmStructureStatisticsClaims = [
 		]
 	}),
 	farmStatisticsEntry({
-		slug: "-is-the-average-us-farm-size-the-size-of-the-middle-farm",
+		slug: "is-the-average-us-farm-size-the-size-of-the-middle-farm",
 		title: "Is the average U.S. farm size the size of the middle farm?",
 		bottomLine: "No. The usual published average is total land in farms divided by the number of farms. The median would be the acreage of the middle operation after sorting farms by size. Very large operations can raise the average, so the two measures can tell different stories.",
 		stableCore: ["The arithmetic mean uses aggregate acres and the farm count.", "The median uses the middle position in the acreage distribution."],
@@ -119,7 +119,7 @@ export const farmStructureStatisticsClaims = [
 		]
 	}),
 	farmStatisticsEntry({
-		slug: "-does-a-share-of-farms-equal-their-share-of-agricultural-production-value",
+		slug: "does-a-share-of-farms-equal-their-share-of-agricultural-production-value",
 		title: "Does a share of farms equal those farms’ share of agricultural production value?",
 		bottomLine: "No. A farm count weights every operation equally, while a value-of-production total gives more weight to farms that produce more in dollar terms. A group can include most farms but account for a smaller share of production value. Report which denominator answers the question.",
 		stableCore: ["Farm shares tell how common a type of operation is.", "Production value shares describe a group's economic weight."],
@@ -136,7 +136,7 @@ export const farmStructureStatisticsClaims = [
 		]
 	}),
 	farmStatisticsEntry({
-		slug: "-can-an-incorporated-farm-still-count-as-a-family-farm",
+		slug: "can-an-incorporated-farm-still-count-as-a-family-farm",
 		title: "Can an incorporated farm still count as a family farm in USDA statistics?",
 		bottomLine: "Yes. USDA's Economic Research Service classifies family farms by who owns most of the business, including the operator and qualifying relatives. A farm can be incorporated and still be family-owned under that definition. Legal organization, acreage and family ownership are separate characteristics.",
 		stableCore: ["Family classification depends on majority ownership.", "A corporate legal form does not by itself determine who owns the farm."],
@@ -153,7 +153,7 @@ export const farmStructureStatisticsClaims = [
 		]
 	}),
 	farmStatisticsEntry({
-		slug: "-does-usda-classify-small-family-farms-by-acres",
+		slug: "does-usda-classify-small-family-farms-by-acres",
 		title: "Does USDA’s small family farm classification depend on acreage?",
 		bottomLine: "Not in the Economic Research Service typology. It classifies size using gross cash farm income, which is measured before expenses. Acreage and income can differ widely by commodity or region, so a farm with fewer acres need not fall into a lower income-based size category.",
 		stableCore: ["Gross cash farm income is not acreage or net profit.", "Acreage is reported separately as a physical size measure."],
@@ -170,7 +170,7 @@ export const farmStructureStatisticsClaims = [
 		]
 	}),
 	farmStatisticsEntry({
-		slug: "-does-a-cattle-inventory-count-all-cattle-sold-during-the-year",
+		slug: "does-a-cattle-inventory-count-all-cattle-sold-during-the-year",
 		title: "Does a cattle inventory count all cattle sold during the year?",
 		bottomLine: "No. Inventory is a count at a specified date. Sales are a flow over the year. A farm that sold animals before the inventory date may have them in its sales report but not in its inventory. The 2022 agricultural census asked for cattle and calves on the farm on December 31 separately from sales.",
 		stableCore: ["Inventory is a snapshot, while sales cover a period.", "The same operation can report different figures for inventory and sales."],
@@ -187,7 +187,7 @@ export const farmStructureStatisticsClaims = [
 		]
 	}),
 	farmStatisticsEntry({
-		slug: "-does-d-in-a-usda-census-of-agriculture-table-mean-zero",
+		slug: "does-d-in-a-usda-census-of-agriculture-table-mean-zero",
 		title: "Does “D” in a USDA Census of Agriculture table mean zero?",
 		bottomLine: "No. A value marked “(D)” is withheld to avoid revealing information about individual operations. The census uses a separate symbol for zero. A suppressed county value is therefore not evidence that the county had no farms, acreage or sales in that category.",
 		stableCore: ["Disclosure suppression is different from a measured zero.", "The reason for withholding is documented in the table notes."],
@@ -204,7 +204,7 @@ export const farmStructureStatisticsClaims = [
 		]
 	}),
 	farmStatisticsEntry({
-		slug: "-are-annual-usda-farm-number-estimates-the-same-as-a-new-agriculture-census",
+		slug: "are-annual-usda-farm-number-estimates-the-same-as-a-new-agriculture-census",
 		title: "Are annual USDA farm-count estimates the same as a new agriculture census?",
 		bottomLine: "No. The U.S. Census of Agriculture is conducted every five years. USDA also publishes yearly estimates of farm numbers and land in farms. A figure between census years can reflect the annual estimates program without a new census having taken place.",
 		stableCore: ["The census is the periodic detailed enumeration program.", "Annual reports provide estimates for the years between censuses as well."],
@@ -221,7 +221,7 @@ export const farmStructureStatisticsClaims = [
 		]
 	}),
 	farmStatisticsEntry({
-		slug: "-is-farm-household-income-only-money-earned-from-farming",
+		slug: "is-farm-household-income-only-money-earned-from-farming",
 		title: "Is farm household income only money earned from farming?",
 		bottomLine: "No. USDA’s household income measure includes income from farming and from outside the farm. A household can receive wages from another job or other nonfarm income even if its farm business earns little that year. The business's result and the household's total income answer different questions.",
 		stableCore: ["Household income can include off-farm sources.", "Business income describes the agricultural operation rather than all family income."],

@@ -67,6 +67,7 @@ import { demographicStatisticsClaims } from "./claim-expansion-2026-12-demograph
 import { digitalAudioClaims } from "./claim-expansion-2026-12-digital-audio.js";
 import { digitalImagingClaims } from "./claim-expansion-2026-12-digital-imaging.js";
 import { digitalMapsClaims } from "./claim-expansion-2026-12-digital-maps.js";
+import { digitalPreservationClaims } from "./claim-expansion-2026-12-digital-preservation.js";
 import { earthObservationClaims } from "./claim-expansion-2026-12-earth-observation.js";
 import { earthquakeRecordsClaims } from "./claim-expansion-2026-12-earthquake-records.js";
 import { economicHeadlineClaims } from "./claim-expansion-2026-12-economic-headlines.js";
@@ -965,7 +966,7 @@ export const catalogExpansionReleases = [
 	{
 		id: "catalog-3001-media-audience-2026-12-14",
 		claims: mediaAudienceClaims,
-		dataSha256: "ba1aa135fc7ff6919e461b1c96a68b737813aa9b8c6611b795e1834dbe215455"
+		dataSha256: "27d5f1f45b455384dab7d8680e85049326abebff32b1f9e76e724c4f458d6f23"
 	},
 	{
 		id: "catalog-3001-geologic-maps-2026-12-14",
@@ -975,17 +976,17 @@ export const catalogExpansionReleases = [
 	{
 		id: "catalog-3001-soil-survey-2026-12-14",
 		claims: soilSurveyClaims,
-		dataSha256: "fb965080bfaa8be689df398a2683dbb8162642472c207fc3b4d1912efaee8546"
+		dataSha256: "c866089209283aad36c37f48ca2c8e6270d44386f84e311aa07cbbffebe340f2"
 	},
 	{
 		id: "catalog-3001-farm-structure-statistics-2026-12-14",
 		claims: farmStructureStatisticsClaims,
-		dataSha256: "53236d299fb69eb1966b4964cd3cb4af3936b9eec7f0b3670f2a20f324f3c30b"
+		dataSha256: "9c58ec13a7eedf6c62450387ac603f257a32fdbaf1ba60f30ce8b177d6fe0666"
 	},
 	{
 		id: "catalog-3001-broadband-statistics-2026-12-14",
 		claims: broadbandStatisticsClaims,
-		dataSha256: "8881c0ce22476e369cf08c21ecd4eae99b579dbf93005e0319d0925cd40cde74"
+		dataSha256: "c619844a9ded7566d2b6908212f5541fb39050d9e77e64dfce07dd7fc6a2e3d1"
 	},
 	{
 		id: "catalog-3001-patent-statistics-2026-12-14",
@@ -995,22 +996,27 @@ export const catalogExpansionReleases = [
 	{
 		id: "catalog-3001-crash-reporting-2026-12-14",
 		claims: crashReportingClaims,
-		dataSha256: "e495be7d3669c091f1a4c404f4ff90f3ee683bcf9ba697be8e5667501aa513db"
+		dataSha256: "ad5b8dce4c226afdf204e1bbd7835aa0442fffdbebe85be25fd7b39e7b99cb26"
 	},
 	{
 		id: "catalog-3001-building-energy-statistics-2026-12-14",
 		claims: buildingEnergyStatisticsClaims,
-		dataSha256: "e3b0827d466127bff60960080737c175ea35264df06f579fe98e3381f6c9343c"
+		dataSha256: "b10adcaabad9784cf1973265783e6cb0768a22e76af039165e9d324c01e53d88"
 	},
 	{
 		id: "catalog-3001-commuting-statistics-2026-12-14",
 		claims: commutingStatisticsClaims,
-		dataSha256: "4a5052dd61cdfdc1b074b40ecb82870e10216121319dde4e9ffabade5e8b8d6f"
+		dataSha256: "6706d941734464b7b3ca66c5500f559934bd2f4cbb567fe7c1f8319ec1c98378"
 	},
 	{
 		id: "catalog-3001-election-statistics-2026-12-14",
 		claims: electionStatisticsClaims,
-		dataSha256: "bd85a2fb7d6b36b33d191bdd1f3e428ef8240c5127dcc847bc6a10bfdccad5eb"
+		dataSha256: "3230115cc4dfbc30d1728a9600adf9e6013dab04dff19513db15a0b0aa3bd5c8"
+	},
+	{
+		id: "catalog-3001-digital-preservation-2026-12-14",
+		claims: digitalPreservationClaims,
+		dataSha256: "c0dfe99221a56061b353350b940ea14969a590632992513209766034a90b01db"
 	}
 ];
 

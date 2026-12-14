@@ -34,7 +34,7 @@ export const broadbandStatisticsClaims = [
 		]
 	}),
 	broadbandEntry({
-		slug: "-does-fcc-broadband-availability-show-how-many-households-subscribe",
+		slug: "does-fcc-broadband-availability-show-how-many-households-subscribe",
 		title: "Does FCC broadband availability show how many households subscribe?",
 		bottomLine: "No. The National Broadband Map shows where providers report that they can offer service. A household can live at a served location and choose not to subscribe. Census subscription tables and provider connection reports measure different things from map availability.",
 		stableCore: ["Availability describes an offer of service.", "Adoption or subscription describes take-up by customers."],
@@ -51,7 +51,7 @@ export const broadbandStatisticsClaims = [
 		]
 	}),
 	broadbandEntry({
-		slug: "-is-every-apartment-a-separate-dot-on-the-fcc-broadband-map",
+		slug: "is-every-apartment-a-separate-dot-on-the-fcc-broadband-map",
 		title: "Is every apartment a separate dot on the FCC broadband map?",
 		bottomLine: "No. The FCC location dataset does not treat each apartment or condo unit as its own broadband serviceable location. Units are reflected in a unit count for the building's mapped location. A single point can therefore represent a building with many homes.",
 		stableCore: ["A location can represent a multi-unit building.", "Unit counts are distinct from point counts."],
@@ -68,7 +68,7 @@ export const broadbandStatisticsClaims = [
 		]
 	}),
 	broadbandEntry({
-		slug: "-does-the-fcc-broadband-map-show-new-service-as-soon-as-it-opens",
+		slug: "does-the-fcc-broadband-map-show-new-service-as-soon-as-it-opens",
 		title: "Does the FCC broadband map show new service as soon as it opens?",
 		bottomLine: "No. Providers submit information for specified reporting dates. A service may begin after the snapshot used by the map, and a later map release can still represent an earlier as-of date. The snapshot can help compare coverage over time but does not guarantee the status of an address today.",
 		stableCore: ["The reporting date and publication date serve different purposes.", "The dataset is updated periodically rather than continuously for each address."],
@@ -85,7 +85,7 @@ export const broadbandStatisticsClaims = [
 		]
 	}),
 	broadbandEntry({
-		slug: "-does-fcc-mobile-coverage-guarantee-a-signal-indoors",
+		slug: "does-fcc-mobile-coverage-guarantee-a-signal-indoors",
 		title: "Does FCC mobile coverage guarantee a signal indoors?",
 		bottomLine: "No. The National Broadband Map's mobile layer represents modeled outdoor and in-vehicle service under specified assumptions. It does not show indoor coverage. Building materials and the user's device can also affect whether a connection works inside a particular structure.",
 		stableCore: ["The FCC mobile map distinguishes outdoor and vehicle conditions.", "Indoor service is outside that coverage definition."],
@@ -102,7 +102,7 @@ export const broadbandStatisticsClaims = [
 		]
 	}),
 	broadbandEntry({
-		slug: "-does-a-shaded-area-on-a-broadband-map-count-people-the-same-way-for-fixed-and-mobile",
+		slug: "does-a-shaded-area-on-a-broadband-map-count-people-the-same-way-for-fixed-and-mobile",
 		title: "Do the FCC’s fixed and mobile summary maps use the same coverage denominator?",
 		bottomLine: "No. The FCC map shades fixed broadband summaries by the percentage of served units and mobile summaries by the percentage of land area served. A large sparsely populated area can affect the mobile map without representing many households. The two colors cannot be read as directly comparable shares of people served.",
 		stableCore: ["Fixed summary shading refers to units.", "Mobile summary shading refers to area, not population."],
@@ -119,7 +119,7 @@ export const broadbandStatisticsClaims = [
 		]
 	}),
 	broadbandEntry({
-		slug: "-is-the-speed-on-the-national-broadband-map-your-measured-speed",
+		slug: "is-the-speed-on-the-national-broadband-map-your-measured-speed",
 		title: "Is the speed on the National Broadband Map your measured speed?",
 		bottomLine: "No. The FCC fixed map reports speeds providers advertise and say they offer at a location. It does not report the performance a customer actually gets. A measured connection speed can vary by service tier, time of day and how the test was performed.",
 		stableCore: ["The fixed map represents offered speed categories.", "Performance measurements are collected separately from availability."],
@@ -136,7 +136,7 @@ export const broadbandStatisticsClaims = [
 		]
 	}),
 	broadbandEntry({
-		slug: "-does-the-download-speed-on-a-broadband-label-also-give-the-upload-speed",
+		slug: "does-the-download-speed-on-a-broadband-label-also-give-the-upload-speed",
 		title: "Does the download speed on a broadband label also give the upload speed?",
 		bottomLine: "No. Download describes receiving data and upload describes sending it. An internet plan can offer very different speeds in the two directions. Broadband labels list them separately, which matters if a household sends large files or relies on video calls.",
 		stableCore: ["Download and upload are throughput in opposite directions.", "Each direction can have its own typical speed."],
@@ -153,7 +153,7 @@ export const broadbandStatisticsClaims = [
 		]
 	}),
 	broadbandEntry({
-		slug: "-does-higher-broadband-throughput-guarantee-lower-latency",
+		slug: "does-higher-broadband-throughput-guarantee-lower-latency",
 		title: "Does higher broadband throughput guarantee lower latency?",
 		bottomLine: "No. Throughput measures how much data moves per second, while latency measures delay. One connection can transmit a large file faster but take longer to get a response to each message. Compare both figures when the task depends on prompt back-and-forth communication.",
 		stableCore: ["Throughput describes data rate.", "Latency describes delay, often measured as a round trip."],
@@ -170,7 +170,7 @@ export const broadbandStatisticsClaims = [
 		]
 	}),
 	broadbandEntry({
-		slug: "-is-a-broadband-labels-base-monthly-price-always-the-entire-bill",
+		slug: "is-a-broadband-labels-base-monthly-price-always-the-entire-bill",
 		title: "Is a broadband label’s base monthly price always the entire bill?",
 		bottomLine: "No. The base number can be an introductory price, and the label can show a later monthly price, fees or limits separately. The amount paid depends on the plan terms and charges that apply. Compare prices over the same period rather than assuming that the first monthly figure covers everything.",
 		stableCore: ["A label can identify an introductory price and when it ends.", "Some fees and plan terms appear outside the base price field."],
@@ -187,7 +187,7 @@ export const broadbandStatisticsClaims = [
 		]
 	}),
 	broadbandEntry({
-		slug: "-do-several-technologies-on-the-fcc-broadband-map-mean-several-different-providers",
+		slug: "do-several-technologies-on-the-fcc-broadband-map-mean-several-different-providers",
 		title: "Do several technologies on the FCC broadband map mean several different providers?",
 		bottomLine: "No. Fixed availability can be reported separately by provider and technology. If the same provider lists two technologies at an address, the list can show two offers from one provider. Count the providers separately if the question is how many provider choices appear.",
 		stableCore: ["Provider and technology are separate reporting attributes.", "Several offer rows can refer to one provider."],
@@ -204,7 +204,7 @@ export const broadbandStatisticsClaims = [
 		]
 	}),
 	broadbandEntry({
-		slug: "-does-one-fcc-broadband-performance-average-describe-every-household",
+		slug: "does-one-fcc-broadband-performance-average-describe-every-household",
 		title: "Does one FCC broadband performance average describe every household?",
 		bottomLine: "No. The FCC's Measuring Broadband America reports summarize measurements for participating customers and selected service tiers. Averages can differ by provider, tier or time of day. A study average is evidence about the covered sample and period, not a measurement of every address.",
 		stableCore: ["The study observes a panel and selected service tiers.", "Performance can differ between peak periods and other hours."],
@@ -221,7 +221,7 @@ export const broadbandStatisticsClaims = [
 		]
 	}),
 	broadbandEntry({
-		slug: "-is-fixed-wireless-home-broadband-the-same-coverage-map-as-mobile-service",
+		slug: "is-fixed-wireless-home-broadband-the-same-coverage-map-as-mobile-service",
 		title: "Is fixed wireless home broadband shown on the same coverage layer as mobile service?",
 		bottomLine: "No. Fixed wireless is a way to offer internet to a specific location, such as a building. Mobile coverage describes expected connectivity for a device in an area under defined conditions. A phone getting service in the area does not mean a fixed wireless home plan is listed at that address.",
 		stableCore: ["Fixed availability is associated with an address or location.", "Mobile availability summarizes a modeled coverage area."],

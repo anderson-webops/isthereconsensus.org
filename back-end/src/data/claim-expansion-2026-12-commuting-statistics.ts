@@ -34,7 +34,7 @@ export const commutingStatisticsClaims = [
 		]
 	}),
 	commutingEntry({
-		slug: "-does-the-acs-worked-from-home-share-count-everyone-who-worked-remotely-once",
+		slug: "does-the-acs-worked-from-home-share-count-everyone-who-worked-remotely-once",
 		title: "Does the ACS work-from-home share count everyone who worked remotely at least once?",
 		bottomLine: "No. The commuting question asks how the worker usually got to work in the reference week. Someone who worked from home on one day and went to a separate workplace most days can be grouped under their travel mode. A survey asking how many days people worked at home captures a different part of hybrid work.",
 		stableCore: ["The ACS category represents a usual commuting arrangement.", "Any home-based work is a broader measure than usually working from home."],
@@ -51,7 +51,7 @@ export const commutingStatisticsClaims = [
 		]
 	}),
 	commutingEntry({
-		slug: "-does-acs-mean-commute-time-count-home-based-workers-as-zero",
+		slug: "does-acs-mean-commute-time-count-home-based-workers-as-zero",
 		title: "Does ACS mean commute time count home-based workers as having a zero-minute trip?",
 		bottomLine: "No. The published mean travel time to work is for workers who did not work from home. People reported as working from home are outside that denominator, rather than being entered as zero minutes. A larger home-working share can change the group measured without directly adding zeros to its mean.",
 		stableCore: ["The mean is conditional on having a commute in the survey measure.", "A worker classified as working from home is excluded from this mean."],
@@ -68,7 +68,7 @@ export const commutingStatisticsClaims = [
 		]
 	}),
 	commutingEntry({
-		slug: "-does-acs-commute-time-include-the-trip-home",
+		slug: "does-acs-commute-time-include-the-trip-home",
 		title: "Does ACS commute time include the trip home from work?",
 		bottomLine: "No. The American Community Survey asks how long it usually took to get from home to work in the prior week. The answer is one direction, not the sum of the morning and return trips. A 30-minute usual commute therefore does not establish a 60-minute round trip.",
 		stableCore: ["The reported direction is home to workplace.", "Return trips can take a different amount of time."],
@@ -85,7 +85,7 @@ export const commutingStatisticsClaims = [
 		]
 	}),
 	commutingEntry({
-		slug: "-can-census-commute-mode-shares-tell-you-how-people-travel-for-errands",
+		slug: "can-census-commute-mode-shares-tell-you-how-people-travel-for-errands",
 		title: "Can Census commute mode shares tell you how people travel for errands?",
 		bottomLine: "No. The American Community Survey travel questions focus on commuting and do not collect nonwork trips. A place where most workers drive to work can still have a different mode share for nearby shopping or recreation. A household travel survey that asks about more trip purposes is needed to study those journeys.",
 		stableCore: ["ACS commuting measures focus on travel to work.", "Household travel surveys can include shopping and other purposes."],
@@ -102,7 +102,7 @@ export const commutingStatisticsClaims = [
 		]
 	}),
 	commutingEntry({
-		slug: "-why-can-a-city-have-different-commute-statistics-for-residents-and-workers",
+		slug: "why-can-a-city-have-different-commute-statistics-for-residents-and-workers",
 		title: "Why can a city have different commute statistics for residents and workers?",
 		bottomLine: "A resident-based table describes people who live in the city, even if they work outside it. A workplace-based table describes people who work in the city, even if they live elsewhere. The groups overlap, but their commute times and modes can differ because they start and end in different places.",
 		stableCore: ["Residence geography groups people by where they live.", "Workplace geography groups people by where they work."],
@@ -119,7 +119,7 @@ export const commutingStatisticsClaims = [
 		]
 	}),
 	commutingEntry({
-		slug: "-does-a-lodes-job-flow-prove-someone-travels-to-that-workplace",
+		slug: "does-a-lodes-job-flow-prove-someone-travels-to-that-workplace",
 		title: "Does a LODES job flow prove a worker travels to that workplace?",
 		bottomLine: "No. The Census Bureau's LODES program links home and employment locations using administrative records. It cannot establish whether a worker physically travels to that location, works remotely, or goes there only occasionally. Treat it as a job-to-residence link rather than a count of observed commutes.",
 		stableCore: ["LODES uses administrative job and location data.", "It does not measure commute frequency or whether a trip occurred."],
@@ -136,7 +136,7 @@ export const commutingStatisticsClaims = [
 		]
 	}),
 	commutingEntry({
-		slug: "-is-commuter-adjusted-population-a-head-count-at-noon",
+		slug: "is-commuter-adjusted-population-a-head-count-at-noon",
 		title: "Is a commuter-adjusted population estimate a head count at noon?",
 		bottomLine: "No. The Census Bureau starts with resident population, adds workers who work in the area and subtracts workers who live there. This approximates the effect of commuting on the population present during a typical workday. It does not count everyone physically there at a particular hour, such as shoppers or tourists.",
 		stableCore: ["The estimate adjusts population for workplace and residence patterns.", "It is not an observation of the exact number present at one time."],
@@ -153,7 +153,7 @@ export const commutingStatisticsClaims = [
 		]
 	}),
 	commutingEntry({
-		slug: "-do-the-acs-carpool-totals-count-cars-or-workers",
+		slug: "do-the-acs-carpool-totals-count-cars-or-workers",
 		title: "Do ACS carpool totals count cars or workers?",
 		bottomLine: "The usual means-of-transportation table counts workers. Two workers riding together can both be reported as carpoolers while traveling in one vehicle. The survey also has a vehicle estimate that accounts for reported occupancy instead of treating each carpooler as a separate car.",
 		stableCore: ["The commute-mode table counts people traveling to work.", "The vehicle estimate uses fractions based on occupancy."],
@@ -170,7 +170,7 @@ export const commutingStatisticsClaims = [
 		]
 	}),
 	commutingEntry({
-		slug: "-is-an-acs-five-year-commute-estimate-just-a-figure-for-the-last-year",
+		slug: "is-an-acs-five-year-commute-estimate-just-a-figure-for-the-last-year",
 		title: "Is an ACS five-year commute estimate a figure for the last year listed?",
 		bottomLine: "No. The estimate pools data collected across the entire five-year span. It is not a measure of commuting in the last year and it is not calculated by taking a simple average of five published one-year estimates. That matters if travel behavior changed during the period.",
 		stableCore: ["The five-year product reflects a period of data collection.", "Overlapping periods contain much of the same information."],
@@ -187,7 +187,7 @@ export const commutingStatisticsClaims = [
 		]
 	}),
 	commutingEntry({
-		slug: "-why-is-2020-missing-from-some-census-commuting-time-series",
+		slug: "why-is-2020-missing-from-some-census-commuting-time-series",
 		title: "Why is 2020 missing from some Census commuting time series?",
 		bottomLine: "The Census Bureau did not release its standard 2020 ACS one-year product after the pandemic disrupted data collection. It issued experimental estimates instead, and its regular commuting figures omit that one-year result. The gap reflects a comparability decision, not a year without commuters or without any survey information.",
 		stableCore: ["The 2020 one-year experimental release differs from standard ACS estimates.", "Census commuting trend charts omit it to avoid a misleading comparison."],
@@ -204,7 +204,7 @@ export const commutingStatisticsClaims = [
 		]
 	}),
 	commutingEntry({
-		slug: "-does-the-acs-commuting-table-include-separate-trips-for-every-job",
+		slug: "does-the-acs-commuting-table-include-separate-trips-for-every-job",
 		title: "Does the ACS commuting table include a separate commute for every job a worker holds?",
 		bottomLine: "No. The commuting measure describes the job worked for the most hours in the reference week. For a person with two jobs, the commute for the shorter job need not appear in the usual commute table. Surveys with multiple job reports can give a different picture of work travel.",
 		stableCore: ["The ACS describes a main job for commuting questions.", "Multiple jobs do not necessarily produce multiple commute entries."],
@@ -221,7 +221,7 @@ export const commutingStatisticsClaims = [
 		]
 	}),
 	commutingEntry({
-		slug: "-does-a-census-time-leaving-for-work-tell-you-when-workers-arrived",
+		slug: "does-a-census-time-leaving-for-work-tell-you-when-workers-arrived",
 		title: "Does a Census “time leaving for work” estimate tell you when workers arrived?",
 		bottomLine: "No. It describes when workers usually left home for the commute. The survey asks about usual travel duration separately. An estimate of typical departure times should not be read as arrival times, especially when trip lengths differ substantially across workers.",
 		stableCore: ["Departure times describe the start of the commute.", "Arrival depends on both departure and duration."],

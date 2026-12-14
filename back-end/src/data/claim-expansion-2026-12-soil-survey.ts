@@ -34,7 +34,7 @@ export const soilSurveyClaims = [
 		]
 	}),
 	soilSurveyEntry({
-		slug: "-is-dominant-condition-the-same-as-dominant-component-in-a-soil-map",
+		slug: "is-dominant-condition-the-same-as-dominant-component-in-a-soil-map",
 		title: "Is dominant condition the same as dominant component on a soil map?",
 		bottomLine: "No. Dominant component uses the largest individual soil component. Dominant condition combines components with the same rating before finding the largest group. If one component covers 40% and is rated differently from two components covering 35% and 25%, the dominant condition is the rating shared by the latter two.",
 		stableCore: ["Dominant component selects a single component.", "Dominant condition groups the percentages by rating."],
@@ -51,7 +51,7 @@ export const soilSurveyClaims = [
 		]
 	}),
 	soilSurveyEntry({
-		slug: "-does-the-same-soil-map-symbol-identify-the-same-unit-in-different-counties",
+		slug: "does-the-same-soil-map-symbol-identify-the-same-unit-in-different-counties",
 		title: "Does the same soil map symbol identify the same unit in different counties?",
 		bottomLine: "Not necessarily. A short USDA soil map symbol identifies a unit within its survey area. Another survey area can use the same symbol for a different unit. Use the map unit key or the combination of survey-area and unit symbols to match units across area boundaries.",
 		stableCore: ["The short symbol is local to its survey area.", "A map unit key identifies the table record across survey areas."],
@@ -68,7 +68,7 @@ export const soilSurveyClaims = [
 		]
 	}),
 	soilSurveyEntry({
-		slug: "-can-one-soil-series-appear-in-several-mapped-slope-classes",
+		slug: "can-one-soil-series-appear-in-several-mapped-slope-classes",
 		title: "Can one soil series appear in several mapped slope classes?",
 		bottomLine: "Yes. A survey can distinguish phases of the same soil series by slope or another property that matters for land use. For example, the same series can occur on nearly level land and on a slope. The mapped phases can have different interpretations even though the series name is the same.",
 		stableCore: ["A phase can describe a slope class or another property relevant to a use.", "Different map units can share the same soil series."],
@@ -85,7 +85,7 @@ export const soilSurveyClaims = [
 		]
 	}),
 	soilSurveyEntry({
-		slug: "-does-a-twelve-percent-soil-slope-mean-twelve-degrees",
+		slug: "does-a-twelve-percent-soil-slope-mean-twelve-degrees",
 		title: "Does a 12% slope on a soil map mean 12 degrees?",
 		bottomLine: "No. Percent slope is vertical rise divided by horizontal run, multiplied by 100. A slope that rises 12 feet over 100 horizontal feet is 12%, or about 6.8 degrees. A range in the soil map unit name is a slope class, not an exact measurement of every point inside the unit.",
 		stableCore: ["Percent slope and degrees use different units.", "A slope range in the unit name is a class description."],
@@ -102,7 +102,7 @@ export const soilSurveyClaims = [
 		]
 	}),
 	soilSurveyEntry({
-		slug: "-does-depth-to-a-restrictive-soil-layer-always-mean-depth-to-bedrock",
+		slug: "does-depth-to-a-restrictive-soil-layer-always-mean-depth-to-bedrock",
 		title: "Does depth to a restrictive soil layer always mean depth to bedrock?",
 		bottomLine: "No. Bedrock can restrict roots or water movement, but a dense, cemented or frozen layer can also be restrictive. A report specifically for depth to bedrock filters for that kind of layer. A more general restriction depth can refer to a shallower layer of a different kind.",
 		stableCore: ["Several kinds of layers can restrict root growth or movement of water.", "Depth and kind are separate data fields."],
@@ -119,7 +119,7 @@ export const soilSurveyClaims = [
 		]
 	}),
 	soilSurveyEntry({
-		slug: "-does-available-water-capacity-tell-you-how-wet-the-soil-is-today",
+		slug: "does-available-water-capacity-tell-you-how-wet-the-soil-is-today",
 		title: "Does a soil’s available water capacity tell you how wet it is today?",
 		bottomLine: "No. Available water capacity estimates the water held between field capacity, after excess water has drained, and the point at which plants can no longer extract enough to recover from wilting. It describes storage capacity, not how much of that capacity is filled now. The same soil can be dry after a rainless period and wetter after rain.",
 		stableCore: ["The measure concerns plant-available storage between reference moisture levels.", "Current moisture depends on recent weather and water use."],
@@ -136,7 +136,7 @@ export const soilSurveyClaims = [
 		]
 	}),
 	soilSurveyEntry({
-		slug: "-what-does-a-over-d-mean-in-a-hydrologic-soil-group",
+		slug: "what-does-a-over-d-mean-in-a-hydrologic-soil-group",
 		title: "What does A/D mean in a hydrologic soil group?",
 		bottomLine: "A/D gives two ratings for the same soil: A if adequately drained and D in the undrained condition. The first letter is not an average or intermediate group. The applicable class depends on the drainage condition assumed for the runoff estimate.",
 		stableCore: ["The first letter in the dual group is for drained conditions.", "The second letter is for undrained conditions."],
@@ -153,7 +153,7 @@ export const soilSurveyClaims = [
 		]
 	}),
 	soilSurveyEntry({
-		slug: "-does-a-hydric-component-mean-an-entire-soil-map-unit-is-hydric",
+		slug: "does-a-hydric-component-mean-an-entire-soil-map-unit-is-hydric",
 		title: "Does a hydric component mean an entire soil map unit is hydric?",
 		bottomLine: "No. A map unit can contain hydric and nonhydric soils. The hydric component may be a small share of that unit, and the component table does not locate every hydric patch. The map is useful for screening; it cannot establish the soil status of each point inside the boundary.",
 		stableCore: ["Hydric lists can include both major and minor components.", "A component's presence is different from the area it occupies."],
@@ -170,7 +170,7 @@ export const soilSurveyClaims = [
 		]
 	}),
 	soilSurveyEntry({
-		slug: "-does-prime-farmland-if-drained-show-that-a-field-is-currently-drained",
+		slug: "does-prime-farmland-if-drained-show-that-a-field-is-currently-drained",
 		title: "Does “prime farmland if drained” show that a field is currently drained?",
 		bottomLine: "No. The phrase is conditional. It says the mapped soil can meet that farmland classification if the drainage condition is satisfied. It does not establish that drains are installed or functioning, or that the field is currently used to grow crops.",
 		stableCore: ["The soil map label includes an explicit condition.", "Current drainage is an on-site fact distinct from the conditional rating."],
@@ -187,7 +187,7 @@ export const soilSurveyClaims = [
 		]
 	}),
 	soilSurveyEntry({
-		slug: "-are-statsgo2-and-ssurgo-just-different-formats-for-the-same-soil-map",
+		slug: "are-statsgo2-and-ssurgo-just-different-formats-for-the-same-soil-map",
 		title: "Are STATSGO2 and SSURGO just different formats for the same soil map?",
 		bottomLine: "No. STATSGO2 is a generalized USDA inventory designed for broad regional planning. SSURGO generally offers finer soil mapping where available. Zooming in on the generalized layer cannot reveal boundaries or smaller soil units that were never included in it.",
 		stableCore: ["STATSGO2 represents soils at a broader scale.", "More detailed SSURGO products retain smaller mapping units."],
@@ -204,7 +204,7 @@ export const soilSurveyClaims = [
 		]
 	}),
 	soilSurveyEntry({
-		slug: "-does-a-ten-meter-soil-grid-mean-the-soil-was-measured-every-ten-meters",
+		slug: "does-a-ten-meter-soil-grid-mean-the-soil-was-measured-every-ten-meters",
 		title: "Does a 10-meter soil grid mean soil was measured every 10 meters?",
 		bottomLine: "No. A USDA gridded soil product can put mapped polygons onto a regular grid. A cell then records the mapped unit assigned at that location rather than a new soil observation. The cell spacing describes the digital representation, not the sampling density or certainty at each cell.",
 		stableCore: ["Grid cells can represent existing map-unit polygons.", "Cell size does not specify spacing between soil field observations."],
@@ -221,7 +221,7 @@ export const soilSurveyClaims = [
 		]
 	}),
 	soilSurveyEntry({
-		slug: "-does-a-favorable-soil-rating-for-one-use-apply-to-every-use",
+		slug: "does-a-favorable-soil-rating-for-one-use-apply-to-every-use",
 		title: "Does a favorable soil rating for one use apply to every use?",
 		bottomLine: "No. Soil survey interpretations are prepared for particular uses and assumptions. Properties that matter for a recreational trail can differ from the properties relevant to crop production or building foundations. The rating is a screening tool for that use, and consequential decisions can require a site investigation.",
 		stableCore: ["Interpretations identify properties relevant to a particular purpose.", "An interpretation is not a universal soil quality label."],

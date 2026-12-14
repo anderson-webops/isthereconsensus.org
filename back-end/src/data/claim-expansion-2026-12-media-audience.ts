@@ -34,7 +34,7 @@ export const mediaAudienceClaims = [
 		]
 	}),
 	mediaEntry({
-		slug: "-does-one-tv-set-mean-one-viewer",
+		slug: "does-one-tv-set-mean-one-viewer",
 		title: "Does one TV set showing a program mean one person is watching?",
 		bottomLine: "No. Several people may watch together, and a device record alone does not identify who is present. A household rating and a person-level audience estimate can therefore differ. Measurement services can use people panels and statistical estimates to account for co-viewing.",
 		stableCore: ["Household or device records do not directly count individual viewers.", "Person-level panels help estimate who watched and how many watched together."],
@@ -51,7 +51,7 @@ export const mediaAudienceClaims = [
 		]
 	}),
 	mediaEntry({
-		slug: "-is-the-average-minute-audience-everyone-who-tuned-in",
+		slug: "is-the-average-minute-audience-everyone-who-tuned-in",
 		title: "Is the average-minute audience everyone who tuned in at some point?",
 		bottomLine: "No. An average-minute audience estimates how many people were watching in a typical minute of the broadcast. Reach counts distinct people who watched enough to qualify over the specified period. If two equal groups watch different halves of a show, the reach can be twice the average-minute audience.",
 		stableCore: ["Average audience measures concurrent viewership averaged over time.", "Reach measures qualifying distinct people across a stated interval."],
@@ -68,7 +68,7 @@ export const mediaAudienceClaims = [
 		]
 	}),
 	mediaEntry({
-		slug: "-does-a-live-plus-seven-rating-only-measure-viewing-on-the-air-date",
+		slug: "does-a-live-plus-seven-rating-only-measure-viewing-on-the-air-date",
 		title: "Does a Live+7 TV rating count only viewing on the original air date?",
 		bottomLine: "No. Live+7 combines live viewing and qualifying playback over the following seven days. A live-only or live-plus-same-day figure uses a shorter window. A program can gain viewers in the longer window even though its original live audience stays the same.",
 		stableCore: ["Ratings can use different playback windows.", "A longer window includes some viewing that occurs after the live airing."],
@@ -85,7 +85,7 @@ export const mediaAudienceClaims = [
 		]
 	}),
 	mediaEntry({
-		slug: "-does-a-c3-rating-measure-the-program-audience",
+		slug: "does-a-c3-rating-measure-the-program-audience",
 		title: "Does a C3 rating measure the program audience?",
 		bottomLine: "It measures the audience for the program's commercial minutes. Nielsen's C3 metric averages qualifying viewing of those commercial minutes live and for three days of playback. A program audience is based on viewing of the program itself, so commercial and program audiences can differ when some people skip ads or stop watching.",
 		stableCore: ["C3 refers to average commercial minutes with a three-day window.", "Program-minute measurements count the program audience instead."],
@@ -102,7 +102,7 @@ export const mediaAudienceClaims = [
 		]
 	}),
 	mediaEntry({
-		slug: "-can-a-longer-series-rank-higher-in-streaming-minutes-with-fewer-viewers",
+		slug: "can-a-longer-series-rank-higher-in-streaming-minutes-with-fewer-viewers",
 		title: "Can a longer series rank higher in streaming minutes with fewer viewers?",
 		bottomLine: "Yes. A ranking by total minutes adds all eligible watch time, including time across a show's episodes. Viewers who watch several long episodes can generate more minutes than a larger audience watching one short episode. A high watch-time rank does not by itself establish higher reach.",
 		stableCore: ["Total minutes combine audience size and viewing duration.", "Deep catalogs can accumulate minutes across many episodes."],
@@ -119,7 +119,7 @@ export const mediaAudienceClaims = [
 		]
 	}),
 	mediaEntry({
-		slug: "-does-nielsens-streaming-top-ten-include-all-phone-viewing",
+		slug: "does-nielsens-streaming-top-ten-include-all-phone-viewing",
 		title: "Does Nielsen’s U.S. Streaming Top 10 include all viewing on phones?",
 		bottomLine: "No. The U.S. chart specifies viewing through television and lists services with program-level data in its reporting systems. It therefore does not measure all time that viewers spent watching the same show on phones or other screens. It also need not include every streaming service.",
 		stableCore: ["The chart's device coverage is part of its definition.", "Provider inclusion depends on the program-level data available."],
@@ -136,7 +136,7 @@ export const mediaAudienceClaims = [
 		]
 	}),
 	mediaEntry({
-		slug: "-do-netflix-reported-views-count-unique-people",
+		slug: "do-netflix-reported-views-count-unique-people",
 		title: "Do Netflix’s reported title views count unique people?",
 		bottomLine: "No. For its title reports, Netflix divides watch hours by the title's runtime. Ten people each watching half of a one-hour title would contribute five runtime-equivalent views. A repeat watch can add watch time as well. The number cannot establish how many different people finished the title.",
 		stableCore: ["The numerator includes qualifying time spent watching.", "Runtime turns total watch time into an equivalent number of full plays."],
@@ -153,7 +153,7 @@ export const mediaAudienceClaims = [
 		]
 	}),
 	mediaEntry({
-		slug: "-do-a-million-ad-impressions-mean-a-million-people-saw-the-ad",
+		slug: "do-a-million-ad-impressions-mean-a-million-people-saw-the-ad",
 		title: "Do a million ad impressions mean a million people saw the ad?",
 		bottomLine: "No. Impressions count qualifying ad deliveries under the reporting method. One person can generate multiple impressions, while some delivery measures do not establish that a person actually saw the ad. Reach aims to count distinct exposed audience members over a specified period.",
 		stableCore: ["Impressions and reach use different counting units.", "Repeat exposures increase impressions without necessarily increasing reach."],
@@ -170,7 +170,7 @@ export const mediaAudienceClaims = [
 		]
 	}),
 	mediaEntry({
-		slug: "-does-an-average-ad-frequency-of-three-mean-everyone-saw-three-ads",
+		slug: "does-an-average-ad-frequency-of-three-mean-everyone-saw-three-ads",
 		title: "Does an average ad frequency of three mean everyone was exposed three times?",
 		bottomLine: "No. Average frequency summarizes exposures among people reached. An average of three could come from one person with one exposure and another with five. The average cannot show how often any given person was exposed or how evenly the impressions were distributed.",
 		stableCore: ["Frequency is an average within the reached audience.", "Different exposure distributions can have the same average."],
@@ -187,7 +187,7 @@ export const mediaAudienceClaims = [
 		]
 	}),
 	mediaEntry({
-		slug: "-does-a-viewable-digital-ad-impression-prove-someone-paid-attention",
+		slug: "does-a-viewable-digital-ad-impression-prove-someone-paid-attention",
 		title: "Does a viewable digital ad impression prove someone paid attention?",
 		bottomLine: "No. A viewable impression means the ad met visibility and duration criteria under the applicable standard. That gives the ad an opportunity to be seen. It does not tell you whether the person looked at it, understood it, or remembered it.",
 		stableCore: ["Viewability is a measurement of opportunity to see.", "Attention requires a distinct measurement with its own method."],
@@ -204,7 +204,7 @@ export const mediaAudienceClaims = [
 		]
 	}),
 	mediaEntry({
-		slug: "-can-you-add-tv-reach-and-streaming-reach-to-count-unique-viewers",
+		slug: "can-you-add-tv-reach-and-streaming-reach-to-count-unique-viewers",
 		title: "Can you add TV and streaming reach to count unique viewers?",
 		bottomLine: "Only if the audiences do not overlap. A person who watched both is counted in each separate reach figure but should count once in combined reach. If TV reached 100 people, streaming reached 70, and 30 were in both groups, the combined reach would be 140 people.",
 		stableCore: ["Summing platform totals can count the same person twice.", "Combined reach depends on the overlap between audiences."],
@@ -221,7 +221,7 @@ export const mediaAudienceClaims = [
 		]
 	}),
 	mediaEntry({
-		slug: "-is-a-live-streams-peak-concurrent-audience-everyone-who-watched",
+		slug: "is-a-live-streams-peak-concurrent-audience-everyone-who-watched",
 		title: "Is a live stream’s peak concurrent audience everyone who watched?",
 		bottomLine: "No. Peak concurrent audience is the largest number watching at the same moment. People can come and go, so the number of distinct people who watched at any point can be much higher. Replay viewers are also outside the live simultaneous peak.",
 		stableCore: ["Concurrency describes a single moment, not cumulative reach.", "Viewers can enter and leave without all being present at the peak."],

@@ -34,7 +34,7 @@ export const crashReportingClaims = [
 		]
 	}),
 	crashReportingEntry({
-		slug: "-is-every-fatal-motor-vehicle-crash-included-in-fars",
+		slug: "is-every-fatal-motor-vehicle-crash-included-in-fars",
 		title: "Is every fatal motor vehicle crash included in FARS?",
 		bottomLine: "No. A qualifying crash must involve a motor vehicle traveling on a trafficway customarily open to the public. A fatal crash in an area outside that scope can be tracked by a different system. The coverage rule depends on how the trafficway is used, rather than simply who owns the land.",
 		stableCore: ["FARS is a census of qualifying traffic crashes.", "Nontraffic vehicle incidents are tracked separately."],
@@ -51,7 +51,7 @@ export const crashReportingClaims = [
 		]
 	}),
 	crashReportingEntry({
-		slug: "-do-traffic-crash-files-count-every-fatal-bicycle-crash",
+		slug: "do-traffic-crash-files-count-every-fatal-bicycle-crash",
 		title: "Do federal motor vehicle traffic crash files count every fatal bicycle crash?",
 		bottomLine: "No. FARS can include a cyclist who is killed in a qualifying crash involving a motor vehicle in transport. A cyclist who falls without any motor vehicle involvement is outside that eligibility rule. A motor vehicle crash count therefore cannot show the total number of cycling deaths from all causes.",
 		stableCore: ["A cyclist can be counted as a nonoccupant in a motor vehicle crash.", "Cycling injuries without motor vehicles are not measured by that requirement."],
@@ -68,7 +68,7 @@ export const crashReportingClaims = [
 		]
 	}),
 	crashReportingEntry({
-		slug: "-are-state-crash-deaths-always-assigned-to-where-the-crash-happened",
+		slug: "are-state-crash-deaths-always-assigned-to-where-the-crash-happened",
 		title: "Are state crash deaths always assigned to where the crash happened?",
 		bottomLine: "No. A traffic crash dataset can group fatalities by crash location. A death-certificate-based table can group them by the person's residence. If a resident of one state is killed in a crash in another, the two reporting methods can place that death in different states.",
 		stableCore: ["Crash location and residence are separate geographic fields.", "The two series answer different questions about a state's burden."],
@@ -85,7 +85,7 @@ export const crashReportingClaims = [
 		]
 	}),
 	crashReportingEntry({
-		slug: "-does-no-recorded-distraction-prove-a-driver-was-not-distracted",
+		slug: "does-no-recorded-distraction-prove-a-driver-was-not-distracted",
 		title: "Does no recorded distraction prove a driver wasn’t distracted?",
 		bottomLine: "No. Crash investigators cannot always determine what the driver was doing before a crash. Reporting guidance distinguishes unknown distraction from a determination that the driver was not distracted. A recorded count of distraction-affected crashes can miss cases where the evidence was unavailable.",
 		stableCore: ["Unknown is different from a finding of no distraction.", "Distraction can be hard to reconstruct from available evidence."],
@@ -102,7 +102,7 @@ export const crashReportingClaims = [
 		]
 	}),
 	crashReportingEntry({
-		slug: "-are-all-blood-alcohol-values-in-national-crash-estimates-directly-measured",
+		slug: "are-all-blood-alcohol-values-in-national-crash-estimates-directly-measured",
 		title: "Are all blood alcohol values in national crash estimates directly measured?",
 		bottomLine: "No. NHTSA uses statistical imputation to estimate missing blood alcohol concentrations for some national crash summaries. That method helps estimate group totals when tests are unavailable. It does not establish what a specific untested driver's blood alcohol level actually was.",
 		stableCore: ["A measured test and an imputed value are different kinds of evidence.", "Imputation supports estimates across groups."],
@@ -119,7 +119,7 @@ export const crashReportingClaims = [
 		]
 	}),
 	crashReportingEntry({
-		slug: "-does-speeding-related-always-mean-a-driver-exceeded-the-posted-limit",
+		slug: "does-speeding-related-always-mean-a-driver-exceeded-the-posted-limit",
 		title: "Does a speeding-related crash always mean a driver exceeded the posted limit?",
 		bottomLine: "No. The federal reporting category can include racing, a speeding-related charge, or driving too fast for conditions as reported by police. A driver can be traveling below the posted limit and still be reported as going too fast for conditions. The category is wider than measured speed above a sign.",
 		stableCore: ["The federal variable covers several speed-related circumstances.", "Reported speed involvement is not limited to a measured exceedance."],
@@ -136,7 +136,7 @@ export const crashReportingClaims = [
 		]
 	}),
 	crashReportingEntry({
-		slug: "-does-suspected-serious-injury-in-a-crash-report-mean-a-hospital-confirmed-it",
+		slug: "does-suspected-serious-injury-in-a-crash-report-mean-a-hospital-confirmed-it",
 		title: "Does “suspected serious injury” in a crash report mean a hospital confirmed it?",
 		bottomLine: "No. The police crash reporting category uses observable or reported signs to classify a suspected serious injury. Medical surveillance or a detailed investigation can use clinical information and a separate classification. The two measures can therefore describe different groups of injured people.",
 		stableCore: ["Suspected serious injury is a crash-report classification.", "Clinical injury measures can use records collected later."],
@@ -153,7 +153,7 @@ export const crashReportingClaims = [
 		]
 	}),
 	crashReportingEntry({
-		slug: "-does-the-crash-investigation-sampling-system-cover-every-crash-severity-and-vehicle-combination",
+		slug: "does-the-crash-investigation-sampling-system-cover-every-crash-severity-and-vehicle-combination",
 		title: "Does the Crash Investigation Sampling System include crashes with no towed passenger vehicle?",
 		bottomLine: "No. NHTSA's Crash Investigation Sampling System samples crashes involving at least one passenger vehicle that was towed. Its investigators collect detailed information, but its eligibility differs from the broader Crash Report Sampling System. A finding in the detailed sample cannot automatically be applied to every minor crash or vehicle combination.",
 		stableCore: ["The detailed sample has a passenger-vehicle towing requirement.", "A broader police-report sample serves a different measurement purpose."],
@@ -170,7 +170,7 @@ export const crashReportingClaims = [
 		]
 	}),
 	crashReportingEntry({
-		slug: "-can-an-early-us-traffic-death-estimate-change-when-final-data-arrive",
+		slug: "can-an-early-us-traffic-death-estimate-change-when-final-data-arrive",
 		title: "Can an early U.S. traffic death estimate change when final data arrive?",
 		bottomLine: "Yes. NHTSA can publish a statistical projection before the complete crash records are available. The estimate can change as records are added or revised, including information about people who die after a crash. Compare the same data release if you want to distinguish actual year-to-year change from revisions.",
 		stableCore: ["Early totals can be projections rather than finalized counts.", "Later records can change published values for the same period."],
@@ -187,7 +187,7 @@ export const crashReportingClaims = [
 		]
 	}),
 	crashReportingEntry({
-		slug: "-does-the-critical-reason-code-in-a-crash-study-assign-fault",
+		slug: "does-the-critical-reason-code-in-a-crash-study-assign-fault",
 		title: "Does the “critical reason” code in a crash study assign fault?",
 		bottomLine: "No. In the cited federal crash causation survey, the critical reason describes the immediate reason for a key event just before the crash. NHTSA explicitly cautions against interpreting it as either the full cause or an assignment of fault. Several earlier factors can still have contributed.",
 		stableCore: ["The code describes a limited part of the sequence before impact.", "It does not assign legal fault or comprehensive causation."],
@@ -204,7 +204,7 @@ export const crashReportingClaims = [
 		]
 	}),
 	crashReportingEntry({
-		slug: "-does-a-higher-count-of-automated-driving-crash-reports-mean-a-higher-crash-rate",
+		slug: "does-a-higher-count-of-automated-driving-crash-reports-mean-a-higher-crash-rate",
 		title: "Does a higher count of automated-driving crash reports mean a higher crash rate?",
 		bottomLine: "Not by itself. Public federal incident counts are not adjusted for how far comparable vehicles traveled or when the systems were used. One company can report more crashes and also operate more vehicles over more miles. A rate comparison needs exposure denominators and consistent incident definitions.",
 		stableCore: ["The public report total counts reported incidents.", "The rate also needs a denominator for comparable exposure."],
@@ -221,7 +221,7 @@ export const crashReportingClaims = [
 		]
 	}),
 	crashReportingEntry({
-		slug: "-does-an-alcohol-impaired-driving-fatality-count-only-drivers-who-had-been-drinking",
+		slug: "does-an-alcohol-impaired-driving-fatality-count-only-drivers-who-had-been-drinking",
 		title: "Does an alcohol-impaired driving fatality count include only the impaired drivers?",
 		bottomLine: "No. NHTSA's category counts deaths in crashes involving at least one driver meeting its blood-alcohol threshold. People killed can include passengers, pedestrians and occupants of other vehicles. The label says an impaired driver was involved; it does not assign the entire cause of every crash in the category.",
 		stableCore: ["The impairment criterion applies to at least one driver.", "The fatalities can include any road user killed in the qualifying crash."],

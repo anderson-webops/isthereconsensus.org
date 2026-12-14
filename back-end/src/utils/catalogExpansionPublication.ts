@@ -15,6 +15,7 @@ import { readerExpansionValueHash } from "./readerExpansionProposal.js";
 
 async function validateExpansionEntry(seed: SeedClaim, additions: Set<string>) {
 	const key = `${seed.topicSlug}/${seed.slug}`;
+	if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(seed.slug)) throw new Error(`Expansion slug is not canonical: ${key}.`);
 	if (additions.has(key) || !defaultTopics.some(topic => topic.slug === seed.topicSlug)) throw new Error("Expansion topics and paths must be valid and unique.");
 	additions.add(key);
 	const canonical = defaultClaims.find(claim => claim.topicSlug === seed.topicSlug && claim.slug === seed.slug);

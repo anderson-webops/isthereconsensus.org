@@ -34,7 +34,7 @@ export const buildingEnergyStatisticsClaims = [
 		]
 	}),
 	buildingEnergyEntry({
-		slug: "-is-a-commercial-building-energy-intensity-average-a-simple-average-of-buildings",
+		slug: "is-a-commercial-building-energy-intensity-average-a-simple-average-of-buildings",
 		title: "Is aggregate commercial building energy intensity a simple average of buildings?",
 		bottomLine: "No. The U.S. Energy Information Administration usually reports aggregate intensity as total energy divided by total floor area. A large building contributes more floor area and therefore has more influence than a small one. Taking an average of separate building intensities gives a different statistic unless the weighting happens to agree.",
 		stableCore: ["Aggregate energy intensity uses pooled energy and floor area.", "An unweighted building average gives each building equal influence."],
@@ -51,7 +51,7 @@ export const buildingEnergyStatisticsClaims = [
 		]
 	}),
 	buildingEnergyEntry({
-		slug: "-is-site-energy-the-same-as-source-energy-for-a-building",
+		slug: "is-site-energy-the-same-as-source-energy-for-a-building",
 		title: "Is site energy the same as source energy for a building?",
 		bottomLine: "No. Site energy is used at the building. Source energy also accounts for the energy used to produce and deliver the energy it receives. Electricity can therefore have a higher source value than the energy recorded at the outlet. Keep the same accounting boundary when comparing two buildings.",
 		stableCore: ["Site energy describes use at the property boundary.", "Source energy includes upstream conversion and delivery requirements."],
@@ -68,7 +68,7 @@ export const buildingEnergyStatisticsClaims = [
 		]
 	}),
 	buildingEnergyEntry({
-		slug: "-does-equal-building-electricity-use-mean-equal-greenhouse-gas-emissions",
+		slug: "does-equal-building-electricity-use-mean-equal-greenhouse-gas-emissions",
 		title: "Does equal building electricity use mean equal greenhouse gas emissions?",
 		bottomLine: "Not necessarily. The same number of kilowatt-hours can have different associated emissions where the grid generation mix differs. Building emissions tools can also distinguish location-based estimates from estimates based on qualifying electricity purchases. Compare figures calculated with the same method before attributing differences to building efficiency.",
 		stableCore: ["Electricity use and the emissions assigned to it are different quantities.", "The accounting method and emissions factors affect the comparison."],
@@ -85,7 +85,7 @@ export const buildingEnergyStatisticsClaims = [
 		]
 	}),
 	buildingEnergyEntry({
-		slug: "-does-an-energy-star-score-of-75-mean-a-building-uses-75-percent-less-energy",
+		slug: "does-an-energy-star-score-of-75-mean-a-building-uses-75-percent-less-energy",
 		title: "Does an ENERGY STAR score of 75 mean a building uses 75% less energy?",
 		bottomLine: "No. The building score shows how its adjusted energy performance ranks against similar buildings. A score of 75 is roughly the top quartile, not a percentage reduction in energy use. To find how much less energy the building used, compare its energy quantity to a clearly defined baseline.",
 		stableCore: ["A building score is a relative ranking against peers.", "A percentage reduction compares energy amounts to a baseline."],
@@ -102,7 +102,7 @@ export const buildingEnergyStatisticsClaims = [
 		]
 	}),
 	buildingEnergyEntry({
-		slug: "-does-a-high-energy-star-score-automatically-certify-a-building",
+		slug: "does-a-high-energy-star-score-automatically-certify-a-building",
 		title: "Does a high ENERGY STAR score automatically certify a building?",
 		bottomLine: "No. A score of at least 75 can make a commercial building eligible to apply, but certification also requires verification and approval. The ENERGY STAR program awards certification annually. A score reported without the certification year or status is therefore not proof that certification was awarded.",
 		stableCore: ["A score and an awarded certification are separate records.", "The application requires verification by an eligible licensed professional."],
@@ -119,7 +119,7 @@ export const buildingEnergyStatisticsClaims = [
 		]
 	}),
 	buildingEnergyEntry({
-		slug: "-is-weather-normalized-building-energy-use-the-actual-metered-amount",
+		slug: "is-weather-normalized-building-energy-use-the-actual-metered-amount",
 		title: "Is weather-normalized building energy use the amount actually metered?",
 		bottomLine: "No. Weather normalization estimates what the building would have used under typical local weather, based on how its energy use varies with temperature. The result can differ from the metered total in an unusually cold or hot year. It does not, by itself, remove changes in how the building was operated.",
 		stableCore: ["Metered energy reflects actual conditions during the period.", "Weather normalization applies a modeled weather adjustment."],
@@ -136,7 +136,7 @@ export const buildingEnergyStatisticsClaims = [
 		]
 	}),
 	buildingEnergyEntry({
-		slug: "-does-a-missing-energy-star-building-score-mean-the-building-is-inefficient",
+		slug: "does-a-missing-energy-star-building-score-mean-the-building-is-inefficient",
 		title: "Does a missing ENERGY STAR building score mean the building is inefficient?",
 		bottomLine: "No. A building can have no score because its property type is ineligible or the tool lacks the required data. It can still have reported energy use intensity or other measures. Interpret the missing score as a scoring or data limitation unless there is separate evidence about performance.",
 		stableCore: ["The scoring model is available only where eligibility conditions are met.", "Other benchmarks can exist without a score."],
@@ -153,7 +153,7 @@ export const buildingEnergyStatisticsClaims = [
 		]
 	}),
 	buildingEnergyEntry({
-		slug: "-does-the-us-commercial-buildings-energy-survey-cover-only-businesses",
+		slug: "does-the-us-commercial-buildings-energy-survey-cover-only-businesses",
 		title: "Does the U.S. Commercial Buildings Energy Consumption Survey cover only businesses?",
 		bottomLine: "No. The Energy Information Administration classifies buildings by their main activity for this survey. Eligible commercial buildings can include schools, hospitals and places of worship, not just privately run shops and offices. The survey's definition describes the use of the building rather than whether it operates for profit.",
 		stableCore: ["Commercial in CBECS includes institutional as well as business functions.", "Buildings must meet the survey's scope and size criteria."],
@@ -170,7 +170,7 @@ export const buildingEnergyStatisticsClaims = [
 		]
 	}),
 	buildingEnergyEntry({
-		slug: "-is-the-number-of-us-commercial-buildings-the-number-eia-interviewed",
+		slug: "is-the-number-of-us-commercial-buildings-the-number-eia-interviewed",
 		title: "Is EIA’s national commercial building count the number of buildings it interviewed?",
 		bottomLine: "No. The Commercial Buildings Energy Consumption Survey uses a probability sample to estimate the number of eligible buildings nationwide. Each responding building can represent multiple buildings through its survey weight. The published national total is a population estimate rather than the number of completed interviews.",
 		stableCore: ["A probability sample represents a wider population.", "Adjusted survey weights are used to estimate the total."],
@@ -187,7 +187,7 @@ export const buildingEnergyStatisticsClaims = [
 		]
 	}),
 	buildingEnergyEntry({
-		slug: "-are-commercial-building-heating-and-lighting-totals-metered-separately-in-the-eia-survey",
+		slug: "are-commercial-building-heating-and-lighting-totals-metered-separately-in-the-eia-survey",
 		title: "Are commercial building heating and lighting totals metered separately in the EIA survey?",
 		bottomLine: "Not generally. The Energy Information Administration combines building and energy data with models to estimate how much was used for heating, lighting and other purposes. The resulting national end-use totals are estimates, not readings from separate meters for each activity in every building.",
 		stableCore: ["Building totals and end-use estimates answer different questions.", "Engineering and survey inputs help allocate energy to uses."],
@@ -204,7 +204,7 @@ export const buildingEnergyStatisticsClaims = [
 		]
 	}),
 	buildingEnergyEntry({
-		slug: "-does-sum-of-major-fuels-in-cbecs-cover-every-energy-source",
+		slug: "does-sum-of-major-fuels-in-cbecs-cover-every-energy-source",
 		title: "Does “sum of major fuels” in CBECS cover every energy source?",
 		bottomLine: "No. The Energy Information Administration uses that label for site electricity, natural gas, fuel oil and district heat. A survey can collect information about other sources such as propane without including their amounts in this total. Check the category definition before reading it as all energy used.",
 		stableCore: ["The major-fuels subtotal has a defined list of energy sources.", "Information on whether a source is used is distinct from including it in that subtotal."],
@@ -221,7 +221,7 @@ export const buildingEnergyStatisticsClaims = [
 		]
 	}),
 	buildingEnergyEntry({
-		slug: "-do-commercial-buildings-survey-totals-equal-commercial-energy-sales-totals",
+		slug: "do-commercial-buildings-survey-totals-equal-commercial-energy-sales-totals",
 		title: "Do commercial building energy surveys and commercial energy sales measure the same thing?",
 		bottomLine: "Not exactly. The building survey groups energy use by the type of building. Supply statistics can group sales by classified customer accounts. For example, a meter account's classification may not match the main activity of the building. The two totals can differ even when each is correctly calculated.",
 		stableCore: ["Building-based and account-based reporting have different units.", "Some energy sources and activities have different coverage in the two products."],
