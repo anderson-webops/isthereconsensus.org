@@ -45,6 +45,7 @@ import { cartographyClaims } from "./claim-expansion-2026-12-cartography.js";
 import { censusStatisticsClaims } from "./claim-expansion-2026-12-census-statistics.js";
 import { circuitMeasurementsClaims } from "./claim-expansion-2026-12-circuit-measurements.js";
 import { climateReportingClaims } from "./claim-expansion-2026-12-climate-reporting.js";
+import { coastalSedimentClaims } from "./claim-expansion-2026-12-coastal-sediment.js";
 import { coastalWaterLevelClaims } from "./claim-expansion-2026-12-coastal-water-levels.js";
 import { coastalWaveClaims } from "./claim-expansion-2026-12-coastal-waves.js";
 import { concreteMaterialsClaims } from "./claim-expansion-2026-12-concrete-materials.js";
@@ -789,6 +790,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-cooling-systems-2026-12-14",
 		claims: coolingSystemsClaims,
 		dataSha256: "f151d6d3563c069b55b7998650d0b038adeb6819e68399201a325ab4c169c8b4"
+	},
+	{
+		id: "catalog-3001-coastal-sediment-2026-12-14",
+		claims: coastalSedimentClaims,
+		dataSha256: "aa0391ddcbe94989ef1d6c828dc31b543a596393a2846d4f08cd1f03348b0b0c"
 	}
 ];
 
