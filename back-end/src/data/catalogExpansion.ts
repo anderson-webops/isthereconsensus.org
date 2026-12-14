@@ -115,6 +115,7 @@ import { oceanCirculationClaims } from "./claim-expansion-2026-12-ocean-circulat
 import { oceanMappingClaims } from "./claim-expansion-2026-12-ocean-mapping.js";
 import { paperAndPrintingClaims } from "./claim-expansion-2026-12-paper-and-printing.js";
 import { parkVisitationClaims } from "./claim-expansion-2026-12-park-visitation.js";
+import { patentStatisticsClaims } from "./claim-expansion-2026-12-patent-statistics.js";
 import { pavementPerformanceClaims } from "./claim-expansion-2026-12-pavement-performance.js";
 import { photovoltaicPerformanceClaims } from "./claim-expansion-2026-12-photovoltaic-performance.js";
 import { pollingMethodsClaims } from "./claim-expansion-2026-12-polling-methods.js";
@@ -981,6 +982,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-broadband-statistics-2026-12-14",
 		claims: broadbandStatisticsClaims,
 		dataSha256: "8881c0ce22476e369cf08c21ecd4eae99b579dbf93005e0319d0925cd40cde74"
+	},
+	{
+		id: "catalog-3001-patent-statistics-2026-12-14",
+		claims: patentStatisticsClaims,
+		dataSha256: "1ec3e3c0089bc20c69c6dc5905fe2eaf9fa139da8fa63379dd8ca64cbc535943"
 	}
 ];
 
