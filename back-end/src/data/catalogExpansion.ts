@@ -130,6 +130,7 @@ import { schoolFinanceClaims } from "./claim-expansion-2026-12-school-finance.js
 import { skywatchingClaims } from "./claim-expansion-2026-12-skywatching.js";
 import { snowpackMeasurementsClaims } from "./claim-expansion-2026-12-snowpack-measurements.js";
 import { soilMeasurementsClaims } from "./claim-expansion-2026-12-soil-measurements.js";
+import { soilSurveyClaims } from "./claim-expansion-2026-12-soil-survey.js";
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
 import { solarSystemObservationsClaims } from "./claim-expansion-2026-12-solar-system-observations.js";
 import { soundMeasurementsClaims } from "./claim-expansion-2026-12-sound-measurements.js";
@@ -963,6 +964,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-geologic-maps-2026-12-14",
 		claims: geologicMapsClaims,
 		dataSha256: "4b1e7e8b78a14bec0221c51d24b1ca7f2fe4c4293fd7be2458222509debe0d2c"
+	},
+	{
+		id: "catalog-3001-soil-survey-2026-12-14",
+		claims: soilSurveyClaims,
+		dataSha256: "fb965080bfaa8be689df398a2683dbb8162642472c207fc3b4d1912efaee8546"
 	}
 ];
 
