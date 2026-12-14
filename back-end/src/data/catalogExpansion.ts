@@ -60,6 +60,7 @@ import { skywatchingClaims } from "./claim-expansion-2026-12-skywatching.js";
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
 import { speechPerceptionClaims } from "./claim-expansion-2026-12-speech-perception.js";
 import { statisticalComparisonClaims } from "./claim-expansion-2026-12-statistical-comparisons.js";
+import { timekeepingClaims } from "./claim-expansion-2026-12-timekeeping.js";
 import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
 import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-measurements.js";
 import { winterRoadClaims } from "./claim-expansion-2026-12-winter-roads.js";
@@ -375,6 +376,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-data-visualization-2026-12-13",
 		claims: dataVisualizationClaims,
 		dataSha256: "1ecaa63394df60cff78bb7d6a03f8300f2cadb7b39733f63cbca5a87b92f5d8c"
+	},
+	{
+		id: "catalog-3001-timekeeping-2026-12-13",
+		claims: timekeepingClaims,
+		dataSha256: "6f298eb6346908aad39d9d7d2bcff926635bf32318b1f399c91087863c208126"
 	}
 ];
 
