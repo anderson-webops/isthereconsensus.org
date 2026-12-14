@@ -65,6 +65,7 @@ import { observingSpaceClaims } from "./claim-expansion-2026-12-observing-space.
 import { populationMeasureClaims } from "./claim-expansion-2026-12-population-measures.js";
 import { positioningClaims } from "./claim-expansion-2026-12-positioning.js";
 import { rockClaims } from "./claim-expansion-2026-12-rocks.js";
+import { scholarlyRecordsClaims } from "./claim-expansion-2026-12-scholarly-records.js";
 import { skywatchingClaims } from "./claim-expansion-2026-12-skywatching.js";
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
 import { speechPerceptionClaims } from "./claim-expansion-2026-12-speech-perception.js";
@@ -435,6 +436,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-historical-sources-2026-12-13",
 		claims: historicalSourcesClaims,
 		dataSha256: "24079bdf1a0be32ba5fbaf7bc608c02e591851723c865994197033002de867de"
+	},
+	{
+		id: "catalog-3001-scholarly-records-2026-12-13",
+		claims: scholarlyRecordsClaims,
+		dataSha256: "71171a4d435aecf1ba0adba4c54ce384a6d21575c4a6feb8aa371428c2a7f227"
 	}
 ];
 
