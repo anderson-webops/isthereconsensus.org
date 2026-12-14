@@ -121,6 +121,7 @@ import { riverSedimentClaims } from "./claim-expansion-2026-12-river-sediment.js
 import { roadwayStatisticsClaims } from "./claim-expansion-2026-12-roadway-statistics.js";
 import { rockClaims } from "./claim-expansion-2026-12-rocks.js";
 import { scholarlyRecordsClaims } from "./claim-expansion-2026-12-scholarly-records.js";
+import { schoolFinanceClaims } from "./claim-expansion-2026-12-school-finance.js";
 import { skywatchingClaims } from "./claim-expansion-2026-12-skywatching.js";
 import { snowpackMeasurementsClaims } from "./claim-expansion-2026-12-snowpack-measurements.js";
 import { soilMeasurementsClaims } from "./claim-expansion-2026-12-soil-measurements.js";
@@ -921,6 +922,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-bridge-statistics-2026-12-14",
 		claims: bridgeStatisticsClaims,
 		dataSha256: "b764c16889ba3c344a394e5c70f7df36fafeba63c12d2d4cf2e3cff907664600"
+	},
+	{
+		id: "catalog-3001-school-finance-2026-12-14",
+		claims: schoolFinanceClaims,
+		dataSha256: "f276b707522c7f1eacb72263e14697a907a4eb1abbd15f8eb0cd4422dd208294"
 	}
 ];
 
