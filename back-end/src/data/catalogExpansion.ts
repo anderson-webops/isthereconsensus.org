@@ -103,6 +103,7 @@ import { transitMeasurementsClaims } from "./claim-expansion-2026-12-transit-mea
 import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
 import { utilityBillingClaims } from "./claim-expansion-2026-12-utility-billing.js";
 import { volcanoProcessesClaims } from "./claim-expansion-2026-12-volcano-processes.js";
+import { waterQualityMeasurementsClaims } from "./claim-expansion-2026-12-water-quality-measurements.js";
 import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-measurements.js";
 import { windOperationsClaims } from "./claim-expansion-2026-12-wind-operations.js";
 import { windowGlassClaims } from "./claim-expansion-2026-12-window-glass.js";
@@ -645,6 +646,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-river-sediment-2026-12-14",
 		claims: riverSedimentClaims,
 		dataSha256: "175e46d653fa1ff0c3b55bfce7c7968bfe9fea5b6dd3d3e0b052fa0bc47a69b7"
+	},
+	{
+		id: "catalog-3001-water-quality-measurements-2026-12-14",
+		claims: waterQualityMeasurementsClaims,
+		dataSha256: "c03340cb76b1e7d22eaef01669ab77560d7c7a194ab61e339c14114eae77a421"
 	}
 ];
 
