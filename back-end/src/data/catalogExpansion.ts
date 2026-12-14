@@ -47,6 +47,7 @@ import { everydayMachineClaims } from "./claim-expansion-2026-12-everyday-machin
 import { glacierLandscapeClaims } from "./claim-expansion-2026-12-glacier-landscapes.js";
 import { groundwaterClaims } from "./claim-expansion-2026-12-groundwater.js";
 import { guidedPracticeClaims } from "./claim-expansion-2026-12-guided-practice.js";
+import { householdIndicatorsClaims } from "./claim-expansion-2026-12-household-indicators.js";
 import { hydropowerClaims } from "./claim-expansion-2026-12-hydropower.js";
 import { languageClaims } from "./claim-expansion-2026-12-language.js";
 import { learningClaims } from "./claim-expansion-2026-12-learning.js";
@@ -399,6 +400,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-material-recovery-2026-12-13",
 		claims: materialRecoveryClaims,
 		dataSha256: "7d8a4c0291d718bb393229afcc662271dbb11da8ca0e08c63f7b68439e5936a2"
+	},
+	{
+		id: "catalog-3001-household-indicators-2026-12-13",
+		claims: householdIndicatorsClaims,
+		dataSha256: "15217fb8fbc75cfbd519485a357cc17aad44c37c312f6fa45c5da2ccafcb82c5"
 	}
 ];
 
