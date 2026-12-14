@@ -54,6 +54,7 @@ import { everydayMachineClaims } from "./claim-expansion-2026-12-everyday-machin
 import { fisheryAssessmentsClaims } from "./claim-expansion-2026-12-fishery-assessments.js";
 import { foodLabelClaims } from "./claim-expansion-2026-12-food-labels.js";
 import { forecastInterpretationClaims } from "./claim-expansion-2026-12-forecast-interpretation.js";
+import { geothermalSystemsClaims } from "./claim-expansion-2026-12-geothermal-systems.js";
 import { glacierLandscapeClaims } from "./claim-expansion-2026-12-glacier-landscapes.js";
 import { groundwaterClaims } from "./claim-expansion-2026-12-groundwater.js";
 import { guidedPracticeClaims } from "./claim-expansion-2026-12-guided-practice.js";
@@ -537,6 +538,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-budget-statistics-2026-12-14",
 		claims: budgetStatisticsClaims,
 		dataSha256: "6aed9a8806e2f8e8007b1c3c4a9afc5bf13117083648448d30927f167667a845"
+	},
+	{
+		id: "catalog-3001-geothermal-systems-2026-12-14",
+		claims: geothermalSystemsClaims,
+		dataSha256: "ff42344a232d03f38e1c6bb86692b4dcca3649ee35e3e3fc6c5f84c0e2ba6593"
 	}
 ];
 
