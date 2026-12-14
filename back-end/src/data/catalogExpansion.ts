@@ -68,6 +68,7 @@ import { observingSpaceClaims } from "./claim-expansion-2026-12-observing-space.
 import { oceanCirculationClaims } from "./claim-expansion-2026-12-ocean-circulation.js";
 import { populationMeasureClaims } from "./claim-expansion-2026-12-population-measures.js";
 import { positioningClaims } from "./claim-expansion-2026-12-positioning.js";
+import { roadwayStatisticsClaims } from "./claim-expansion-2026-12-roadway-statistics.js";
 import { rockClaims } from "./claim-expansion-2026-12-rocks.js";
 import { scholarlyRecordsClaims } from "./claim-expansion-2026-12-scholarly-records.js";
 import { skywatchingClaims } from "./claim-expansion-2026-12-skywatching.js";
@@ -483,6 +484,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-battery-measurements-2026-12-13",
 		claims: batteryMeasurementsClaims,
 		dataSha256: "ce0f9feba7705c641829d2af3e9642ff5c55a12bcd30394b5ec21e501571541c"
+	},
+	{
+		id: "catalog-3001-roadway-statistics-2026-12-14",
+		claims: roadwayStatisticsClaims,
+		dataSha256: "004183579b799c6a715836b7e30fad400d337f9fe51cb5edf2d8d364ea078636"
 	}
 ];
 
