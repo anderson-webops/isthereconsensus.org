@@ -57,6 +57,7 @@ import { electricityMetricsClaims } from "./claim-expansion-2026-12-electricity-
 import { everydayHeatClaims } from "./claim-expansion-2026-12-everyday-heat.js";
 import { everydayMachineClaims } from "./claim-expansion-2026-12-everyday-machines.js";
 import { fisheryAssessmentsClaims } from "./claim-expansion-2026-12-fishery-assessments.js";
+import { floodMappingClaims } from "./claim-expansion-2026-12-flood-mapping.js";
 import { foodLabelClaims } from "./claim-expansion-2026-12-food-labels.js";
 import { forecastInterpretationClaims } from "./claim-expansion-2026-12-forecast-interpretation.js";
 import { geothermalSystemsClaims } from "./claim-expansion-2026-12-geothermal-systems.js";
@@ -705,6 +706,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-education-statistics-2026-12-14",
 		claims: educationStatisticsClaims,
 		dataSha256: "06cd68748c5fc6aed64481f9931ad2c4783d7c197dca5d92134b814f13e02f54"
+	},
+	{
+		id: "catalog-3001-flood-mapping-2026-12-14",
+		claims: floodMappingClaims,
+		dataSha256: "d8a931dbbf39fb63be4866b94bc02dbcde34acaedfebb3f510e777dd59f1bcdd"
 	}
 ];
 
