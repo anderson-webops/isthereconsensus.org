@@ -54,6 +54,7 @@ import { coastalSedimentClaims } from "./claim-expansion-2026-12-coastal-sedimen
 import { coastalWaterLevelClaims } from "./claim-expansion-2026-12-coastal-water-levels.js";
 import { coastalWaveClaims } from "./claim-expansion-2026-12-coastal-waves.js";
 import { concreteMaterialsClaims } from "./claim-expansion-2026-12-concrete-materials.js";
+import { constructionSpendingClaims } from "./claim-expansion-2026-12-construction-spending.js";
 import { cookingMeasurementsClaims } from "./claim-expansion-2026-12-cooking-measurements.js";
 import { coolingSystemsClaims } from "./claim-expansion-2026-12-cooling-systems.js";
 import { cropStatisticsClaims } from "./claim-expansion-2026-12-crop-statistics.js";
@@ -933,6 +934,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-postal-statistics-2026-12-14",
 		claims: postalStatisticsClaims,
 		dataSha256: "eaf04d703056968cf6b2549fb1fb7d0ad096e7061db57e0d80f346bbb7f97bf7"
+	},
+	{
+		id: "catalog-3001-construction-spending-2026-12-14",
+		claims: constructionSpendingClaims,
+		dataSha256: "d1783c60d9fb9a4cfa8847a5824a23496728a169bcd21e3b16105e42f955d98e"
 	}
 ];
 
