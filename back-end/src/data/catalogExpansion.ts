@@ -115,6 +115,7 @@ import { pollingMethodsClaims } from "./claim-expansion-2026-12-polling-methods.
 import { populationMeasureClaims } from "./claim-expansion-2026-12-population-measures.js";
 import { portFreightClaims } from "./claim-expansion-2026-12-port-freight.js";
 import { positioningClaims } from "./claim-expansion-2026-12-positioning.js";
+import { postalStatisticsClaims } from "./claim-expansion-2026-12-postal-statistics.js";
 import { productivityMeasurementsClaims } from "./claim-expansion-2026-12-productivity-measurements.js";
 import { railwayOperationsClaims } from "./claim-expansion-2026-12-railway-operations.js";
 import { riverSedimentClaims } from "./claim-expansion-2026-12-river-sediment.js";
@@ -927,6 +928,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-school-finance-2026-12-14",
 		claims: schoolFinanceClaims,
 		dataSha256: "f276b707522c7f1eacb72263e14697a907a4eb1abbd15f8eb0cd4422dd208294"
+	},
+	{
+		id: "catalog-3001-postal-statistics-2026-12-14",
+		claims: postalStatisticsClaims,
+		dataSha256: "eaf04d703056968cf6b2549fb1fb7d0ad096e7061db57e0d80f346bbb7f97bf7"
 	}
 ];
 
