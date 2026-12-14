@@ -85,6 +85,7 @@ import { lakeSystemsClaims } from "./claim-expansion-2026-12-lake-systems.js";
 import { landslidesClaims } from "./claim-expansion-2026-12-landslides.js";
 import { languageClaims } from "./claim-expansion-2026-12-language.js";
 import { learningClaims } from "./claim-expansion-2026-12-learning.js";
+import { lightPolarizationClaims } from "./claim-expansion-2026-12-light-polarization.js";
 import { lightingMeasurementsClaims } from "./claim-expansion-2026-12-lighting-measurements.js";
 import { materialRecoveryClaims } from "./claim-expansion-2026-12-material-recovery.js";
 import { materialSurfaceClaims } from "./claim-expansion-2026-12-material-surfaces.js";
@@ -825,6 +826,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-everyday-magnetism-2026-12-14",
 		claims: everydayMagnetismClaims,
 		dataSha256: "03f9e082e7babc77e067446f57ca7c9c62a161e8018441b4fa340aee0a9a7e57"
+	},
+	{
+		id: "catalog-3001-light-polarization-2026-12-14",
+		claims: lightPolarizationClaims,
+		dataSha256: "1e259951d13c828231478fbc31666e3a0025de2392b872867ad825961a43232d"
 	}
 ];
 
