@@ -88,6 +88,7 @@ import { stellarMeasurementsClaims } from "./claim-expansion-2026-12-stellar-mea
 import { streamflowClaims } from "./claim-expansion-2026-12-streamflow.js";
 import { timekeepingClaims } from "./claim-expansion-2026-12-timekeeping.js";
 import { tradeStatisticsClaims } from "./claim-expansion-2026-12-trade-statistics.js";
+import { transitMeasurementsClaims } from "./claim-expansion-2026-12-transit-measurements.js";
 import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
 import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-measurements.js";
 import { windOperationsClaims } from "./claim-expansion-2026-12-wind-operations.js";
@@ -549,6 +550,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-stellar-measurements-2026-12-14",
 		claims: stellarMeasurementsClaims,
 		dataSha256: "ef5a6b7dc902af42a22d08d5a29165e91198541595a48f54b71e12572d39e16b"
+	},
+	{
+		id: "catalog-3001-transit-measurements-2026-12-14",
+		claims: transitMeasurementsClaims,
+		dataSha256: "c986aadfdcd0c15f5eb7de867c9e6e2f2285fb9fdeff82deb8e47f5e218f6ec1"
 	}
 ];
 
