@@ -53,6 +53,7 @@ import { concreteMaterialsClaims } from "./claim-expansion-2026-12-concrete-mate
 import { cookingMeasurementsClaims } from "./claim-expansion-2026-12-cooking-measurements.js";
 import { coolingSystemsClaims } from "./claim-expansion-2026-12-cooling-systems.js";
 import { dataVisualizationClaims } from "./claim-expansion-2026-12-data-visualization.js";
+import { demographicStatisticsClaims } from "./claim-expansion-2026-12-demographic-statistics.js";
 import { digitalAudioClaims } from "./claim-expansion-2026-12-digital-audio.js";
 import { digitalImagingClaims } from "./claim-expansion-2026-12-digital-imaging.js";
 import { digitalMapsClaims } from "./claim-expansion-2026-12-digital-maps.js";
@@ -831,6 +832,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-light-polarization-2026-12-14",
 		claims: lightPolarizationClaims,
 		dataSha256: "1e259951d13c828231478fbc31666e3a0025de2392b872867ad825961a43232d"
+	},
+	{
+		id: "catalog-3001-demographic-statistics-2026-12-14",
+		claims: demographicStatisticsClaims,
+		dataSha256: "bdff07b8bc10b6b770d50c25abbae03b104db0d9977e875d31d4701bf6bbfa66"
 	}
 ];
 
