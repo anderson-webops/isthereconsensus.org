@@ -92,6 +92,7 @@ import { oceanCirculationClaims } from "./claim-expansion-2026-12-ocean-circulat
 import { oceanMappingClaims } from "./claim-expansion-2026-12-ocean-mapping.js";
 import { paperAndPrintingClaims } from "./claim-expansion-2026-12-paper-and-printing.js";
 import { pavementPerformanceClaims } from "./claim-expansion-2026-12-pavement-performance.js";
+import { photovoltaicPerformanceClaims } from "./claim-expansion-2026-12-photovoltaic-performance.js";
 import { pollingMethodsClaims } from "./claim-expansion-2026-12-polling-methods.js";
 import { populationMeasureClaims } from "./claim-expansion-2026-12-population-measures.js";
 import { positioningClaims } from "./claim-expansion-2026-12-positioning.js";
@@ -777,6 +778,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-stormwater-systems-2026-12-14",
 		claims: stormwaterSystemsClaims,
 		dataSha256: "cc81edf335f845e49b182b10a34a005420ef103bcf3165c51691a93f54687dc0"
+	},
+	{
+		id: "catalog-3001-photovoltaic-performance-2026-12-14",
+		claims: photovoltaicPerformanceClaims,
+		dataSha256: "58ed80514ec13f1f128fca9dd277b15ceb3c85ce96d758e6145b9469daeea2a6"
 	}
 ];
 
