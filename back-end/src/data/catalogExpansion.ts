@@ -51,6 +51,7 @@ import { forecastInterpretationClaims } from "./claim-expansion-2026-12-forecast
 import { glacierLandscapeClaims } from "./claim-expansion-2026-12-glacier-landscapes.js";
 import { groundwaterClaims } from "./claim-expansion-2026-12-groundwater.js";
 import { guidedPracticeClaims } from "./claim-expansion-2026-12-guided-practice.js";
+import { historicalSourcesClaims } from "./claim-expansion-2026-12-historical-sources.js";
 import { householdIndicatorsClaims } from "./claim-expansion-2026-12-household-indicators.js";
 import { hydropowerClaims } from "./claim-expansion-2026-12-hydropower.js";
 import { languageClaims } from "./claim-expansion-2026-12-language.js";
@@ -429,6 +430,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-electricity-metrics-2026-12-13",
 		claims: electricityMetricsClaims,
 		dataSha256: "1b94137abde16f27b5487daa6ce8ff4f96e07c45441010ba94d6570483f11d0e"
+	},
+	{
+		id: "catalog-3001-historical-sources-2026-12-13",
+		claims: historicalSourcesClaims,
+		dataSha256: "24079bdf1a0be32ba5fbaf7bc608c02e591851723c865994197033002de867de"
 	}
 ];
 
