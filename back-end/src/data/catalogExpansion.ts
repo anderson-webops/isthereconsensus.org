@@ -116,6 +116,7 @@ import { vehicleEfficiencyClaims } from "./claim-expansion-2026-12-vehicle-effic
 import { volcanoProcessesClaims } from "./claim-expansion-2026-12-volcano-processes.js";
 import { waterQualityMeasurementsClaims } from "./claim-expansion-2026-12-water-quality-measurements.js";
 import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-measurements.js";
+import { weatherRadarClaims } from "./claim-expansion-2026-12-weather-radar.js";
 import { windOperationsClaims } from "./claim-expansion-2026-12-wind-operations.js";
 import { windowGlassClaims } from "./claim-expansion-2026-12-window-glass.js";
 import { winterRoadClaims } from "./claim-expansion-2026-12-winter-roads.js";
@@ -717,6 +718,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-bicycle-measurements-2026-12-14",
 		claims: bicycleMeasurementsClaims,
 		dataSha256: "13bda975fb9045b227ebd5e60821bd1bc850f8b6e8648e83bc8dea246040cf12"
+	},
+	{
+		id: "catalog-3001-weather-radar-2026-12-14",
+		claims: weatherRadarClaims,
+		dataSha256: "2fbb05fe5c96ee5a79580c0828adf06846dae035f7bdbbc68d143a462d66c26f"
 	}
 ];
 
