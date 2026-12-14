@@ -62,6 +62,7 @@ import { economicHeadlineClaims } from "./claim-expansion-2026-12-economic-headl
 import { educationStatisticsClaims } from "./claim-expansion-2026-12-education-statistics.js";
 import { electricPowerClaims } from "./claim-expansion-2026-12-electric-power.js";
 import { electricityMetricsClaims } from "./claim-expansion-2026-12-electricity-metrics.js";
+import { everydayFluidsClaims } from "./claim-expansion-2026-12-everyday-fluids.js";
 import { everydayHeatClaims } from "./claim-expansion-2026-12-everyday-heat.js";
 import { everydayMachineClaims } from "./claim-expansion-2026-12-everyday-machines.js";
 import { evidenceSynthesisClaims } from "./claim-expansion-2026-12-evidence-synthesis.js";
@@ -813,6 +814,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-mechanical-oscillations-2026-12-14",
 		claims: mechanicalOscillationClaims,
 		dataSha256: "d89c18bfbcba36558d4af98172df6f11c60c68be563efa434da019987f4ed263"
+	},
+	{
+		id: "catalog-3001-everyday-fluids-2026-12-14",
+		claims: everydayFluidsClaims,
+		dataSha256: "65b7f381b03992d03962b766844474d9d2e281d610e59837533e3997896de24e"
 	}
 ];
 
