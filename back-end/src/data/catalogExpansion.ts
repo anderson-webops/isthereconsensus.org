@@ -45,6 +45,7 @@ import { economicHeadlineClaims } from "./claim-expansion-2026-12-economic-headl
 import { electricPowerClaims } from "./claim-expansion-2026-12-electric-power.js";
 import { everydayHeatClaims } from "./claim-expansion-2026-12-everyday-heat.js";
 import { everydayMachineClaims } from "./claim-expansion-2026-12-everyday-machines.js";
+import { foodLabelClaims } from "./claim-expansion-2026-12-food-labels.js";
 import { glacierLandscapeClaims } from "./claim-expansion-2026-12-glacier-landscapes.js";
 import { groundwaterClaims } from "./claim-expansion-2026-12-groundwater.js";
 import { guidedPracticeClaims } from "./claim-expansion-2026-12-guided-practice.js";
@@ -411,6 +412,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-climate-reporting-2026-12-13",
 		claims: climateReportingClaims,
 		dataSha256: "cd712f914a24cc84a5b2ef19dab08280ef47244c6b5a5710958b23dd3c890861"
+	},
+	{
+		id: "catalog-3001-food-labels-2026-12-13",
+		claims: foodLabelClaims,
+		dataSha256: "fc1f051ea1601c5b1367698aebf71e80ab3836ff1895e505fe0a7c72ab486fe1"
 	}
 ];
 
