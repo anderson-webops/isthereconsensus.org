@@ -98,6 +98,7 @@ import { tradeStatisticsClaims } from "./claim-expansion-2026-12-trade-statistic
 import { transitMeasurementsClaims } from "./claim-expansion-2026-12-transit-measurements.js";
 import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
 import { utilityBillingClaims } from "./claim-expansion-2026-12-utility-billing.js";
+import { volcanoProcessesClaims } from "./claim-expansion-2026-12-volcano-processes.js";
 import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-measurements.js";
 import { windOperationsClaims } from "./claim-expansion-2026-12-wind-operations.js";
 import { windowGlassClaims } from "./claim-expansion-2026-12-window-glass.js";
@@ -615,6 +616,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-utility-billing-2026-12-14",
 		claims: utilityBillingClaims,
 		dataSha256: "572fd1b95fa034615e9a31f02ece62d1b0fdda2c1d69f60457d7377d15b9fbe5"
+	},
+	{
+		id: "catalog-3001-volcano-processes-2026-12-14",
+		claims: volcanoProcessesClaims,
+		dataSha256: "c478253288d1389ddbb87201852cbd4096a594d743868b3d42bcfcff9620a277"
 	}
 ];
 
