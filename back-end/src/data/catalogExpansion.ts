@@ -142,6 +142,7 @@ import { waterDistributionClaims } from "./claim-expansion-2026-12-water-distrib
 import { waterQualityMeasurementsClaims } from "./claim-expansion-2026-12-water-quality-measurements.js";
 import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-measurements.js";
 import { weatherRadarClaims } from "./claim-expansion-2026-12-weather-radar.js";
+import { wetlandInventoryClaims } from "./claim-expansion-2026-12-wetland-inventory.js";
 import { windOperationsClaims } from "./claim-expansion-2026-12-wind-operations.js";
 import { windowGlassClaims } from "./claim-expansion-2026-12-window-glass.js";
 import { winterRoadClaims } from "./claim-expansion-2026-12-winter-roads.js";
@@ -873,6 +874,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-forest-inventory-2026-12-14",
 		claims: forestInventoryClaims,
 		dataSha256: "09f4d7fda700ddf3455a6853c9d3948dd8e741a9a7513f3620b9e51bb4dee107"
+	},
+	{
+		id: "catalog-3001-wetland-inventory-2026-12-14",
+		claims: wetlandInventoryClaims,
+		dataSha256: "5af2ac093de12bec138ad107fb678045c0e83736729197a1d46a6d1d822a236f"
 	}
 ];
 
