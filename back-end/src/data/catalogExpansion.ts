@@ -51,6 +51,7 @@ import { hydropowerClaims } from "./claim-expansion-2026-12-hydropower.js";
 import { languageClaims } from "./claim-expansion-2026-12-language.js";
 import { learningClaims } from "./claim-expansion-2026-12-learning.js";
 import { materialSurfaceClaims } from "./claim-expansion-2026-12-material-surfaces.js";
+import { measurementClaims } from "./claim-expansion-2026-12-measurement.js";
 import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
 import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
 import { observingSpaceClaims } from "./claim-expansion-2026-12-observing-space.js";
@@ -381,6 +382,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-timekeeping-2026-12-13",
 		claims: timekeepingClaims,
 		dataSha256: "6f298eb6346908aad39d9d7d2bcff926635bf32318b1f399c91087863c208126"
+	},
+	{
+		id: "catalog-3001-measurement-2026-12-13",
+		claims: measurementClaims,
+		dataSha256: "3f120d49e7c5155a734e65c70a3d65605c418ec1c0ac14b754a130794d65c9c4"
 	}
 ];
 
