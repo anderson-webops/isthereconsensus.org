@@ -51,6 +51,7 @@ import { cookingMeasurementsClaims } from "./claim-expansion-2026-12-cooking-mea
 import { dataVisualizationClaims } from "./claim-expansion-2026-12-data-visualization.js";
 import { digitalAudioClaims } from "./claim-expansion-2026-12-digital-audio.js";
 import { digitalImagingClaims } from "./claim-expansion-2026-12-digital-imaging.js";
+import { digitalMapsClaims } from "./claim-expansion-2026-12-digital-maps.js";
 import { earthObservationClaims } from "./claim-expansion-2026-12-earth-observation.js";
 import { earthquakeRecordsClaims } from "./claim-expansion-2026-12-earthquake-records.js";
 import { economicHeadlineClaims } from "./claim-expansion-2026-12-economic-headlines.js";
@@ -753,6 +754,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-metal-properties-2026-12-14",
 		claims: metalPropertiesClaims,
 		dataSha256: "c90eb8c08854bdc68554e769d43d12f9136de81f7adae22706db5e74f29a13c4"
+	},
+	{
+		id: "catalog-3001-digital-maps-2026-12-14",
+		claims: digitalMapsClaims,
+		dataSha256: "cce7a7ffad094fd90f383dce6f2eab540a9426bee51366b1f658baeb3209705c"
 	}
 ];
 
