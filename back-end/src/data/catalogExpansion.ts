@@ -81,6 +81,7 @@ import { lightingMeasurementsClaims } from "./claim-expansion-2026-12-lighting-m
 import { materialRecoveryClaims } from "./claim-expansion-2026-12-material-recovery.js";
 import { materialSurfaceClaims } from "./claim-expansion-2026-12-material-surfaces.js";
 import { measurementClaims } from "./claim-expansion-2026-12-measurement.js";
+import { metalPropertiesClaims } from "./claim-expansion-2026-12-metal-properties.js";
 import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
 import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
 import { observingSpaceClaims } from "./claim-expansion-2026-12-observing-space.js";
@@ -747,6 +748,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-circuit-measurements-2026-12-14",
 		claims: circuitMeasurementsClaims,
 		dataSha256: "a6b0b73423df12c068c255a48506fdf5711eb4fe44753255b6155bb27e1204c3"
+	},
+	{
+		id: "catalog-3001-metal-properties-2026-12-14",
+		claims: metalPropertiesClaims,
+		dataSha256: "c90eb8c08854bdc68554e769d43d12f9136de81f7adae22706db5e74f29a13c4"
 	}
 ];
 
