@@ -45,6 +45,7 @@ import { coastalWaveClaims } from "./claim-expansion-2026-12-coastal-waves.js";
 import { concreteMaterialsClaims } from "./claim-expansion-2026-12-concrete-materials.js";
 import { dataVisualizationClaims } from "./claim-expansion-2026-12-data-visualization.js";
 import { digitalAudioClaims } from "./claim-expansion-2026-12-digital-audio.js";
+import { digitalImagingClaims } from "./claim-expansion-2026-12-digital-imaging.js";
 import { earthObservationClaims } from "./claim-expansion-2026-12-earth-observation.js";
 import { earthquakeRecordsClaims } from "./claim-expansion-2026-12-earthquake-records.js";
 import { economicHeadlineClaims } from "./claim-expansion-2026-12-economic-headlines.js";
@@ -621,6 +622,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-volcano-processes-2026-12-14",
 		claims: volcanoProcessesClaims,
 		dataSha256: "c478253288d1389ddbb87201852cbd4096a594d743868b3d42bcfcff9620a277"
+	},
+	{
+		id: "catalog-3001-digital-imaging-2026-12-14",
+		claims: digitalImagingClaims,
+		dataSha256: "926e4d6dc5ef3a3a37689248ad6df648ebd69e70a4913e5b94dfff39f11cec19"
 	}
 ];
 
