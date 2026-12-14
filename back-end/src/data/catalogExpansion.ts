@@ -102,6 +102,7 @@ import { materialRecoveryClaims } from "./claim-expansion-2026-12-material-recov
 import { materialSurfaceClaims } from "./claim-expansion-2026-12-material-surfaces.js";
 import { measurementClaims } from "./claim-expansion-2026-12-measurement.js";
 import { mechanicalOscillationClaims } from "./claim-expansion-2026-12-mechanical-oscillations.js";
+import { mediaAudienceClaims } from "./claim-expansion-2026-12-media-audience.js";
 import { metalPropertiesClaims } from "./claim-expansion-2026-12-metal-properties.js";
 import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
 import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
@@ -951,6 +952,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-park-visitation-2026-12-14",
 		claims: parkVisitationClaims,
 		dataSha256: "a95926183157b001975a2ee78ef04640353558d621ac80faf7bc1113281c7ac4"
+	},
+	{
+		id: "catalog-3001-media-audience-2026-12-14",
+		claims: mediaAudienceClaims,
+		dataSha256: "ba1aa135fc7ff6919e461b1c96a68b737813aa9b8c6611b795e1834dbe215455"
 	}
 ];
 
