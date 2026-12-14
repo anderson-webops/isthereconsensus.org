@@ -34,6 +34,7 @@ import { archaeologicalEvidenceClaims } from "./claim-expansion-2026-12-archaeol
 import { atmosphericOpticsClaims } from "./claim-expansion-2026-12-atmospheric-optics.js";
 import { batteryMeasurementsClaims } from "./claim-expansion-2026-12-battery-measurements.js";
 import { bridgeEngineeringClaims } from "./claim-expansion-2026-12-bridge-engineering.js";
+import { budgetStatisticsClaims } from "./claim-expansion-2026-12-budget-statistics.js";
 import { busServiceClaims } from "./claim-expansion-2026-12-bus-service.js";
 import { cameraOpticsClaims } from "./claim-expansion-2026-12-camera-optics.js";
 import { cartographyClaims } from "./claim-expansion-2026-12-cartography.js";
@@ -531,6 +532,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-fishery-assessments-2026-12-14",
 		claims: fisheryAssessmentsClaims,
 		dataSha256: "ae853f1287c638609f1b5085cdf22b169f43a04270b0f8c87f0d0a0f882e33ad"
+	},
+	{
+		id: "catalog-3001-budget-statistics-2026-12-14",
+		claims: budgetStatisticsClaims,
+		dataSha256: "6aed9a8806e2f8e8007b1c3c4a9afc5bf13117083648448d30927f167667a845"
 	}
 ];
 
