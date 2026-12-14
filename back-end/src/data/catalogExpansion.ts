@@ -30,6 +30,7 @@ import { novemberWomensHealthSupportClaims } from "./claim-expansion-2026-11-wom
 import { novemberWorkplaceClaims } from "./claim-expansion-2026-11-workplace.js";
 import { accessibilityClaims } from "./claim-expansion-2026-12-accessibility.js";
 import { acousticsClaims } from "./claim-expansion-2026-12-acoustics.js";
+import { archaeologicalChronologyClaims } from "./claim-expansion-2026-12-archaeological-chronology.js";
 import { archaeologicalEvidenceClaims } from "./claim-expansion-2026-12-archaeological-evidence.js";
 import { atmosphericOpticsClaims } from "./claim-expansion-2026-12-atmospheric-optics.js";
 import { batteryMeasurementsClaims } from "./claim-expansion-2026-12-battery-measurements.js";
@@ -585,6 +586,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-pavement-performance-2026-12-14",
 		claims: pavementPerformanceClaims,
 		dataSha256: "bbe18050ece797490f9fa569aa7d7b2dddfdba76c5554fa6c1c7b165916a7062"
+	},
+	{
+		id: "catalog-3001-archaeological-chronology-2026-12-14",
+		claims: archaeologicalChronologyClaims,
+		dataSha256: "678757c4e987a2a8bc3172d8d610d700d99ff65ed714f79b68f92be814cde71a"
 	}
 ];
 
