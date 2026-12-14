@@ -81,6 +81,7 @@ import { timekeepingClaims } from "./claim-expansion-2026-12-timekeeping.js";
 import { tradeStatisticsClaims } from "./claim-expansion-2026-12-trade-statistics.js";
 import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
 import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-measurements.js";
+import { windOperationsClaims } from "./claim-expansion-2026-12-wind-operations.js";
 import { winterRoadClaims } from "./claim-expansion-2026-12-winter-roads.js";
 
 export const CATALOG_ENTRY_GOAL = 3001;
@@ -489,6 +490,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-roadway-statistics-2026-12-14",
 		claims: roadwayStatisticsClaims,
 		dataSha256: "004183579b799c6a715836b7e30fad400d337f9fe51cb5edf2d8d364ea078636"
+	},
+	{
+		id: "catalog-3001-wind-operations-2026-12-14",
+		claims: windOperationsClaims,
+		dataSha256: "153526c5caab183d63b5fb6043a942729408114ddcaf9abaa61aeee661d449ad"
 	}
 ];
 
