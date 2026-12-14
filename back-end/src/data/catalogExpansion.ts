@@ -84,6 +84,7 @@ import { scholarlyRecordsClaims } from "./claim-expansion-2026-12-scholarly-reco
 import { skywatchingClaims } from "./claim-expansion-2026-12-skywatching.js";
 import { soilMeasurementsClaims } from "./claim-expansion-2026-12-soil-measurements.js";
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
+import { soundMeasurementsClaims } from "./claim-expansion-2026-12-sound-measurements.js";
 import { speechPerceptionClaims } from "./claim-expansion-2026-12-speech-perception.js";
 import { statisticalComparisonClaims } from "./claim-expansion-2026-12-statistical-comparisons.js";
 import { stellarMeasurementsClaims } from "./claim-expansion-2026-12-stellar-measurements.js";
@@ -567,6 +568,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-ocean-mapping-2026-12-14",
 		claims: oceanMappingClaims,
 		dataSha256: "f01d6864af5165b728088269c01eb314e40822078e719640243bf4fe746d9ed8"
+	},
+	{
+		id: "catalog-3001-sound-measurements-2026-12-14",
+		claims: soundMeasurementsClaims,
+		dataSha256: "9dcae93c8f41058cd568cad9bee05d29bd96818ed5da60ad0f94830a169649b0"
 	}
 ];
 
