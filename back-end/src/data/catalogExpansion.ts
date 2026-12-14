@@ -42,6 +42,7 @@ import { buildingEnvelopeClaims } from "./claim-expansion-2026-12-building-envel
 import { busServiceClaims } from "./claim-expansion-2026-12-bus-service.js";
 import { cameraOpticsClaims } from "./claim-expansion-2026-12-camera-optics.js";
 import { cartographyClaims } from "./claim-expansion-2026-12-cartography.js";
+import { censusStatisticsClaims } from "./claim-expansion-2026-12-census-statistics.js";
 import { circuitMeasurementsClaims } from "./claim-expansion-2026-12-circuit-measurements.js";
 import { climateReportingClaims } from "./claim-expansion-2026-12-climate-reporting.js";
 import { coastalWaterLevelClaims } from "./claim-expansion-2026-12-coastal-water-levels.js";
@@ -765,6 +766,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-evidence-synthesis-2026-12-14",
 		claims: evidenceSynthesisClaims,
 		dataSha256: "00c871520368495c77d1292e7626528fdbc4985e79f83292c769ba8730cb25e0"
+	},
+	{
+		id: "catalog-3001-census-statistics-2026-12-14",
+		claims: censusStatisticsClaims,
+		dataSha256: "214204f2d7b38210b79608805e3eb2cc637a610d570a5fd951afe939e728c5bd"
 	}
 ];
 
