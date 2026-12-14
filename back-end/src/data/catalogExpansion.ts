@@ -58,6 +58,7 @@ import { concreteMaterialsClaims } from "./claim-expansion-2026-12-concrete-mate
 import { constructionSpendingClaims } from "./claim-expansion-2026-12-construction-spending.js";
 import { cookingMeasurementsClaims } from "./claim-expansion-2026-12-cooking-measurements.js";
 import { coolingSystemsClaims } from "./claim-expansion-2026-12-cooling-systems.js";
+import { crashReportingClaims } from "./claim-expansion-2026-12-crash-reporting.js";
 import { cropStatisticsClaims } from "./claim-expansion-2026-12-crop-statistics.js";
 import { dataVisualizationClaims } from "./claim-expansion-2026-12-data-visualization.js";
 import { demographicStatisticsClaims } from "./claim-expansion-2026-12-demographic-statistics.js";
@@ -987,6 +988,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-patent-statistics-2026-12-14",
 		claims: patentStatisticsClaims,
 		dataSha256: "1ec3e3c0089bc20c69c6dc5905fe2eaf9fa139da8fa63379dd8ca64cbc535943"
+	},
+	{
+		id: "catalog-3001-crash-reporting-2026-12-14",
+		claims: crashReportingClaims,
+		dataSha256: "e495be7d3669c091f1a4c404f4ff90f3ee683bcf9ba697be8e5667501aa513db"
 	}
 ];
 
