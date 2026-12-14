@@ -49,6 +49,7 @@ import { coastalWaterLevelClaims } from "./claim-expansion-2026-12-coastal-water
 import { coastalWaveClaims } from "./claim-expansion-2026-12-coastal-waves.js";
 import { concreteMaterialsClaims } from "./claim-expansion-2026-12-concrete-materials.js";
 import { cookingMeasurementsClaims } from "./claim-expansion-2026-12-cooking-measurements.js";
+import { coolingSystemsClaims } from "./claim-expansion-2026-12-cooling-systems.js";
 import { dataVisualizationClaims } from "./claim-expansion-2026-12-data-visualization.js";
 import { digitalAudioClaims } from "./claim-expansion-2026-12-digital-audio.js";
 import { digitalImagingClaims } from "./claim-expansion-2026-12-digital-imaging.js";
@@ -783,6 +784,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-photovoltaic-performance-2026-12-14",
 		claims: photovoltaicPerformanceClaims,
 		dataSha256: "58ed80514ec13f1f128fca9dd277b15ceb3c85ce96d758e6145b9469daeea2a6"
+	},
+	{
+		id: "catalog-3001-cooling-systems-2026-12-14",
+		claims: coolingSystemsClaims,
+		dataSha256: "f151d6d3563c069b55b7998650d0b038adeb6819e68399201a325ab4c169c8b4"
 	}
 ];
 
