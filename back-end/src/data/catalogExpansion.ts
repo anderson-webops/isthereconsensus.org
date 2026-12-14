@@ -30,6 +30,7 @@ import { novemberWomensHealthSupportClaims } from "./claim-expansion-2026-11-wom
 import { novemberWorkplaceClaims } from "./claim-expansion-2026-11-workplace.js";
 import { accessibilityClaims } from "./claim-expansion-2026-12-accessibility.js";
 import { acousticsClaims } from "./claim-expansion-2026-12-acoustics.js";
+import { archaeologicalEvidenceClaims } from "./claim-expansion-2026-12-archaeological-evidence.js";
 import { atmosphericOpticsClaims } from "./claim-expansion-2026-12-atmospheric-optics.js";
 import { bridgeEngineeringClaims } from "./claim-expansion-2026-12-bridge-engineering.js";
 import { busServiceClaims } from "./claim-expansion-2026-12-bus-service.js";
@@ -333,6 +334,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-economic-headlines-2026-12-12",
 		claims: economicHeadlineClaims,
 		dataSha256: "ad2c2c56068ef049739b53124ef926e4e83c5a9e5145d768b463d2b49f0e0ab8"
+	},
+	{
+		id: "catalog-3001-archaeological-evidence-2026-12-12",
+		claims: archaeologicalEvidenceClaims,
+		dataSha256: "34c6fd81123db2121119d20f97dd95874d2d3a03428a96f3c5c4cb911d051be7"
 	}
 ];
 
