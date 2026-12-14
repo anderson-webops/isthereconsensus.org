@@ -92,6 +92,7 @@ import { skywatchingClaims } from "./claim-expansion-2026-12-skywatching.js";
 import { snowpackMeasurementsClaims } from "./claim-expansion-2026-12-snowpack-measurements.js";
 import { soilMeasurementsClaims } from "./claim-expansion-2026-12-soil-measurements.js";
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
+import { solarSystemObservationsClaims } from "./claim-expansion-2026-12-solar-system-observations.js";
 import { soundMeasurementsClaims } from "./claim-expansion-2026-12-sound-measurements.js";
 import { speechPerceptionClaims } from "./claim-expansion-2026-12-speech-perception.js";
 import { statisticalComparisonClaims } from "./claim-expansion-2026-12-statistical-comparisons.js";
@@ -663,6 +664,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-terrain-mapping-2026-12-14",
 		claims: terrainMappingClaims,
 		dataSha256: "457b21d4918c7e2813a616d11c5efd8eff099b82279f777836a3a7563dd85451"
+	},
+	{
+		id: "catalog-3001-solar-system-observations-2026-12-14",
+		claims: solarSystemObservationsClaims,
+		dataSha256: "c38764bce11345889c292d516c70208c34c952639bff67ee172b6b19ee585a3b"
 	}
 ];
 
