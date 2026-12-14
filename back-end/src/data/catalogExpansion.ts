@@ -38,6 +38,7 @@ import { cameraOpticsClaims } from "./claim-expansion-2026-12-camera-optics.js";
 import { cartographyClaims } from "./claim-expansion-2026-12-cartography.js";
 import { coastalWaterLevelClaims } from "./claim-expansion-2026-12-coastal-water-levels.js";
 import { coastalWaveClaims } from "./claim-expansion-2026-12-coastal-waves.js";
+import { digitalAudioClaims } from "./claim-expansion-2026-12-digital-audio.js";
 import { economicHeadlineClaims } from "./claim-expansion-2026-12-economic-headlines.js";
 import { electricPowerClaims } from "./claim-expansion-2026-12-electric-power.js";
 import { everydayHeatClaims } from "./claim-expansion-2026-12-everyday-heat.js";
@@ -363,6 +364,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-hydropower-2026-12-13",
 		claims: hydropowerClaims,
 		dataSha256: "db40fa8455b854990f8045e73cd51de6a3543a3fc46b609a2af50ca84ad4ef9c"
+	},
+	{
+		id: "catalog-3001-digital-audio-2026-12-13",
+		claims: digitalAudioClaims,
+		dataSha256: "cc21a3a2be62e64c0f9199f220eeec3ea970ce75b8c17e6d5ce6d238cc2b6d09"
 	}
 ];
 
