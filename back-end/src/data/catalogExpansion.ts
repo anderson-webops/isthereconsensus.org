@@ -89,6 +89,7 @@ import { measurementClaims } from "./claim-expansion-2026-12-measurement.js";
 import { metalPropertiesClaims } from "./claim-expansion-2026-12-metal-properties.js";
 import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
 import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
+import { nightSkyVisibilityClaims } from "./claim-expansion-2026-12-night-sky-visibility.js";
 import { observingSpaceClaims } from "./claim-expansion-2026-12-observing-space.js";
 import { oceanCirculationClaims } from "./claim-expansion-2026-12-ocean-circulation.js";
 import { oceanMappingClaims } from "./claim-expansion-2026-12-ocean-mapping.js";
@@ -795,6 +796,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-coastal-sediment-2026-12-14",
 		claims: coastalSedimentClaims,
 		dataSha256: "aa0391ddcbe94989ef1d6c828dc31b543a596393a2846d4f08cd1f03348b0b0c"
+	},
+	{
+		id: "catalog-3001-night-sky-visibility-2026-12-14",
+		claims: nightSkyVisibilityClaims,
+		dataSha256: "e7176eae53abc8032e34fdecee273b7f2e94cdaf456ade5465d503eaaa918d3d"
 	}
 ];
 
