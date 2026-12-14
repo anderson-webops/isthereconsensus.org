@@ -130,6 +130,7 @@ import { positioningClaims } from "./claim-expansion-2026-12-positioning.js";
 import { postalStatisticsClaims } from "./claim-expansion-2026-12-postal-statistics.js";
 import { productivityMeasurementsClaims } from "./claim-expansion-2026-12-productivity-measurements.js";
 import { railwayOperationsClaims } from "./claim-expansion-2026-12-railway-operations.js";
+import { reservoirReportingClaims } from "./claim-expansion-2026-12-reservoir-reporting.js";
 import { riverSedimentClaims } from "./claim-expansion-2026-12-river-sediment.js";
 import { roadwayStatisticsClaims } from "./claim-expansion-2026-12-roadway-statistics.js";
 import { rockClaims } from "./claim-expansion-2026-12-rocks.js";
@@ -1017,6 +1018,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-digital-preservation-2026-12-14",
 		claims: digitalPreservationClaims,
 		dataSha256: "c0dfe99221a56061b353350b940ea14969a590632992513209766034a90b01db"
+	},
+	{
+		id: "catalog-3001-reservoir-reporting-2026-12-14",
+		claims: reservoirReportingClaims,
+		dataSha256: "5c4dc4784ab5ba6a2d124c439f6826e3a518d8d38ac009c45f842f8c165b0629"
 	}
 ];
 
