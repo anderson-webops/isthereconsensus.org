@@ -51,6 +51,7 @@ import { digitalImagingClaims } from "./claim-expansion-2026-12-digital-imaging.
 import { earthObservationClaims } from "./claim-expansion-2026-12-earth-observation.js";
 import { earthquakeRecordsClaims } from "./claim-expansion-2026-12-earthquake-records.js";
 import { economicHeadlineClaims } from "./claim-expansion-2026-12-economic-headlines.js";
+import { educationStatisticsClaims } from "./claim-expansion-2026-12-education-statistics.js";
 import { electricPowerClaims } from "./claim-expansion-2026-12-electric-power.js";
 import { electricityMetricsClaims } from "./claim-expansion-2026-12-electricity-metrics.js";
 import { everydayHeatClaims } from "./claim-expansion-2026-12-everyday-heat.js";
@@ -699,6 +700,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-air-quality-measurements-2026-12-14",
 		claims: airQualityMeasurementsClaims,
 		dataSha256: "0af86f4add74f5dea1314d46c095acb706898c508a8c43e65736743209b296dd"
+	},
+	{
+		id: "catalog-3001-education-statistics-2026-12-14",
+		claims: educationStatisticsClaims,
+		dataSha256: "06cd68748c5fc6aed64481f9931ad2c4783d7c197dca5d92134b814f13e02f54"
 	}
 ];
 
