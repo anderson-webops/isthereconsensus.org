@@ -36,6 +36,7 @@ import { bridgeEngineeringClaims } from "./claim-expansion-2026-12-bridge-engine
 import { busServiceClaims } from "./claim-expansion-2026-12-bus-service.js";
 import { cameraOpticsClaims } from "./claim-expansion-2026-12-camera-optics.js";
 import { cartographyClaims } from "./claim-expansion-2026-12-cartography.js";
+import { climateReportingClaims } from "./claim-expansion-2026-12-climate-reporting.js";
 import { coastalWaterLevelClaims } from "./claim-expansion-2026-12-coastal-water-levels.js";
 import { coastalWaveClaims } from "./claim-expansion-2026-12-coastal-waves.js";
 import { dataVisualizationClaims } from "./claim-expansion-2026-12-data-visualization.js";
@@ -405,6 +406,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-household-indicators-2026-12-13",
 		claims: householdIndicatorsClaims,
 		dataSha256: "15217fb8fbc75cfbd519485a357cc17aad44c37c312f6fa45c5da2ccafcb82c5"
+	},
+	{
+		id: "catalog-3001-climate-reporting-2026-12-13",
+		claims: climateReportingClaims,
+		dataSha256: "cd712f914a24cc84a5b2ef19dab08280ef47244c6b5a5710958b23dd3c890861"
 	}
 ];
 
