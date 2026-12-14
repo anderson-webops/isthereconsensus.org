@@ -62,6 +62,7 @@ import { historicalSourcesClaims } from "./claim-expansion-2026-12-historical-so
 import { householdIndicatorsClaims } from "./claim-expansion-2026-12-household-indicators.js";
 import { housingStatisticsClaims } from "./claim-expansion-2026-12-housing-statistics.js";
 import { hydropowerClaims } from "./claim-expansion-2026-12-hydropower.js";
+import { inflationMeasurementsClaims } from "./claim-expansion-2026-12-inflation-measurements.js";
 import { lakeSystemsClaims } from "./claim-expansion-2026-12-lake-systems.js";
 import { languageClaims } from "./claim-expansion-2026-12-language.js";
 import { learningClaims } from "./claim-expansion-2026-12-learning.js";
@@ -555,6 +556,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-transit-measurements-2026-12-14",
 		claims: transitMeasurementsClaims,
 		dataSha256: "c986aadfdcd0c15f5eb7de867c9e6e2f2285fb9fdeff82deb8e47f5e218f6ec1"
+	},
+	{
+		id: "catalog-3001-inflation-measurements-2026-12-14",
+		claims: inflationMeasurementsClaims,
+		dataSha256: "c6e763869a3e3f5579c22d30c2146478e71d74d3e1ed6e230c195b853877afb7"
 	}
 ];
 
