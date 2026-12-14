@@ -39,6 +39,7 @@ import { cartographyClaims } from "./claim-expansion-2026-12-cartography.js";
 import { climateReportingClaims } from "./claim-expansion-2026-12-climate-reporting.js";
 import { coastalWaterLevelClaims } from "./claim-expansion-2026-12-coastal-water-levels.js";
 import { coastalWaveClaims } from "./claim-expansion-2026-12-coastal-waves.js";
+import { concreteMaterialsClaims } from "./claim-expansion-2026-12-concrete-materials.js";
 import { dataVisualizationClaims } from "./claim-expansion-2026-12-data-visualization.js";
 import { digitalAudioClaims } from "./claim-expansion-2026-12-digital-audio.js";
 import { earthquakeRecordsClaims } from "./claim-expansion-2026-12-earthquake-records.js";
@@ -453,6 +454,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-earthquake-records-2026-12-13",
 		claims: earthquakeRecordsClaims,
 		dataSha256: "d1da8dd68523383cc5b0a5fc4a285335be961ce31e80a846c34df426c7ac8350"
+	},
+	{
+		id: "catalog-3001-concrete-materials-2026-12-13",
+		claims: concreteMaterialsClaims,
+		dataSha256: "c84bee6c5d85ee3d4b8ec15b4ea3e29cfce854f27cbacbd830f9aef93a207315"
 	}
 ];
 
