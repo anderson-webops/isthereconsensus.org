@@ -110,6 +110,7 @@ import { soundMeasurementsClaims } from "./claim-expansion-2026-12-sound-measure
 import { speechPerceptionClaims } from "./claim-expansion-2026-12-speech-perception.js";
 import { statisticalComparisonClaims } from "./claim-expansion-2026-12-statistical-comparisons.js";
 import { stellarMeasurementsClaims } from "./claim-expansion-2026-12-stellar-measurements.js";
+import { stormwaterSystemsClaims } from "./claim-expansion-2026-12-stormwater-systems.js";
 import { streamflowClaims } from "./claim-expansion-2026-12-streamflow.js";
 import { telescopeMeasurementsClaims } from "./claim-expansion-2026-12-telescope-measurements.js";
 import { terrainMappingClaims } from "./claim-expansion-2026-12-terrain-mapping.js";
@@ -771,6 +772,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-census-statistics-2026-12-14",
 		claims: censusStatisticsClaims,
 		dataSha256: "214204f2d7b38210b79608805e3eb2cc637a610d570a5fd951afe939e728c5bd"
+	},
+	{
+		id: "catalog-3001-stormwater-systems-2026-12-14",
+		claims: stormwaterSystemsClaims,
+		dataSha256: "cc81edf335f845e49b182b10a34a005420ef103bcf3165c51691a93f54687dc0"
 	}
 ];
 
