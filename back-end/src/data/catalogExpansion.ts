@@ -64,6 +64,7 @@ import { householdIndicatorsClaims } from "./claim-expansion-2026-12-household-i
 import { housingStatisticsClaims } from "./claim-expansion-2026-12-housing-statistics.js";
 import { hydropowerClaims } from "./claim-expansion-2026-12-hydropower.js";
 import { inflationMeasurementsClaims } from "./claim-expansion-2026-12-inflation-measurements.js";
+import { laborMeasurementsClaims } from "./claim-expansion-2026-12-labor-measurements.js";
 import { lakeSystemsClaims } from "./claim-expansion-2026-12-lake-systems.js";
 import { languageClaims } from "./claim-expansion-2026-12-language.js";
 import { learningClaims } from "./claim-expansion-2026-12-learning.js";
@@ -597,6 +598,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-telescope-measurements-2026-12-14",
 		claims: telescopeMeasurementsClaims,
 		dataSha256: "727fa695bd589ef4d463e40d49bf103e26292a8543aa957104469f38c582c329"
+	},
+	{
+		id: "catalog-3001-labor-measurements-2026-12-14",
+		claims: laborMeasurementsClaims,
+		dataSha256: "f9759d5ff64fa92a69f54c7d68bf4fc8823b3cffa5b7a616d613d195ea9448d4"
 	}
 ];
 
