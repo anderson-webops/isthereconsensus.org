@@ -82,6 +82,7 @@ import { householdIndicatorsClaims } from "./claim-expansion-2026-12-household-i
 import { housingStatisticsClaims } from "./claim-expansion-2026-12-housing-statistics.js";
 import { hydropowerClaims } from "./claim-expansion-2026-12-hydropower.js";
 import { inflationMeasurementsClaims } from "./claim-expansion-2026-12-inflation-measurements.js";
+import { internationalPriceClaims } from "./claim-expansion-2026-12-international-prices.js";
 import { laborMeasurementsClaims } from "./claim-expansion-2026-12-labor-measurements.js";
 import { lakeSystemsClaims } from "./claim-expansion-2026-12-lake-systems.js";
 import { landslidesClaims } from "./claim-expansion-2026-12-landslides.js";
@@ -849,6 +850,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-business-dynamics-2026-12-14",
 		claims: businessDynamicsClaims,
 		dataSha256: "bd339ba45011fa3df80d38726f386e3b7bfd868b08549b98d4a6dc2063cc05d1"
+	},
+	{
+		id: "catalog-3001-international-prices-2026-12-14",
+		claims: internationalPriceClaims,
+		dataSha256: "e34ef900212cfb75887602f60ecbdc4d7c9adfa935890b335bdbed5d19fa21f5"
 	}
 ];
 
