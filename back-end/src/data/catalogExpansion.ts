@@ -36,6 +36,7 @@ import { atmosphericOpticsClaims } from "./claim-expansion-2026-12-atmospheric-o
 import { batteryMeasurementsClaims } from "./claim-expansion-2026-12-battery-measurements.js";
 import { bridgeEngineeringClaims } from "./claim-expansion-2026-12-bridge-engineering.js";
 import { budgetStatisticsClaims } from "./claim-expansion-2026-12-budget-statistics.js";
+import { buildingEnvelopeClaims } from "./claim-expansion-2026-12-building-envelope.js";
 import { busServiceClaims } from "./claim-expansion-2026-12-bus-service.js";
 import { cameraOpticsClaims } from "./claim-expansion-2026-12-camera-optics.js";
 import { cartographyClaims } from "./claim-expansion-2026-12-cartography.js";
@@ -633,6 +634,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-snowpack-measurements-2026-12-14",
 		claims: snowpackMeasurementsClaims,
 		dataSha256: "99fed1abcf5f4dbd85289622e509302f56c4070a7578fb71031fc1db3fcd5025"
+	},
+	{
+		id: "catalog-3001-building-envelope-2026-12-14",
+		claims: buildingEnvelopeClaims,
+		dataSha256: "38f7826147549da0e0c461b6c18d5814780178757ef8a3fdd397d4f45705eda3"
 	}
 ];
 
