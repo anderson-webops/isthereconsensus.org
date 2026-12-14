@@ -70,6 +70,7 @@ import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
 import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
 import { observingSpaceClaims } from "./claim-expansion-2026-12-observing-space.js";
 import { oceanCirculationClaims } from "./claim-expansion-2026-12-ocean-circulation.js";
+import { pollingMethodsClaims } from "./claim-expansion-2026-12-polling-methods.js";
 import { populationMeasureClaims } from "./claim-expansion-2026-12-population-measures.js";
 import { positioningClaims } from "./claim-expansion-2026-12-positioning.js";
 import { roadwayStatisticsClaims } from "./claim-expansion-2026-12-roadway-statistics.js";
@@ -519,6 +520,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-housing-statistics-2026-12-14",
 		claims: housingStatisticsClaims,
 		dataSha256: "9ed02bb399b4e813c90431a9d29b9d9e686488d4b47956ed5ab945dd82b37428"
+	},
+	{
+		id: "catalog-3001-polling-methods-2026-12-14",
+		claims: pollingMethodsClaims,
+		dataSha256: "a06c901b3fd5d7490eca06a9cdc79f0c0dc7b96d1b863bed66c3b4e7fcf2d5cf"
 	}
 ];
 
