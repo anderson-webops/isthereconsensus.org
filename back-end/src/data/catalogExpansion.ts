@@ -50,6 +50,7 @@ import { guidedPracticeClaims } from "./claim-expansion-2026-12-guided-practice.
 import { hydropowerClaims } from "./claim-expansion-2026-12-hydropower.js";
 import { languageClaims } from "./claim-expansion-2026-12-language.js";
 import { learningClaims } from "./claim-expansion-2026-12-learning.js";
+import { materialRecoveryClaims } from "./claim-expansion-2026-12-material-recovery.js";
 import { materialSurfaceClaims } from "./claim-expansion-2026-12-material-surfaces.js";
 import { measurementClaims } from "./claim-expansion-2026-12-measurement.js";
 import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
@@ -393,6 +394,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-positioning-2026-12-13",
 		claims: positioningClaims,
 		dataSha256: "2e902a1288dce9f9c37c6b41a37466ecd61b3603d7c0cc045e82e1fc803b043f"
+	},
+	{
+		id: "catalog-3001-material-recovery-2026-12-13",
+		claims: materialRecoveryClaims,
+		dataSha256: "7d8a4c0291d718bb393229afcc662271dbb11da8ca0e08c63f7b68439e5936a2"
 	}
 ];
 
