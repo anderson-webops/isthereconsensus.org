@@ -87,6 +87,7 @@ import { lightingMeasurementsClaims } from "./claim-expansion-2026-12-lighting-m
 import { materialRecoveryClaims } from "./claim-expansion-2026-12-material-recovery.js";
 import { materialSurfaceClaims } from "./claim-expansion-2026-12-material-surfaces.js";
 import { measurementClaims } from "./claim-expansion-2026-12-measurement.js";
+import { mechanicalOscillationClaims } from "./claim-expansion-2026-12-mechanical-oscillations.js";
 import { metalPropertiesClaims } from "./claim-expansion-2026-12-metal-properties.js";
 import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
 import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
@@ -807,6 +808,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-airline-statistics-2026-12-14",
 		claims: airlineStatisticsClaims,
 		dataSha256: "1138cfabac5f3e92629e307976c5eec86cec888033d7c5f32d0ca92fbf2f1972"
+	},
+	{
+		id: "catalog-3001-mechanical-oscillations-2026-12-14",
+		claims: mechanicalOscillationClaims,
+		dataSha256: "d89c18bfbcba36558d4af98172df6f11c60c68be563efa434da019987f4ed263"
 	}
 ];
 
