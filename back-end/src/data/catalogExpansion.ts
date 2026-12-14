@@ -108,6 +108,7 @@ import { tradeStatisticsClaims } from "./claim-expansion-2026-12-trade-statistic
 import { transitMeasurementsClaims } from "./claim-expansion-2026-12-transit-measurements.js";
 import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
 import { utilityBillingClaims } from "./claim-expansion-2026-12-utility-billing.js";
+import { vehicleEfficiencyClaims } from "./claim-expansion-2026-12-vehicle-efficiency.js";
 import { volcanoProcessesClaims } from "./claim-expansion-2026-12-volcano-processes.js";
 import { waterQualityMeasurementsClaims } from "./claim-expansion-2026-12-water-quality-measurements.js";
 import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-measurements.js";
@@ -687,6 +688,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-paper-and-printing-2026-12-14",
 		claims: paperAndPrintingClaims,
 		dataSha256: "c329f25e435fb54cd1b5f1adaa9ce301dda81e4d4adb9d4d00f95521f2741922"
+	},
+	{
+		id: "catalog-3001-vehicle-efficiency-2026-12-14",
+		claims: vehicleEfficiencyClaims,
+		dataSha256: "4eb5eb3c77eaa03f7ec96eddf5a7e3935f61cfbfe0529725a2df8ecfebca7b4a"
 	}
 ];
 
