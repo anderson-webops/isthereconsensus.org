@@ -86,6 +86,7 @@ import { roadwayStatisticsClaims } from "./claim-expansion-2026-12-roadway-stati
 import { rockClaims } from "./claim-expansion-2026-12-rocks.js";
 import { scholarlyRecordsClaims } from "./claim-expansion-2026-12-scholarly-records.js";
 import { skywatchingClaims } from "./claim-expansion-2026-12-skywatching.js";
+import { snowpackMeasurementsClaims } from "./claim-expansion-2026-12-snowpack-measurements.js";
 import { soilMeasurementsClaims } from "./claim-expansion-2026-12-soil-measurements.js";
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
 import { soundMeasurementsClaims } from "./claim-expansion-2026-12-sound-measurements.js";
@@ -627,6 +628,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-digital-imaging-2026-12-14",
 		claims: digitalImagingClaims,
 		dataSha256: "926e4d6dc5ef3a3a37689248ad6df648ebd69e70a4913e5b94dfff39f11cec19"
+	},
+	{
+		id: "catalog-3001-snowpack-measurements-2026-12-14",
+		claims: snowpackMeasurementsClaims,
+		dataSha256: "99fed1abcf5f4dbd85289622e509302f56c4070a7578fb71031fc1db3fcd5025"
 	}
 ];
 
