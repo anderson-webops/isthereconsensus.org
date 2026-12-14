@@ -46,6 +46,7 @@ import { climateReportingClaims } from "./claim-expansion-2026-12-climate-report
 import { coastalWaterLevelClaims } from "./claim-expansion-2026-12-coastal-water-levels.js";
 import { coastalWaveClaims } from "./claim-expansion-2026-12-coastal-waves.js";
 import { concreteMaterialsClaims } from "./claim-expansion-2026-12-concrete-materials.js";
+import { cookingMeasurementsClaims } from "./claim-expansion-2026-12-cooking-measurements.js";
 import { dataVisualizationClaims } from "./claim-expansion-2026-12-data-visualization.js";
 import { digitalAudioClaims } from "./claim-expansion-2026-12-digital-audio.js";
 import { digitalImagingClaims } from "./claim-expansion-2026-12-digital-imaging.js";
@@ -729,6 +730,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-water-distribution-2026-12-14",
 		claims: waterDistributionClaims,
 		dataSha256: "b687757d177a83f839793a790d15efa4232ca76a75765fe0de81955c996a68e6"
+	},
+	{
+		id: "catalog-3001-cooking-measurements-2026-12-14",
+		claims: cookingMeasurementsClaims,
+		dataSha256: "2850b7380374f329d9b1fc155e9f997e517773c5619114245f94c8573e0d3cd1"
 	}
 ];
 
