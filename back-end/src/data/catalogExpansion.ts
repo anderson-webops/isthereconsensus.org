@@ -114,6 +114,7 @@ import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
 import { utilityBillingClaims } from "./claim-expansion-2026-12-utility-billing.js";
 import { vehicleEfficiencyClaims } from "./claim-expansion-2026-12-vehicle-efficiency.js";
 import { volcanoProcessesClaims } from "./claim-expansion-2026-12-volcano-processes.js";
+import { waterDistributionClaims } from "./claim-expansion-2026-12-water-distribution.js";
 import { waterQualityMeasurementsClaims } from "./claim-expansion-2026-12-water-quality-measurements.js";
 import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-measurements.js";
 import { weatherRadarClaims } from "./claim-expansion-2026-12-weather-radar.js";
@@ -723,6 +724,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-weather-radar-2026-12-14",
 		claims: weatherRadarClaims,
 		dataSha256: "2fbb05fe5c96ee5a79580c0828adf06846dae035f7bdbbc68d143a462d66c26f"
+	},
+	{
+		id: "catalog-3001-water-distribution-2026-12-14",
+		claims: waterDistributionClaims,
+		dataSha256: "b687757d177a83f839793a790d15efa4232ca76a75765fe0de81955c996a68e6"
 	}
 ];
 
