@@ -58,6 +58,7 @@ import { guidedPracticeClaims } from "./claim-expansion-2026-12-guided-practice.
 import { historicalSourcesClaims } from "./claim-expansion-2026-12-historical-sources.js";
 import { householdIndicatorsClaims } from "./claim-expansion-2026-12-household-indicators.js";
 import { hydropowerClaims } from "./claim-expansion-2026-12-hydropower.js";
+import { lakeSystemsClaims } from "./claim-expansion-2026-12-lake-systems.js";
 import { languageClaims } from "./claim-expansion-2026-12-language.js";
 import { learningClaims } from "./claim-expansion-2026-12-learning.js";
 import { materialRecoveryClaims } from "./claim-expansion-2026-12-material-recovery.js";
@@ -501,6 +502,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-earth-observation-2026-12-14",
 		claims: earthObservationClaims,
 		dataSha256: "671327e9b88880d1ac4975d4a4b7b8f14f8571f0b9f0ce7cfce16e01ed634a2b"
+	},
+	{
+		id: "catalog-3001-lake-systems-2026-12-14",
+		claims: lakeSystemsClaims,
+		dataSha256: "d0f1ad7a1ed60e6d671f80d35f0d509424b8682859df4a16105022934f9fe050"
 	}
 ];
 
