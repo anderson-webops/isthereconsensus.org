@@ -45,6 +45,7 @@ import { everydayMachineClaims } from "./claim-expansion-2026-12-everyday-machin
 import { glacierLandscapeClaims } from "./claim-expansion-2026-12-glacier-landscapes.js";
 import { groundwaterClaims } from "./claim-expansion-2026-12-groundwater.js";
 import { guidedPracticeClaims } from "./claim-expansion-2026-12-guided-practice.js";
+import { hydropowerClaims } from "./claim-expansion-2026-12-hydropower.js";
 import { languageClaims } from "./claim-expansion-2026-12-language.js";
 import { learningClaims } from "./claim-expansion-2026-12-learning.js";
 import { materialSurfaceClaims } from "./claim-expansion-2026-12-material-surfaces.js";
@@ -357,6 +358,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-population-measures-2026-12-13",
 		claims: populationMeasureClaims,
 		dataSha256: "8f04cd3df36fd302759e6914a088bd02b4adefbd1ee1c6d301a48ee8770bd65a"
+	},
+	{
+		id: "catalog-3001-hydropower-2026-12-13",
+		claims: hydropowerClaims,
+		dataSha256: "db40fa8455b854990f8045e73cd51de6a3543a3fc46b609a2af50ca84ad4ef9c"
 	}
 ];
 
