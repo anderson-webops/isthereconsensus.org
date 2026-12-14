@@ -71,6 +71,7 @@ import { earthObservationClaims } from "./claim-expansion-2026-12-earth-observat
 import { earthquakeRecordsClaims } from "./claim-expansion-2026-12-earthquake-records.js";
 import { economicHeadlineClaims } from "./claim-expansion-2026-12-economic-headlines.js";
 import { educationStatisticsClaims } from "./claim-expansion-2026-12-education-statistics.js";
+import { electionStatisticsClaims } from "./claim-expansion-2026-12-election-statistics.js";
 import { electricPowerClaims } from "./claim-expansion-2026-12-electric-power.js";
 import { electricityMetricsClaims } from "./claim-expansion-2026-12-electricity-metrics.js";
 import { electrostaticsClaims } from "./claim-expansion-2026-12-electrostatics.js";
@@ -1005,6 +1006,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-commuting-statistics-2026-12-14",
 		claims: commutingStatisticsClaims,
 		dataSha256: "4a5052dd61cdfdc1b074b40ecb82870e10216121319dde4e9ffabade5e8b8d6f"
+	},
+	{
+		id: "catalog-3001-election-statistics-2026-12-14",
+		claims: electionStatisticsClaims,
+		dataSha256: "bd85a2fb7d6b36b33d191bdd1f3e428ef8240c5127dcc847bc6a10bfdccad5eb"
 	}
 ];
 
