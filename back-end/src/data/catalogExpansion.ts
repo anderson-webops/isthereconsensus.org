@@ -141,6 +141,7 @@ import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
 import { utilityBillingClaims } from "./claim-expansion-2026-12-utility-billing.js";
 import { vehicleEfficiencyClaims } from "./claim-expansion-2026-12-vehicle-efficiency.js";
 import { volcanoProcessesClaims } from "./claim-expansion-2026-12-volcano-processes.js";
+import { wasteStatisticsClaims } from "./claim-expansion-2026-12-waste-statistics.js";
 import { waterDistributionClaims } from "./claim-expansion-2026-12-water-distribution.js";
 import { waterQualityMeasurementsClaims } from "./claim-expansion-2026-12-water-quality-measurements.js";
 import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-measurements.js";
@@ -897,6 +898,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-caves-and-karst-2026-12-14",
 		claims: caveKarstClaims,
 		dataSha256: "8b1e2daf6d16f55e41229ecc224346535360fca640221295778ea59bb995b756"
+	},
+	{
+		id: "catalog-3001-waste-statistics-2026-12-14",
+		claims: wasteStatisticsClaims,
+		dataSha256: "0809d2faa7e1153e2f7a0ffbc8a92d15d2ddc9d8b7cb34ab6e3cdf71d8fe42a1"
 	}
 ];
 
