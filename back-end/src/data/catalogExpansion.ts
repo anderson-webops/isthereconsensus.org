@@ -83,6 +83,7 @@ import { pavementPerformanceClaims } from "./claim-expansion-2026-12-pavement-pe
 import { pollingMethodsClaims } from "./claim-expansion-2026-12-polling-methods.js";
 import { populationMeasureClaims } from "./claim-expansion-2026-12-population-measures.js";
 import { positioningClaims } from "./claim-expansion-2026-12-positioning.js";
+import { railwayOperationsClaims } from "./claim-expansion-2026-12-railway-operations.js";
 import { riverSedimentClaims } from "./claim-expansion-2026-12-river-sediment.js";
 import { roadwayStatisticsClaims } from "./claim-expansion-2026-12-roadway-statistics.js";
 import { rockClaims } from "./claim-expansion-2026-12-rocks.js";
@@ -651,6 +652,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-water-quality-measurements-2026-12-14",
 		claims: waterQualityMeasurementsClaims,
 		dataSha256: "c03340cb76b1e7d22eaef01669ab77560d7c7a194ab61e339c14114eae77a421"
+	},
+	{
+		id: "catalog-3001-railway-operations-2026-12-14",
+		claims: railwayOperationsClaims,
+		dataSha256: "eb260f5e2f130722b8198d1611c4b58725a5a426bdf57d5f67207c7fd2b373ae"
 	}
 ];
 
