@@ -64,6 +64,7 @@ import { measurementClaims } from "./claim-expansion-2026-12-measurement.js";
 import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
 import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
 import { observingSpaceClaims } from "./claim-expansion-2026-12-observing-space.js";
+import { oceanCirculationClaims } from "./claim-expansion-2026-12-ocean-circulation.js";
 import { populationMeasureClaims } from "./claim-expansion-2026-12-population-measures.js";
 import { positioningClaims } from "./claim-expansion-2026-12-positioning.js";
 import { rockClaims } from "./claim-expansion-2026-12-rocks.js";
@@ -459,6 +460,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-concrete-materials-2026-12-13",
 		claims: concreteMaterialsClaims,
 		dataSha256: "c84bee6c5d85ee3d4b8ec15b4ea3e29cfce854f27cbacbd830f9aef93a207315"
+	},
+	{
+		id: "catalog-3001-ocean-circulation-2026-12-13",
+		claims: oceanCirculationClaims,
+		dataSha256: "bb05539963d2e8a37d1063825fd434591564a7832bc90900e689b6aa3406e085"
 	}
 ];
 
