@@ -39,6 +39,7 @@ import { batteryMeasurementsClaims } from "./claim-expansion-2026-12-battery-mea
 import { bicycleMeasurementsClaims } from "./claim-expansion-2026-12-bicycle-measurements.js";
 import { bridgeEngineeringClaims } from "./claim-expansion-2026-12-bridge-engineering.js";
 import { bridgeStatisticsClaims } from "./claim-expansion-2026-12-bridge-statistics.js";
+import { broadbandStatisticsClaims } from "./claim-expansion-2026-12-broadband-statistics.js";
 import { budgetStatisticsClaims } from "./claim-expansion-2026-12-budget-statistics.js";
 import { buildingEnvelopeClaims } from "./claim-expansion-2026-12-building-envelope.js";
 import { busServiceClaims } from "./claim-expansion-2026-12-bus-service.js";
@@ -975,6 +976,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-farm-structure-statistics-2026-12-14",
 		claims: farmStructureStatisticsClaims,
 		dataSha256: "53236d299fb69eb1966b4964cd3cb4af3936b9eec7f0b3670f2a20f324f3c30b"
+	},
+	{
+		id: "catalog-3001-broadband-statistics-2026-12-14",
+		claims: broadbandStatisticsClaims,
+		dataSha256: "8881c0ce22476e369cf08c21ecd4eae99b579dbf93005e0319d0925cd40cde74"
 	}
 ];
 
