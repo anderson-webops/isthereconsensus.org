@@ -111,6 +111,7 @@ import { pavementPerformanceClaims } from "./claim-expansion-2026-12-pavement-pe
 import { photovoltaicPerformanceClaims } from "./claim-expansion-2026-12-photovoltaic-performance.js";
 import { pollingMethodsClaims } from "./claim-expansion-2026-12-polling-methods.js";
 import { populationMeasureClaims } from "./claim-expansion-2026-12-population-measures.js";
+import { portFreightClaims } from "./claim-expansion-2026-12-port-freight.js";
 import { positioningClaims } from "./claim-expansion-2026-12-positioning.js";
 import { productivityMeasurementsClaims } from "./claim-expansion-2026-12-productivity-measurements.js";
 import { railwayOperationsClaims } from "./claim-expansion-2026-12-railway-operations.js";
@@ -903,6 +904,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-waste-statistics-2026-12-14",
 		claims: wasteStatisticsClaims,
 		dataSha256: "0809d2faa7e1153e2f7a0ffbc8a92d15d2ddc9d8b7cb34ab6e3cdf71d8fe42a1"
+	},
+	{
+		id: "catalog-3001-port-freight-2026-12-14",
+		claims: portFreightClaims,
+		dataSha256: "bcb9b2d886547291eaa68bcc064e436f59925732d56aa4c579151366386b71f2"
 	}
 ];
 
