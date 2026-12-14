@@ -42,6 +42,7 @@ import { buildingEnvelopeClaims } from "./claim-expansion-2026-12-building-envel
 import { busServiceClaims } from "./claim-expansion-2026-12-bus-service.js";
 import { cameraOpticsClaims } from "./claim-expansion-2026-12-camera-optics.js";
 import { cartographyClaims } from "./claim-expansion-2026-12-cartography.js";
+import { circuitMeasurementsClaims } from "./claim-expansion-2026-12-circuit-measurements.js";
 import { climateReportingClaims } from "./claim-expansion-2026-12-climate-reporting.js";
 import { coastalWaterLevelClaims } from "./claim-expansion-2026-12-coastal-water-levels.js";
 import { coastalWaveClaims } from "./claim-expansion-2026-12-coastal-waves.js";
@@ -741,6 +742,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-landslides-2026-12-14",
 		claims: landslidesClaims,
 		dataSha256: "9104b460fcfca62542bc65e671002bc5fe4bba0e88045ef86fd49f86dca3a2f5"
+	},
+	{
+		id: "catalog-3001-circuit-measurements-2026-12-14",
+		claims: circuitMeasurementsClaims,
+		dataSha256: "a6b0b73423df12c068c255a48506fdf5711eb4fe44753255b6155bb27e1204c3"
 	}
 ];
 
