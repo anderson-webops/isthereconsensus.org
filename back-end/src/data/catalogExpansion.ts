@@ -83,6 +83,7 @@ import { pavementPerformanceClaims } from "./claim-expansion-2026-12-pavement-pe
 import { pollingMethodsClaims } from "./claim-expansion-2026-12-polling-methods.js";
 import { populationMeasureClaims } from "./claim-expansion-2026-12-population-measures.js";
 import { positioningClaims } from "./claim-expansion-2026-12-positioning.js";
+import { productivityMeasurementsClaims } from "./claim-expansion-2026-12-productivity-measurements.js";
 import { railwayOperationsClaims } from "./claim-expansion-2026-12-railway-operations.js";
 import { riverSedimentClaims } from "./claim-expansion-2026-12-river-sediment.js";
 import { roadwayStatisticsClaims } from "./claim-expansion-2026-12-roadway-statistics.js";
@@ -669,6 +670,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-solar-system-observations-2026-12-14",
 		claims: solarSystemObservationsClaims,
 		dataSha256: "c38764bce11345889c292d516c70208c34c952639bff67ee172b6b19ee585a3b"
+	},
+	{
+		id: "catalog-3001-productivity-measurements-2026-12-14",
+		claims: productivityMeasurementsClaims,
+		dataSha256: "99e8836b55c672bb7433f0783a2bfb94b775c73a0292c072f874c2c7e569c24d"
 	}
 ];
 
