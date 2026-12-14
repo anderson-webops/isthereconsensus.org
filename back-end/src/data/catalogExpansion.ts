@@ -60,6 +60,7 @@ import { electricPowerClaims } from "./claim-expansion-2026-12-electric-power.js
 import { electricityMetricsClaims } from "./claim-expansion-2026-12-electricity-metrics.js";
 import { everydayHeatClaims } from "./claim-expansion-2026-12-everyday-heat.js";
 import { everydayMachineClaims } from "./claim-expansion-2026-12-everyday-machines.js";
+import { evidenceSynthesisClaims } from "./claim-expansion-2026-12-evidence-synthesis.js";
 import { fisheryAssessmentsClaims } from "./claim-expansion-2026-12-fishery-assessments.js";
 import { floodMappingClaims } from "./claim-expansion-2026-12-flood-mapping.js";
 import { foodLabelClaims } from "./claim-expansion-2026-12-food-labels.js";
@@ -759,6 +760,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-digital-maps-2026-12-14",
 		claims: digitalMapsClaims,
 		dataSha256: "cce7a7ffad094fd90f383dce6f2eab540a9426bee51366b1f658baeb3209705c"
+	},
+	{
+		id: "catalog-3001-evidence-synthesis-2026-12-14",
+		claims: evidenceSynthesisClaims,
+		dataSha256: "00c871520368495c77d1292e7626528fdbc4985e79f83292c769ba8730cb25e0"
 	}
 ];
 
