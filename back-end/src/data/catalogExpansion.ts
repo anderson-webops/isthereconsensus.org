@@ -41,6 +41,7 @@ import { bridgeEngineeringClaims } from "./claim-expansion-2026-12-bridge-engine
 import { budgetStatisticsClaims } from "./claim-expansion-2026-12-budget-statistics.js";
 import { buildingEnvelopeClaims } from "./claim-expansion-2026-12-building-envelope.js";
 import { busServiceClaims } from "./claim-expansion-2026-12-bus-service.js";
+import { businessDynamicsClaims } from "./claim-expansion-2026-12-business-dynamics.js";
 import { cameraOpticsClaims } from "./claim-expansion-2026-12-camera-optics.js";
 import { cartographyClaims } from "./claim-expansion-2026-12-cartography.js";
 import { censusStatisticsClaims } from "./claim-expansion-2026-12-census-statistics.js";
@@ -843,6 +844,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-time-use-statistics-2026-12-14",
 		claims: timeUseStatisticsClaims,
 		dataSha256: "4949d6d2b37fd498f5a386d6e171c5034cdb03d529e66baa4c8f88759d016110"
+	},
+	{
+		id: "catalog-3001-business-dynamics-2026-12-14",
+		claims: businessDynamicsClaims,
+		dataSha256: "bd339ba45011fa3df80d38726f386e3b7bfd868b08549b98d4a6dc2063cc05d1"
 	}
 ];
 
