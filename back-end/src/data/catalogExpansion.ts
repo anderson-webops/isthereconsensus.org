@@ -75,6 +75,7 @@ import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
 import { observingSpaceClaims } from "./claim-expansion-2026-12-observing-space.js";
 import { oceanCirculationClaims } from "./claim-expansion-2026-12-ocean-circulation.js";
 import { oceanMappingClaims } from "./claim-expansion-2026-12-ocean-mapping.js";
+import { pavementPerformanceClaims } from "./claim-expansion-2026-12-pavement-performance.js";
 import { pollingMethodsClaims } from "./claim-expansion-2026-12-polling-methods.js";
 import { populationMeasureClaims } from "./claim-expansion-2026-12-population-measures.js";
 import { positioningClaims } from "./claim-expansion-2026-12-positioning.js";
@@ -579,6 +580,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-window-glass-2026-12-14",
 		claims: windowGlassClaims,
 		dataSha256: "e1198e280088a8652178d99e21c5f0d924c2e4a12231b8bcdb761e8b6cf0a18b"
+	},
+	{
+		id: "catalog-3001-pavement-performance-2026-12-14",
+		claims: pavementPerformanceClaims,
+		dataSha256: "bbe18050ece797490f9fa569aa7d7b2dddfdba76c5554fa6c1c7b165916a7062"
 	}
 ];
 
