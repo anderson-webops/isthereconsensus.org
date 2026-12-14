@@ -31,6 +31,7 @@ import { novemberWorkplaceClaims } from "./claim-expansion-2026-11-workplace.js"
 import { accessibilityClaims } from "./claim-expansion-2026-12-accessibility.js";
 import { acousticsClaims } from "./claim-expansion-2026-12-acoustics.js";
 import { airQualityMeasurementsClaims } from "./claim-expansion-2026-12-air-quality-measurements.js";
+import { airlineStatisticsClaims } from "./claim-expansion-2026-12-airline-statistics.js";
 import { archaeologicalChronologyClaims } from "./claim-expansion-2026-12-archaeological-chronology.js";
 import { archaeologicalEvidenceClaims } from "./claim-expansion-2026-12-archaeological-evidence.js";
 import { atmosphericOpticsClaims } from "./claim-expansion-2026-12-atmospheric-optics.js";
@@ -801,6 +802,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-night-sky-visibility-2026-12-14",
 		claims: nightSkyVisibilityClaims,
 		dataSha256: "e7176eae53abc8032e34fdecee273b7f2e94cdaf456ade5465d503eaaa918d3d"
+	},
+	{
+		id: "catalog-3001-airline-statistics-2026-12-14",
+		claims: airlineStatisticsClaims,
+		dataSha256: "1138cfabac5f3e92629e307976c5eec86cec888033d7c5f32d0ca92fbf2f1972"
 	}
 ];
 
