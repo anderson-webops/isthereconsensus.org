@@ -35,6 +35,7 @@ import { archaeologicalChronologyClaims } from "./claim-expansion-2026-12-archae
 import { archaeologicalEvidenceClaims } from "./claim-expansion-2026-12-archaeological-evidence.js";
 import { atmosphericOpticsClaims } from "./claim-expansion-2026-12-atmospheric-optics.js";
 import { batteryMeasurementsClaims } from "./claim-expansion-2026-12-battery-measurements.js";
+import { bicycleMeasurementsClaims } from "./claim-expansion-2026-12-bicycle-measurements.js";
 import { bridgeEngineeringClaims } from "./claim-expansion-2026-12-bridge-engineering.js";
 import { budgetStatisticsClaims } from "./claim-expansion-2026-12-budget-statistics.js";
 import { buildingEnvelopeClaims } from "./claim-expansion-2026-12-building-envelope.js";
@@ -711,6 +712,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-flood-mapping-2026-12-14",
 		claims: floodMappingClaims,
 		dataSha256: "d8a931dbbf39fb63be4866b94bc02dbcde34acaedfebb3f510e777dd59f1bcdd"
+	},
+	{
+		id: "catalog-3001-bicycle-measurements-2026-12-14",
+		claims: bicycleMeasurementsClaims,
+		dataSha256: "13bda975fb9045b227ebd5e60821bd1bc850f8b6e8648e83bc8dea246040cf12"
 	}
 ];
 
