@@ -44,6 +44,7 @@ import { busServiceClaims } from "./claim-expansion-2026-12-bus-service.js";
 import { businessDynamicsClaims } from "./claim-expansion-2026-12-business-dynamics.js";
 import { cameraOpticsClaims } from "./claim-expansion-2026-12-camera-optics.js";
 import { cartographyClaims } from "./claim-expansion-2026-12-cartography.js";
+import { caveKarstClaims } from "./claim-expansion-2026-12-caves-and-karst.js";
 import { censusStatisticsClaims } from "./claim-expansion-2026-12-census-statistics.js";
 import { circuitMeasurementsClaims } from "./claim-expansion-2026-12-circuit-measurements.js";
 import { climateReportingClaims } from "./claim-expansion-2026-12-climate-reporting.js";
@@ -891,6 +892,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-cloud-observations-2026-12-14",
 		claims: cloudObservationsClaims,
 		dataSha256: "bcbaaf502ed7f11faa5c5481455632a944ff3e170708e7c7a1d87563a63f431e"
+	},
+	{
+		id: "catalog-3001-caves-and-karst-2026-12-14",
+		claims: caveKarstClaims,
+		dataSha256: "8b1e2daf6d16f55e41229ecc224346535360fca640221295778ea59bb995b756"
 	}
 ];
 
