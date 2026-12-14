@@ -51,6 +51,7 @@ import { materialSurfaceClaims } from "./claim-expansion-2026-12-material-surfac
 import { multimediaClaims } from "./claim-expansion-2026-12-multimedia.js";
 import { museumDesignClaims } from "./claim-expansion-2026-12-museum-design.js";
 import { observingSpaceClaims } from "./claim-expansion-2026-12-observing-space.js";
+import { populationMeasureClaims } from "./claim-expansion-2026-12-population-measures.js";
 import { rockClaims } from "./claim-expansion-2026-12-rocks.js";
 import { skywatchingClaims } from "./claim-expansion-2026-12-skywatching.js";
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
@@ -351,6 +352,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-groundwater-2026-12-13",
 		claims: groundwaterClaims,
 		dataSha256: "5492895d3d476a411bc6d7ef976dcb147125134b2c5cf651d42f7f72617165bf"
+	},
+	{
+		id: "catalog-3001-population-measures-2026-12-13",
+		claims: populationMeasureClaims,
+		dataSha256: "8f04cd3df36fd302759e6914a088bd02b4adefbd1ee1c6d301a48ee8770bd65a"
 	}
 ];
 
