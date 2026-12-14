@@ -95,6 +95,7 @@ import { transitMeasurementsClaims } from "./claim-expansion-2026-12-transit-mea
 import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
 import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-measurements.js";
 import { windOperationsClaims } from "./claim-expansion-2026-12-wind-operations.js";
+import { windowGlassClaims } from "./claim-expansion-2026-12-window-glass.js";
 import { winterRoadClaims } from "./claim-expansion-2026-12-winter-roads.js";
 
 export const CATALOG_ENTRY_GOAL = 3001;
@@ -573,6 +574,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-sound-measurements-2026-12-14",
 		claims: soundMeasurementsClaims,
 		dataSha256: "9dcae93c8f41058cd568cad9bee05d29bd96818ed5da60ad0f94830a169649b0"
+	},
+	{
+		id: "catalog-3001-window-glass-2026-12-14",
+		claims: windowGlassClaims,
+		dataSha256: "e1198e280088a8652178d99e21c5f0d924c2e4a12231b8bcdb761e8b6cf0a18b"
 	}
 ];
 
