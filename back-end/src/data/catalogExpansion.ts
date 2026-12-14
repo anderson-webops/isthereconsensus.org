@@ -53,6 +53,7 @@ import { coastalWaveClaims } from "./claim-expansion-2026-12-coastal-waves.js";
 import { concreteMaterialsClaims } from "./claim-expansion-2026-12-concrete-materials.js";
 import { cookingMeasurementsClaims } from "./claim-expansion-2026-12-cooking-measurements.js";
 import { coolingSystemsClaims } from "./claim-expansion-2026-12-cooling-systems.js";
+import { cropStatisticsClaims } from "./claim-expansion-2026-12-crop-statistics.js";
 import { dataVisualizationClaims } from "./claim-expansion-2026-12-data-visualization.js";
 import { demographicStatisticsClaims } from "./claim-expansion-2026-12-demographic-statistics.js";
 import { digitalAudioClaims } from "./claim-expansion-2026-12-digital-audio.js";
@@ -855,6 +856,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-international-prices-2026-12-14",
 		claims: internationalPriceClaims,
 		dataSha256: "e34ef900212cfb75887602f60ecbdc4d7c9adfa935890b335bdbed5d19fa21f5"
+	},
+	{
+		id: "catalog-3001-crop-statistics-2026-12-14",
+		claims: cropStatisticsClaims,
+		dataSha256: "01443cc1bbf3f002fc82f6a57cabf17333f8aa7bab93b24ca69a0008d617ce34"
 	}
 ];
 
