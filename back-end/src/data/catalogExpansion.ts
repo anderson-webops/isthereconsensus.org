@@ -98,6 +98,7 @@ import { statisticalComparisonClaims } from "./claim-expansion-2026-12-statistic
 import { stellarMeasurementsClaims } from "./claim-expansion-2026-12-stellar-measurements.js";
 import { streamflowClaims } from "./claim-expansion-2026-12-streamflow.js";
 import { telescopeMeasurementsClaims } from "./claim-expansion-2026-12-telescope-measurements.js";
+import { terrainMappingClaims } from "./claim-expansion-2026-12-terrain-mapping.js";
 import { timekeepingClaims } from "./claim-expansion-2026-12-timekeeping.js";
 import { tradeStatisticsClaims } from "./claim-expansion-2026-12-trade-statistics.js";
 import { transitMeasurementsClaims } from "./claim-expansion-2026-12-transit-measurements.js";
@@ -657,6 +658,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-railway-operations-2026-12-14",
 		claims: railwayOperationsClaims,
 		dataSha256: "eb260f5e2f130722b8198d1611c4b58725a5a426bdf57d5f67207c7fd2b373ae"
+	},
+	{
+		id: "catalog-3001-terrain-mapping-2026-12-14",
+		claims: terrainMappingClaims,
+		dataSha256: "457b21d4918c7e2813a616d11c5efd8eff099b82279f777836a3a7563dd85451"
 	}
 ];
 
