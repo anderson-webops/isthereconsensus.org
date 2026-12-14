@@ -83,6 +83,7 @@ import { pavementPerformanceClaims } from "./claim-expansion-2026-12-pavement-pe
 import { pollingMethodsClaims } from "./claim-expansion-2026-12-polling-methods.js";
 import { populationMeasureClaims } from "./claim-expansion-2026-12-population-measures.js";
 import { positioningClaims } from "./claim-expansion-2026-12-positioning.js";
+import { riverSedimentClaims } from "./claim-expansion-2026-12-river-sediment.js";
 import { roadwayStatisticsClaims } from "./claim-expansion-2026-12-roadway-statistics.js";
 import { rockClaims } from "./claim-expansion-2026-12-rocks.js";
 import { scholarlyRecordsClaims } from "./claim-expansion-2026-12-scholarly-records.js";
@@ -639,6 +640,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-building-envelope-2026-12-14",
 		claims: buildingEnvelopeClaims,
 		dataSha256: "38f7826147549da0e0c461b6c18d5814780178757ef8a3fdd397d4f45705eda3"
+	},
+	{
+		id: "catalog-3001-river-sediment-2026-12-14",
+		claims: riverSedimentClaims,
+		dataSha256: "175e46d653fa1ff0c3b55bfce7c7968bfe9fea5b6dd3d3e0b052fa0bc47a69b7"
 	}
 ];
 
