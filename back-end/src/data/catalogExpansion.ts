@@ -38,6 +38,7 @@ import { atmosphericOpticsClaims } from "./claim-expansion-2026-12-atmospheric-o
 import { batteryMeasurementsClaims } from "./claim-expansion-2026-12-battery-measurements.js";
 import { bicycleMeasurementsClaims } from "./claim-expansion-2026-12-bicycle-measurements.js";
 import { bridgeEngineeringClaims } from "./claim-expansion-2026-12-bridge-engineering.js";
+import { bridgeStatisticsClaims } from "./claim-expansion-2026-12-bridge-statistics.js";
 import { budgetStatisticsClaims } from "./claim-expansion-2026-12-budget-statistics.js";
 import { buildingEnvelopeClaims } from "./claim-expansion-2026-12-building-envelope.js";
 import { busServiceClaims } from "./claim-expansion-2026-12-bus-service.js";
@@ -915,6 +916,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-library-statistics-2026-12-14",
 		claims: libraryStatisticsClaims,
 		dataSha256: "8968d28207ba81bc37124401938140060dc18fa98b575d88b2f7bd44b747c345"
+	},
+	{
+		id: "catalog-3001-bridge-statistics-2026-12-14",
+		claims: bridgeStatisticsClaims,
+		dataSha256: "b764c16889ba3c344a394e5c70f7df36fafeba63c12d2d4cf2e3cff907664600"
 	}
 ];
 
