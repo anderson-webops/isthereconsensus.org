@@ -70,6 +70,7 @@ import { positioningClaims } from "./claim-expansion-2026-12-positioning.js";
 import { rockClaims } from "./claim-expansion-2026-12-rocks.js";
 import { scholarlyRecordsClaims } from "./claim-expansion-2026-12-scholarly-records.js";
 import { skywatchingClaims } from "./claim-expansion-2026-12-skywatching.js";
+import { soilMeasurementsClaims } from "./claim-expansion-2026-12-soil-measurements.js";
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
 import { speechPerceptionClaims } from "./claim-expansion-2026-12-speech-perception.js";
 import { statisticalComparisonClaims } from "./claim-expansion-2026-12-statistical-comparisons.js";
@@ -465,6 +466,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-ocean-circulation-2026-12-13",
 		claims: oceanCirculationClaims,
 		dataSha256: "bb05539963d2e8a37d1063825fd434591564a7832bc90900e689b6aa3406e085"
+	},
+	{
+		id: "catalog-3001-soil-measurements-2026-12-13",
+		claims: soilMeasurementsClaims,
+		dataSha256: "13e980830f6521af2ebc7eb9257ed0cb8e638414f4fc4c13d006c7761c4fec1a"
 	}
 ];
 
