@@ -142,6 +142,7 @@ import { soilMeasurementsClaims } from "./claim-expansion-2026-12-soil-measureme
 import { soilSurveyClaims } from "./claim-expansion-2026-12-soil-survey.js";
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
 import { solarSystemObservationsClaims } from "./claim-expansion-2026-12-solar-system-observations.js";
+import { solutionChemistryClaims } from "./claim-expansion-2026-12-solution-chemistry.js";
 import { soundMeasurementsClaims } from "./claim-expansion-2026-12-sound-measurements.js";
 import { speechPerceptionClaims } from "./claim-expansion-2026-12-speech-perception.js";
 import { statisticalComparisonClaims } from "./claim-expansion-2026-12-statistical-comparisons.js";
@@ -1023,6 +1024,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-reservoir-reporting-2026-12-14",
 		claims: reservoirReportingClaims,
 		dataSha256: "5c4dc4784ab5ba6a2d124c439f6826e3a518d8d38ac009c45f842f8c165b0629"
+	},
+	{
+		id: "catalog-3001-solution-chemistry-2026-12-14",
+		claims: solutionChemistryClaims,
+		dataSha256: "bb11545c16a8928ed804f586b153d9be0a26b822c645831a90d6d1ea8e1a7a73"
 	}
 ];
 
