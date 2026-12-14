@@ -61,6 +61,7 @@ import { hydropowerClaims } from "./claim-expansion-2026-12-hydropower.js";
 import { lakeSystemsClaims } from "./claim-expansion-2026-12-lake-systems.js";
 import { languageClaims } from "./claim-expansion-2026-12-language.js";
 import { learningClaims } from "./claim-expansion-2026-12-learning.js";
+import { lightingMeasurementsClaims } from "./claim-expansion-2026-12-lighting-measurements.js";
 import { materialRecoveryClaims } from "./claim-expansion-2026-12-material-recovery.js";
 import { materialSurfaceClaims } from "./claim-expansion-2026-12-material-surfaces.js";
 import { measurementClaims } from "./claim-expansion-2026-12-measurement.js";
@@ -507,6 +508,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-lake-systems-2026-12-14",
 		claims: lakeSystemsClaims,
 		dataSha256: "d0f1ad7a1ed60e6d671f80d35f0d509424b8682859df4a16105022934f9fe050"
+	},
+	{
+		id: "catalog-3001-lighting-measurements-2026-12-14",
+		claims: lightingMeasurementsClaims,
+		dataSha256: "1457451fdc8141731a078dfbd381bf5c0a8377c609f6513bda5c31bec234349e"
 	}
 ];
 
