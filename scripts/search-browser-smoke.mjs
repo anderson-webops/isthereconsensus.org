@@ -572,7 +572,7 @@ try {
 		{ label: "third threshold", count: 3001, expected: "Browse 3000+ reviewed claims by topic" },
 		{ label: "incomplete count", count: undefined, expected: "Browse reviewed claims by topic" },
 		{ label: "catalog unavailable", unavailable: true, expected: "Browse reviewed claims by topic" },
-		{ label: "catalog recovered", expected: "Browse 1000+ reviewed claims by topic" }
+		{ label: "catalog recovered", count: 2209, expected: "Browse 2000+ reviewed claims by topic" }
 	]) {
 		topicCountsUnavailable = scenario.unavailable ?? false;
 		topicCountFixture = "count" in scenario ? [{ ...topics[0], claimCount: scenario.count }] : undefined;
