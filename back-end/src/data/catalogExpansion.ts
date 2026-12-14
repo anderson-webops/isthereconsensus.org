@@ -73,6 +73,7 @@ import { hydropowerClaims } from "./claim-expansion-2026-12-hydropower.js";
 import { inflationMeasurementsClaims } from "./claim-expansion-2026-12-inflation-measurements.js";
 import { laborMeasurementsClaims } from "./claim-expansion-2026-12-labor-measurements.js";
 import { lakeSystemsClaims } from "./claim-expansion-2026-12-lake-systems.js";
+import { landslidesClaims } from "./claim-expansion-2026-12-landslides.js";
 import { languageClaims } from "./claim-expansion-2026-12-language.js";
 import { learningClaims } from "./claim-expansion-2026-12-learning.js";
 import { lightingMeasurementsClaims } from "./claim-expansion-2026-12-lighting-measurements.js";
@@ -735,6 +736,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-cooking-measurements-2026-12-14",
 		claims: cookingMeasurementsClaims,
 		dataSha256: "2850b7380374f329d9b1fc155e9f997e517773c5619114245f94c8573e0d3cd1"
+	},
+	{
+		id: "catalog-3001-landslides-2026-12-14",
+		claims: landslidesClaims,
+		dataSha256: "9104b460fcfca62542bc65e671002bc5fe4bba0e88045ef86fd49f86dca3a2f5"
 	}
 ];
 
