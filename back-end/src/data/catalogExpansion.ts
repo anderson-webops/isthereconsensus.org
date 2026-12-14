@@ -84,6 +84,7 @@ import { soilMeasurementsClaims } from "./claim-expansion-2026-12-soil-measureme
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
 import { speechPerceptionClaims } from "./claim-expansion-2026-12-speech-perception.js";
 import { statisticalComparisonClaims } from "./claim-expansion-2026-12-statistical-comparisons.js";
+import { stellarMeasurementsClaims } from "./claim-expansion-2026-12-stellar-measurements.js";
 import { streamflowClaims } from "./claim-expansion-2026-12-streamflow.js";
 import { timekeepingClaims } from "./claim-expansion-2026-12-timekeeping.js";
 import { tradeStatisticsClaims } from "./claim-expansion-2026-12-trade-statistics.js";
@@ -543,6 +544,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-geothermal-systems-2026-12-14",
 		claims: geothermalSystemsClaims,
 		dataSha256: "ff42344a232d03f38e1c6bb86692b4dcca3649ee35e3e3fc6c5f84c0e2ba6593"
+	},
+	{
+		id: "catalog-3001-stellar-measurements-2026-12-14",
+		claims: stellarMeasurementsClaims,
+		dataSha256: "ef5a6b7dc902af42a22d08d5a29165e91198541595a48f54b71e12572d39e16b"
 	}
 ];
 
