@@ -70,6 +70,7 @@ import { skywatchingClaims } from "./claim-expansion-2026-12-skywatching.js";
 import { solarOutputClaims } from "./claim-expansion-2026-12-solar-output.js";
 import { speechPerceptionClaims } from "./claim-expansion-2026-12-speech-perception.js";
 import { statisticalComparisonClaims } from "./claim-expansion-2026-12-statistical-comparisons.js";
+import { streamflowClaims } from "./claim-expansion-2026-12-streamflow.js";
 import { timekeepingClaims } from "./claim-expansion-2026-12-timekeeping.js";
 import { trialMethodsClaims } from "./claim-expansion-2026-12-trial-methods.js";
 import { weatherMeasurementClaims } from "./claim-expansion-2026-12-weather-measurements.js";
@@ -441,6 +442,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-scholarly-records-2026-12-13",
 		claims: scholarlyRecordsClaims,
 		dataSha256: "71171a4d435aecf1ba0adba4c54ce384a6d21575c4a6feb8aa371428c2a7f227"
+	},
+	{
+		id: "catalog-3001-streamflow-2026-12-13",
+		claims: streamflowClaims,
+		dataSha256: "054ffeb90e4c372473ff0b03ab1084dac0cb289eccd8b2a04ca6e8fdb0282e81"
 	}
 ];
 
