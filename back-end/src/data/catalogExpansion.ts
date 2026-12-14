@@ -42,6 +42,7 @@ import { economicHeadlineClaims } from "./claim-expansion-2026-12-economic-headl
 import { electricPowerClaims } from "./claim-expansion-2026-12-electric-power.js";
 import { everydayHeatClaims } from "./claim-expansion-2026-12-everyday-heat.js";
 import { everydayMachineClaims } from "./claim-expansion-2026-12-everyday-machines.js";
+import { glacierLandscapeClaims } from "./claim-expansion-2026-12-glacier-landscapes.js";
 import { guidedPracticeClaims } from "./claim-expansion-2026-12-guided-practice.js";
 import { languageClaims } from "./claim-expansion-2026-12-language.js";
 import { learningClaims } from "./claim-expansion-2026-12-learning.js";
@@ -339,6 +340,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-archaeological-evidence-2026-12-12",
 		claims: archaeologicalEvidenceClaims,
 		dataSha256: "34c6fd81123db2121119d20f97dd95874d2d3a03428a96f3c5c4cb911d051be7"
+	},
+	{
+		id: "catalog-3001-glacier-landscapes-2026-12-13",
+		claims: glacierLandscapeClaims,
+		dataSha256: "ec24fe87458ae9b442300622c49b507a21675658b600131fdb3cde696ebd0af7"
 	}
 ];
 
