@@ -43,6 +43,7 @@ import { dataVisualizationClaims } from "./claim-expansion-2026-12-data-visualiz
 import { digitalAudioClaims } from "./claim-expansion-2026-12-digital-audio.js";
 import { economicHeadlineClaims } from "./claim-expansion-2026-12-economic-headlines.js";
 import { electricPowerClaims } from "./claim-expansion-2026-12-electric-power.js";
+import { electricityMetricsClaims } from "./claim-expansion-2026-12-electricity-metrics.js";
 import { everydayHeatClaims } from "./claim-expansion-2026-12-everyday-heat.js";
 import { everydayMachineClaims } from "./claim-expansion-2026-12-everyday-machines.js";
 import { foodLabelClaims } from "./claim-expansion-2026-12-food-labels.js";
@@ -423,6 +424,11 @@ export const catalogExpansionReleases = [
 		id: "catalog-3001-forecast-interpretation-2026-12-13",
 		claims: forecastInterpretationClaims,
 		dataSha256: "e9d5c0b04118b8475a1918aeda257c314156dc3477e1692ef644a097bd8927fa"
+	},
+	{
+		id: "catalog-3001-electricity-metrics-2026-12-13",
+		claims: electricityMetricsClaims,
+		dataSha256: "1b94137abde16f27b5487daa6ce8ff4f96e07c45441010ba94d6570483f11d0e"
 	}
 ];
 
