@@ -10,6 +10,29 @@ export interface CatalogCorrection extends Partial<Pick<CompleteSeedClaim, Revie
 }
 
 export const catalogCorrections: Record<string, CatalogCorrection> = {
+	"health-and-medicine/do-medications-for-opioid-use-disorder-reduce-overdose-deaths": {
+		sources: {
+			"https://www.cdc.gov/mmwr/volumes/73/wr/mm7325a1.htm": {
+				isAnchor: false
+			},
+			"10.1136/bmj.j1550": {
+				isAnchor: true
+			},
+			"10.1001/jamapsychiatry.2021.0976": {
+				isAnchor: true
+			}
+		}
+	},
+	"biology-and-evolution/have-modern-humans-stopped-evolving": {
+		sources: {
+			"10.1038/nrg2831": {
+				isAnchor: false
+			},
+			"10.1073/pnas.0906199106": {
+				isAnchor: true
+			}
+		}
+	},
 	"neuroscience-and-psychology/do-learning-styles-improve-educational-outcomes": {
 		sources: {
 			"10.1111/j.1539-6053.2009.01038.x": {
