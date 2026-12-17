@@ -51,6 +51,16 @@ describe("December catalog review", () => {
 	it("checks study identifiers against the indexed work before publication", () => {
 		const records = [
 			["10.1001/jamanetworkopen.2021.20391", "34436612", "Primary Ovarian Insufficiency"],
+			["10.1111/idj.12469", "30697711", "Promoting oral health"],
+			["10.3389/fneur.2022.911996", "35832171", "Continual Positive Airway Pressure Therapy"],
+			["10.1016/S2213-8587(15)00291-0", "26377054", "over 15-year follow-up"],
+			["10.1038/s41588-019-0379-x", "30926966", "may exacerbate health disparities"],
+			["10.1016/j.jtho.2021.06.017", "34246791", "Advanced NSCLC: A Consensus Statement"],
+			["10.1007/s40572-014-0020-1", "25328861", "Following Smoke-Free Legislations"],
+			["10.1136/bmj.l4570", "31434697", "accelerometry measured physical activity and sedentary time"],
+			["10.1093/nsr/nwae047", "38883300", "high-temperature conventional superconductivity"],
+			["10.1016/S0140-6736(07)61835-2", "18221781", "CONSORT for reporting randomised trials"],
+			["10.2215/CJN.0000000000000568", "39792537", "Sodium-Glucose Cotransporter 2 Inhibitors"],
 			["10.1001/jamapediatrics.2024.5542", "39761023", "Fluoride Exposure"],
 			["10.1002/14651858.CD011161.pub2", "27455163", "Sun protection"],
 			["10.1016/j.sleep.2018.09.030", "30529774", "obstructive sleep apnea"],
@@ -78,6 +88,22 @@ describe("December catalog review", () => {
 				assert.ok(source.title.toLowerCase().includes(title.toLowerCase()), doi);
 			}
 		}
+	});
+
+	it("links the LK-99 measurement rather than the editorial and distinguishes technical explanations from systematic reviews", () => {
+		const physics = catalog.get("physics-and-chemistry/has-room-temperature-superconductivity-at-ordinary-pressure-been-independently-confirmed")!;
+		const experiment = physics.sources[2]!;
+		assert.equal(experiment.title, "Ferromagnetic half levitation of LK-99-like synthetic samples");
+		assert.equal(experiment.doi, "10.1007/s11433-023-2201-9");
+		assert.equal(experiment.publisher, "Science China Physics, Mechanics & Astronomy");
+		assert.equal(experiment.kind, "landmark_study");
+		assert.deepEqual(experiment.statusSources, ["https://doi.org/10.1007/s11433-023-2201-9"]);
+		assert.equal(physics.sources[0]?.kind, "technical_reference");
+		assert.equal(physics.sources[1]?.kind, "context");
+		const messaging = catalog.get("physics-and-chemistry/does-quantum-entanglement-allow-faster-than-light-messaging")!;
+		assert.ok(messaging.sources.every(source => source.kind === "technical_reference"));
+		assert.equal(messaging.sources[2]?.title, "Nonlocal Quantum Information Transfer Without Superluminal Signalling and Communication");
+		assert.equal(messaging.sources[2]?.doi, "10.1007/s10701-016-9987-9");
 	});
 
 	it("preserves provenance when adding a DOI to the same PubMed record", () => {

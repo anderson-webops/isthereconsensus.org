@@ -577,12 +577,23 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 			}
 		}
 	},
+	"genetics-and-biotechnology/do-polygenic-risk-scores-work-equally-well-across-ancestry-groups": {
+		sources: {
+			"10.1038/s41588-019-0379-x": {
+				title: "Clinical use of current polygenic risk scores may exacerbate health disparities",
+				citationCheckedAt: "2026-12-17T23:06:38.000Z"
+			}
+		}
+	},
 	"genetics-and-biotechnology/can-blood-based-tumor-dna-testing-replace-tissue-biopsy-for-most-cancers": {
 		sources: {
 			"https://www.iaslc.org/iaslc-news/press-release/iaslc-issues-consensus-updated-report-liquid-biopsies": {
 				isAnchor: false
 			},
 			"10.1016/j.jtho.2021.06.017": {
+				title: "Liquid Biopsy for Advanced NSCLC: A Consensus Statement From the International Association for the Study of Lung Cancer",
+				pmid: "34246791",
+				citationCheckedAt: "2026-12-17T23:06:38.000Z",
 				kind: "consensus_statement",
 				stance: "supports"
 			},
@@ -1670,12 +1681,33 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 			}
 		}
 	},
+	"health-and-medicine/does-fluoride-toothpaste-prevent-cavities": {
+		sources: {
+			"10.1111/idj.12469": {
+				title: "Promoting oral health through fluoride toothpaste",
+				pmid: "30697711",
+				citationCheckedAt: "2026-12-17T23:06:38.000Z"
+			}
+		}
+	},
 	"health-and-medicine/does-positive-airway-pressure-help-adults-with-obstructive-sleep-apnea": {
 		sources: {
+			"10.3389/fneur.2022.911996": {
+				title: "Predictors of the Efficacy for Daytime Sleepiness in Patients With Obstructive Sleep Apnea With Continual Positive Airway Pressure Therapy: A Meta-Analysis of Randomized Controlled Trials",
+				citationCheckedAt: "2026-12-17T23:06:38.000Z"
+			},
 			"10.1016/j.sleep.2018.11.013": {
 				doi: "10.1016/j.sleep.2018.09.030",
 				pmid: "30529774",
 				note: "These trials looked at cardiovascular events in adults with sleep apnea and cardiovascular disease. Symptom relief alone does not establish that CPAP prevents heart attacks or strokes."
+			}
+		}
+	},
+	"health-and-medicine/do-structured-lifestyle-programs-prevent-or-delay-type-2-diabetes-in-adults-with-prediabetes": {
+		sources: {
+			"10.1016/S2213-8587(15)00291-0": {
+				title: "Long-term effects of lifestyle intervention or metformin on diabetes development and microvascular complications over 15-year follow-up: the Diabetes Prevention Program Outcomes Study",
+				citationCheckedAt: "2026-12-17T23:06:38.000Z"
 			}
 		}
 	},
@@ -1842,6 +1874,40 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 			}
 		}
 	},
+	"public-policy-and-safety/do-smoke-free-indoor-laws-reduce-heart-attacks-and-other-cardiovascular-events": {
+		sources: {
+			"10.1007/s40572-014-0020-1": {
+				title: "Cardiovascular Events Following Smoke-Free Legislations: An Updated Systematic Review and Meta-Analysis",
+				pmid: "25328861",
+				citationCheckedAt: "2026-12-17T23:06:38.000Z"
+			}
+		}
+	},
+	"exercise-and-sports-science/does-physical-activity-below-the-weekly-guideline-still-improve-health": {
+		sources: {
+			"10.1136/bmj.l4570": {
+				title: "Dose-response associations between accelerometry measured physical activity and sedentary time and all cause mortality: systematic review and harmonised meta-analysis",
+				pmid: "31434697",
+				citationCheckedAt: "2026-12-17T23:06:38.000Z"
+			}
+		}
+	},
+	"physics-and-chemistry/does-quantum-entanglement-allow-faster-than-light-messaging": {
+		sources: {
+			"https://www.nobelprize.org/prizes/physics/2022/advanced-information/": {
+				kind: "technical_reference"
+			},
+			"10.1103/RevModPhys.81.865": {
+				kind: "technical_reference"
+			},
+			"10.1007/s10701-016-9987-9": {
+				title: "Nonlocal Quantum Information Transfer Without Superluminal Signalling and Communication",
+				kind: "technical_reference",
+				note: "The authors explain why correlations between distant measurements cannot carry a message chosen by the sender.",
+				citationCheckedAt: "2026-12-17T23:06:38.000Z"
+			}
+		}
+	},
 	"physics-and-chemistry/is-old-window-glass-slowly-flowing-downward-at-room-temperature": {
 		sources: {
 			"10.1021/ed077p846": {
@@ -1860,6 +1926,21 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 			}
 		}
 	},
+	"physics-and-chemistry/has-room-temperature-superconductivity-at-ordinary-pressure-been-independently-confirmed": {
+		sources: {
+			"10.1093/nsr/nwae047": {
+				kind: "technical_reference",
+				pmid: "38883300",
+				citationCheckedAt: "2026-12-17T23:06:38.000Z"
+			},
+			"10.1038/s41567-023-02225-x": {
+				doi: "10.1007/s11433-023-2201-9",
+				publisher: "Science China Physics, Mechanics & Astronomy",
+				note: "The researchers found that magnetism could explain why one end of a fragment lifted. They found no evidence of zero electrical resistance in their samples.",
+				citationCheckedAt: "2026-12-17T23:06:38.000Z"
+			}
+		}
+	},
 	"physics-and-chemistry/has-cold-fusion-become-a-reproducible-energy-source": {
 		sources: {
 			"10.1038/d41586-019-01675-9": {
@@ -1867,6 +1948,14 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 				kind: "context",
 				stance: "context",
 				note: "Nature’s editorial discusses the value of publishing negative results. The accompanying research article reports the experiments."
+			}
+		}
+	},
+	"economics-and-social-policy/do-modest-minimum-wage-increases-always-cause-large-job-losses": {
+		sources: {
+			"10.1093/qje/qjz014": {
+				title: "The Effect of Minimum Wages on Low-Wage Jobs",
+				citationCheckedAt: "2026-12-17T23:06:38.000Z"
 			}
 		}
 	},
@@ -1888,6 +1977,24 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 				year: 2021,
 				publisher: "National Bureau of Economic Research",
 				note: "This working paper by Autor, Dorn and Hanson tracks persistent effects on employment and income in U.S. regions exposed to import competition. It does not measure the total national benefit of trade."
+			}
+		}
+	},
+	"bias-incentives/can-spin-make-a-statistically-non-significant-trial-sound-positive": {
+		sources: {
+			"10.1016/S0140-6736(07)61835-2": {
+				title: "CONSORT for reporting randomised trials in journal and conference abstracts",
+				pmid: "18221781",
+				citationCheckedAt: "2026-12-17T23:06:38.000Z"
+			}
+		}
+	},
+	"cardiovascular-metabolic-and-kidney-health/do-sglt2-inhibitors-slow-chronic-kidney-disease-even-without-diabetes": {
+		sources: {
+			"10.2215/CJN.0000000000000568": {
+				title: "Sodium-Glucose Cotransporter 2 Inhibitors and Kidney Outcomes across the Spectrum of Kidney Disease: A Systematic Review and Meta-Analysis",
+				pmid: "39792537",
+				citationCheckedAt: "2026-12-17T23:06:38.000Z"
 			}
 		}
 	},
