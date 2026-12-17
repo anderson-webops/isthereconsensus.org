@@ -10,6 +10,321 @@ export interface CatalogCorrection extends Partial<Pick<CompleteSeedClaim, Revie
 }
 
 export const catalogCorrections: Record<string, CatalogCorrection> = {
+	"historical-case-studies/can-a-checksum-repair-a-corrupted-archive-file": {
+		whatWouldChangeMinds: [
+			"Compare the replacement file's checksum with the one recorded before the damage, using the same algorithm."
+		]
+	},
+	"historical-case-studies/does-preserving-every-byte-guarantee-a-file-will-open-in-the-future": {
+		whatWouldChangeMinds: [
+			"Open a working copy with the documented software. For a video, check both the picture and the sound."
+		]
+	},
+	"historical-case-studies/does-moving-an-archive-from-tape-to-disk-change-the-file-format": {
+		whatWouldChangeMinds: [
+			"Compare the file checksums before and after the move. Look for a separate conversion step in the transfer log."
+		]
+	},
+	"historical-case-studies/how-can-an-archive-run-software-from-an-obsolete-computer": {
+		whatWouldChangeMinds: [
+			"Repeat an action from the original program, such as saving and reopening a game, and compare the results."
+		]
+	},
+	"historical-case-studies/how-do-archives-check-that-a-file-conversion-kept-what-matters": {
+		whatWouldChangeMinds: [
+			"On a test copy of a converted spreadsheet, change an input and see whether the cells that depend on it recalculate."
+		]
+	},
+	"historical-case-studies/is-there-one-best-file-format-for-all-digital-archives": {
+		whatWouldChangeMinds: [
+			"Look up the archive's current recommendation for this kind of item. Check whether the format preserves the features you need."
+		]
+	},
+	"historical-case-studies/why-keep-archive-copies-in-different-locations": {
+		whatWouldChangeMinds: [
+			"Check the date and outcome of the last restore test using only the off-site copy."
+		]
+	},
+	"historical-case-studies/what-does-a-digital-archives-preservation-event-record": {
+		whatWouldChangeMinds: [
+			"Match the file identifier in the event record to the version you have. Check the time, action and outcome together."
+		]
+	},
+	"historical-case-studies/is-the-image-on-an-archives-website-always-the-preservation-copy": {
+		whatWouldChangeMinds: [
+			"Compare the pixel dimensions of the download with those listed for the original scan."
+		]
+	},
+	"historical-case-studies/what-does-a-warc-file-hold-in-a-web-archive": {
+		whatWouldChangeMinds: [
+			"Look for a capture record for each resource you need, such as the image file linked from a page."
+		]
+	},
+	"historical-case-studies/why-can-an-archived-web-page-load-while-its-chart-is-blank": {
+		whatWouldChangeMinds: [
+			"Check whether the archive captured the chart's data request as well as the page. Try a nearby capture date for comparison."
+		]
+	},
+	"historical-case-studies/can-following-a-link-in-a-web-archive-change-the-capture-date": {
+		whatWouldChangeMinds: [
+			"Read the date in the archive banner again after following a link. Cite each page with its own capture date."
+		]
+	},
+	"energy-and-infrastructure/what-does-percent-full-mean-in-a-reservoir-report": {
+		whatWouldChangeMinds: [
+			"Find the capacity named in the table heading. Divide storage in that same zone by its capacity and multiply by 100."
+		]
+	},
+	"energy-and-infrastructure/is-a-reservoirs-minimum-power-pool-the-same-as-its-dead-pool": {
+		whatWouldChangeMinds: [
+			"Locate the power and gravity outlet limits on the same elevation chart. See whether the reported water level lies between them."
+		]
+	},
+	"energy-and-infrastructure/why-can-a-reservoirs-target-water-level-change-with-the-season": {
+		whatWouldChangeMinds: [
+			"Read the target for the observation date on the guide curve, then compare it with the actual level on that date."
+		]
+	},
+	"energy-and-infrastructure/does-a-flood-storage-pool-have-to-be-full-to-protect-downstream-areas": {
+		whatWouldChangeMinds: [
+			"Subtract the occupied part of the flood pool from its allocated volume to find how much room remains."
+		]
+	},
+	"energy-and-infrastructure/can-reservoir-storage-rise-while-water-is-being-released": {
+		whatWouldChangeMinds: [
+			"Total all gains and losses over one day. Compare the difference with the change between the two storage readings."
+		]
+	},
+	"energy-and-infrastructure/can-a-reservoir-lower-a-flood-peak-without-reducing-total-runoff-volume": {
+		whatWouldChangeMinds: [
+			"Compare the highest points on the flow graphs, then compare the areas under the curves through the end of the release."
+		]
+	},
+	"energy-and-infrastructure/is-flow-at-a-downstream-river-gauge-the-same-as-the-dam-release": {
+		whatWouldChangeMinds: [
+			"Allow for travel time from the dam to the gauge and look for streams or diversions along that reach."
+		]
+	},
+	"energy-and-infrastructure/are-cubic-feet-per-second-and-acre-feet-interchangeable-in-water-reports": {
+		whatWouldChangeMinds: [
+			"Multiply the mean flow in cubic feet per second by the number of seconds in the interval. Divide by 43,560 to get acre-feet."
+		]
+	},
+	"energy-and-infrastructure/what-is-bank-storage-around-a-reservoir": {
+		whatWouldChangeMinds: [
+			"Look for a separate line for water entering or leaving the banks before adding it to a storage total."
+		]
+	},
+	"energy-and-infrastructure/can-reservoir-inflow-be-estimated-without-a-gauge-on-every-tributary": {
+		whatWouldChangeMinds: [
+			"Trace the inflow figure back to its source. A calculation that uses the change in storage can inherit errors in the water level readings."
+		]
+	},
+	"energy-and-infrastructure/can-you-average-two-reservoir-fill-percentages-to-get-the-system-total": {
+		whatWouldChangeMinds: [
+			"Weight each percentage by that reservoir's share of total capacity. In the example, the smaller reservoir gets a weight of one tenth."
+		]
+	},
+	"energy-and-infrastructure/what-does-carryover-water-mean-in-reservoir-accounts": {
+		whatWouldChangeMinds: [
+			"Match the previous year's closing balance to the amount credited as carryover in the new allocation report."
+		]
+	},
+	"energy-and-infrastructure/is-unregulated-inflow-the-same-as-water-observed-entering-a-reservoir": {
+		whatWouldChangeMinds: [
+			"Read the adjustment notes for the inflow series. Identify which upstream reservoirs they cover and whether diversions are still reflected."
+		]
+	},
+	"physics-and-chemistry/does-stirring-let-more-sugar-dissolve-in-the-end": {
+		whatWouldChangeMinds: [
+			"Compare how long each cup takes to reach its final concentration, then compare those concentrations at the same temperature."
+		]
+	},
+	"physics-and-chemistry/can-a-clear-solution-contain-more-dissolved-solid-than-its-equilibrium-limit": {
+		whatWouldChangeMinds: [
+			"Compare the measured concentration after cooling with the solubility limit at the new temperature. Clarity alone cannot settle the question."
+		]
+	},
+	"physics-and-chemistry/does-heating-water-increase-the-solubility-of-every-solid": {
+		whatWouldChangeMinds: [
+			"Find the two temperatures on the solubility curve for that solid in water. See whether the line rises, falls or stays level between them."
+		]
+	},
+	"physics-and-chemistry/why-does-sparkling-water-release-bubbles-when-you-open-it": {
+		whatWouldChangeMinds: [
+			"Compare the carbon dioxide pressure above the drink just before and after opening. Keep temperature differences in mind."
+		]
+	},
+	"physics-and-chemistry/why-is-ice-made-from-seawater-usually-less-salty-than-the-water": {
+		whatWouldChangeMinds: [
+			"Check whether the salinity result came from a single crystal or a melted piece of sea ice that included trapped brine."
+		]
+	},
+	"physics-and-chemistry/does-molarity-use-the-volume-of-the-water-or-the-final-solution": {
+		whatWouldChangeMinds: [
+			"Look for the volume marked on the finished solution. Use that value in liters when dividing the number of moles by volume."
+		]
+	},
+	"physics-and-chemistry/can-warming-a-closed-solution-change-molarity-without-changing-molality": {
+		whatWouldChangeMinds: [
+			"Track liters of solution and kilograms of solvent separately. If only the liters change, only the concentration per liter changes."
+		]
+	},
+	"physics-and-chemistry/does-ten-percent-sugar-by-mass-mean-ten-grams-per-hundred-grams-of-water": {
+		whatWouldChangeMinds: [
+			"Add up the masses of all the ingredients. For 10 grams of sugar and 100 grams of water, divide 10 by 110 before multiplying by 100."
+		]
+	},
+	"physics-and-chemistry/are-parts-per-million-and-milligrams-per-liter-always-equivalent": {
+		whatWouldChangeMinds: [
+			"For ppm by mass, multiply the milligrams per kilogram by the liquid's density in kilograms per liter to get milligrams per liter."
+		]
+	},
+	"physics-and-chemistry/does-diluting-sugar-water-remove-any-of-the-sugar": {
+		whatWouldChangeMinds: [
+			"Multiply the sugar per serving by the number of servings in the whole container, both before and after adding water."
+		]
+	},
+	"physics-and-chemistry/is-a-weak-acid-the-same-thing-as-a-dilute-acid": {
+		whatWouldChangeMinds: [
+			"Look for the acid's dissociation constant to compare strength and the amount per liter to compare concentration."
+		]
+	},
+	"physics-and-chemistry/do-equal-molal-solutions-of-salt-and-sugar-lower-freezing-by-the-same-amount": {
+		whatWouldChangeMinds: [
+			"For each mole of starting material, count the particles expected in dilute water. Count separated ions individually."
+		]
+	},
+	"physics-and-chemistry/in-osmosis-does-the-dissolved-sugar-have-to-cross-the-membrane": {
+		whatWouldChangeMinds: [
+			"Trace water and sugar separately on the diagram. Check whether a change in water volume alone explains the new concentrations."
+		]
+	},
+	"health-and-medicine/is-the-underlying-cause-of-death-the-final-condition-on-a-death-certificate": {
+		whatWouldChangeMinds: [
+			"Trace the sequence on the certificate from the final event back to the condition that started it. Check which cause the table counts."
+		]
+	},
+	"health-and-medicine/can-one-death-appear-under-two-conditions-in-a-multiple-cause-table": {
+		whatWouldChangeMinds: [
+			"For two rows from the same population, subtract the number of distinct deaths mentioning either condition from the sum of the rows. The difference is the overlap."
+		]
+	},
+	"health-and-medicine/does-a-count-of-deaths-by-county-always-mean-the-deaths-happened-there": {
+		whatWouldChangeMinds: [
+			"Find the table's geographic label. For a resident who died away from home, see which county would receive the record."
+		]
+	},
+	"health-and-medicine/why-can-last-months-provisional-death-count-rise-in-a-new-release": {
+		whatWouldChangeMinds: [
+			"Compare the same month of death across two release dates. Note how much the count changed as more records arrived."
+		]
+	},
+	"health-and-medicine/does-suppressed-mean-zero-in-a-mortality-table": {
+		whatWouldChangeMinds: [
+			"Read the legend for the cell symbol. Keep withheld values separate from published zeros and rates flagged for low precision."
+		]
+	},
+	"health-and-medicine/can-a-leading-cause-of-death-move-up-even-if-its-own-rate-is-unchanged": {
+		whatWouldChangeMinds: [
+			"Compare the counts for the causes just above and below it in each year's ranking. Check the rate separately."
+		]
+	},
+	"health-and-medicine/are-period-and-birth-cohort-infant-mortality-rates-based-on-the-same-deaths": {
+		whatWouldChangeMinds: [
+			"Consider a baby born in December who dies the following January. The birth cohort and the period file assign that death to different years."
+		]
+	},
+	"health-and-medicine/do-infant-and-fetal-mortality-rates-use-the-same-denominator": {
+		whatWouldChangeMinds: [
+			"Read the formula below the table. If fetal deaths enter the denominator, note which gestational ages qualify."
+		]
+	},
+	"health-and-medicine/do-all-us-pregnancy-related-death-statistics-use-a-42-day-cutoff": {
+		whatWouldChangeMinds: [
+			"Check how the program treats a pregnancy-related death 60 days after pregnancy ends. That date falls outside 42 days but within one year."
+		]
+	},
+	"health-and-medicine/is-injury-mechanism-the-same-as-intent-in-mortality-data": {
+		whatWouldChangeMinds: [
+			"Read across the row for a single mechanism, such as falls, to see how deaths are split among the intent categories."
+		]
+	},
+	"health-and-medicine/can-a-change-in-cause-of-death-coding-affect-a-mortality-trend": {
+		whatWouldChangeMinds: [
+			"Find the comparability ratio for that cause. A ratio near one suggests little net change in the count from recoding the same records."
+		]
+	},
+	"health-and-medicine/does-an-excess-death-estimate-depend-on-the-baseline": {
+		whatWouldChangeMinds: [
+			"Keep the observed count fixed and recalculate the difference using a second plausible baseline. Report both estimates."
+		]
+	},
+	"health-and-medicine/is-a-causes-share-of-deaths-the-same-as-its-population-death-rate": {
+		whatWouldChangeMinds: [
+			"Look at the axis label. Does the figure count deaths from this cause per 100,000 residents or per 100 deaths from all causes?"
+		]
+	},
+	"health-and-medicine/do-functional-disability-surveys-count-only-people-with-a-medical-diagnosis": {
+		whatWouldChangeMinds: [
+			"Read the actual survey item. Could someone answer it by describing difficulty walking without knowing the medical cause?"
+		]
+	},
+	"health-and-medicine/why-can-two-us-surveys-give-different-disability-estimates-with-similar-questions": {
+		whatWouldChangeMinds: [
+			"Compare the same age range and area first. Then check how each survey reached participants and weighted their responses."
+		]
+	},
+	"health-and-medicine/does-the-acs-ask-every-age-group-all-six-disability-questions": {
+		whatWouldChangeMinds: [
+			"Look up which questions apply at age five. Mobility enters the survey at that age, while independent living enters at 15."
+		]
+	},
+	"health-and-medicine/can-you-add-disability-type-percentages-to-get-the-any-disability-percent": {
+		whatWouldChangeMinds: [
+			"Count a person who reports both hearing and mobility difficulties once in the combined total and once in each separate row."
+		]
+	},
+	"health-and-medicine/why-does-changing-the-severity-cutoff-change-a-disability-estimate": {
+		whatWouldChangeMinds: [
+			"Consider someone who reports 'some difficulty' in just one activity. Would that response count under the published cutoff?"
+		]
+	},
+	"health-and-medicine/do-vision-difficulty-survey-questions-count-everyone-who-wears-glasses": {
+		whatWouldChangeMinds: [
+			"Try the example of someone who sees clearly with glasses. Check which response fits the question as worded."
+		]
+	},
+	"health-and-medicine/are-disability-survey-answers-always-reported-by-the-person-they-describe": {
+		whatWouldChangeMinds: [
+			"Look for a field identifying who answered. If available, compare the share of proxy responses across the groups."
+		]
+	},
+	"health-and-medicine/why-do-child-functioning-surveys-use-different-questions-at-different-ages": {
+		whatWouldChangeMinds: [
+			"Find the activity on both age forms. If one form omits it, a blank tells you nothing about difficulty with that activity."
+		]
+	},
+	"health-and-medicine/is-an-acs-functional-disability-estimate-the-same-as-veterans-service-connected-disability": {
+		whatWouldChangeMinds: [
+			"Compare the two measures within the same group of veterans. Look for separate counts of those meeting one definition and those meeting both."
+		]
+	},
+	"health-and-medicine/does-the-standard-labor-survey-disability-measure-capture-every-work-limiting-condition": {
+		whatWouldChangeMinds: [
+			"Find the exact work limitation question in the supplement. Check whether the table also requires a positive answer to a functional question."
+		]
+	},
+	"health-and-medicine/is-a-neighborhood-disability-map-always-a-direct-count-of-residents": {
+		whatWouldChangeMinds: [
+			"Read the map's methods and the uncertainty interval for the selected tract before comparing its estimate with a neighboring tract."
+		]
+	},
+	"health-and-medicine/can-acs-disability-estimates-before-and-after-2008-be-compared-directly": {
+		whatWouldChangeMinds: [
+			"Mark the questionnaire change between 2007 and 2008 on the chart. Compare years on the same side of that break."
+		]
+	},
 	"climate-and-environment/is-recent-global-warming-mainly-caused-by-human-activity": {
 		bottomLine: "Yes. Human activities account for essentially all global warming over recent decades. Greenhouse gases trap heat. Other human influences, such as particles that reflect sunlight, offset some of that warming. Natural factors still affect individual years and regions.",
 		sources: {

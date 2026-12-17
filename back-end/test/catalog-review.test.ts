@@ -30,6 +30,24 @@ describe("December catalog review", () => {
 		}
 	});
 
+	it("replaces the five shared prompts with article-specific checks while retaining open questions", () => {
+		const counts = new Map<string, number>();
+		for (const check of defaultClaims.flatMap(claim => claim.whatWouldChangeMinds)) {
+			counts.set(check, (counts.get(check) ?? 0) + 1);
+		}
+		const replacements = new Set<string>();
+		for (const [index, before] of defaultClaims.entries()) {
+			if (!before.whatWouldChangeMinds.some(check => counts.get(check)! > 1)) continue;
+			const after = reviewedCatalog[index]!;
+			assert.equal(after.whatWouldChangeMinds.length, 1, before.slug);
+			const replacement = after.whatWouldChangeMinds[0]!.trim();
+			assert.ok(replacement && !counts.has(replacement), before.slug);
+			assert.deepEqual(after.openQuestions, before.openQuestions);
+			replacements.add(replacement);
+		}
+		assert.equal(replacements.size, 64);
+	});
+
 	it("checks study identifiers against the indexed work before publication", () => {
 		const records = [
 			["10.1001/jamanetworkopen.2021.20391", "34436612", "Primary Ovarian Insufficiency"],
