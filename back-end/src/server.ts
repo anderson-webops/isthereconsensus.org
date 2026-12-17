@@ -46,6 +46,7 @@ import {
 	getAtlasCollections,
 	rankRelatedClaimSlugs
 } from "./data/atlasCollections.js";
+import { pairedClaim } from "./data/relatedClaimPairs.js";
 import { optionalAuth, requireAdmin, requireAuth, requireEditorial } from "./middleware/auth.js";
 import { AccountEmailChallenge } from "./models/schemas/AccountEmailChallenge.js";
 import { AccountEmailIssueBudget } from "./models/schemas/AccountEmailIssueBudget.js";
@@ -1818,30 +1819,45 @@ async function main() {
 				collectionClaimSlugs,
 				24
 			);
-			const relatedCandidates = rankedRelatedSlugs.length
-				? await Claim.find({
-						topic: topic._id,
-						slug: { $in: rankedRelatedSlugs },
-						status: "published"
-					})
-						.lean()
+			const pair = pairedClaim(topic.slug, claim.slug);
+			const pairTopic = pair && pair.topicSlug !== topic.slug
+				? await Topic.findOne({ slug: pair.topicSlug })
+				: topic;
+			const routes = rankedRelatedSlugs
+				.filter(slug => pair?.topicSlug !== topic.slug || slug !== pair.slug)
+				.map(slug => ({ topic, slug }));
+			const relatedFilters: QueryFilter<IClaim>[] = [];
+			if (rankedRelatedSlugs.length) {
+				relatedFilters.push({
+					topic: topic._id,
+					slug: { $in: rankedRelatedSlugs }
+				});
+			}
+			if (pair && pairTopic) {
+				routes.unshift({ topic: pairTopic, slug: pair.slug });
+				relatedFilters.push({ topic: pairTopic._id, slug: pair.slug });
+			}
+			const relatedCandidates = routes.length
+				? await Claim.find({ $or: relatedFilters, status: "published" }).lean()
 				: [];
 			const relatedSourceCountMap = await loadClaimSourceReadinessCountMap(
 				relatedCandidates.map(relatedClaim => relatedClaim._id)
 			);
-			const readyRelatedBySlug = new Map(
+			const readyRelatedByRoute = new Map(
 				relatedCandidates
 					.filter(relatedClaim => publicClaimIsReady(relatedClaim, relatedSourceCountMap))
-					.map(relatedClaim => [relatedClaim.slug, relatedClaim])
+					.map(relatedClaim => [`${relatedClaim.topic}/${relatedClaim.slug}`, relatedClaim])
 			);
-			const relatedClaims = rankedRelatedSlugs
-				.map(relatedSlug => readyRelatedBySlug.get(relatedSlug))
-				.filter((relatedClaim): relatedClaim is NonNullable<typeof relatedClaim> => Boolean(relatedClaim))
-				.slice(0, 4)
-				.map(relatedClaim => toPublicClaimSummary(relatedClaim, {
+			const relatedClaims = [];
+			for (const route of routes) {
+				const relatedClaim = readyRelatedByRoute.get(`${route.topic._id}/${route.slug}`);
+				if (!relatedClaim) continue;
+				relatedClaims.push(toPublicClaimSummary(relatedClaim, {
 					...publicClaimSourceCountsFor(relatedSourceCountMap, relatedClaim._id),
-					topic: topic.toObject()
+					topic: route.topic.toObject()
 				}));
+				if (relatedClaims.length === 4) break;
+			}
 			const citationBundle = buildClaimCitationBundle({
 				claim,
 				topic: topic.toObject(),

@@ -128,6 +128,7 @@ describe("claim detail layout", () => {
 		assert.match(source, /class="collection-membership"/);
 		assert.match(source, /class="related-claim-grid"/);
 		assert.match(source, /v-for="relatedClaim in relatedClaims"/);
+		assert.match(source, /relatedClaim\.topic\?\.slug \?\? topicSlug\}\/\$\{relatedClaim\.slug\}/);
 	});
 
 	it("offers compact citation reuse and standard download formats", () => {

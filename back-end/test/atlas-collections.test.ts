@@ -8,6 +8,7 @@ import {
 } from "../src/data/atlasCollections.js";
 import { september2026AtlasBreadthClaims } from "../src/data/claim-expansion-2026-09-atlas-breadth.js";
 import { defaultClaims } from "../src/data/claims.js";
+import { pairedClaim, relatedClaimPairs } from "../src/data/relatedClaimPairs.js";
 import { defaultTopics } from "../src/data/topics.js";
 
 describe("evidence atlas collections", () => {
@@ -107,6 +108,22 @@ describe("evidence atlas collections", () => {
 				}
 			]
 		);
+	});
+
+	it("links each complementary review in both directions with its own topic", () => {
+		const catalog = new Set(defaultClaims.map(claim => `${claim.topicSlug}/${claim.slug}`));
+		const paired = new Set<string>();
+		for (const pair of relatedClaimPairs) {
+			for (const [index, current] of pair.entries()) {
+				const key = `${current.topicSlug}/${current.slug}`;
+				assert.ok(catalog.has(key), key);
+				assert.ok(!paired.has(key), key);
+				paired.add(key);
+				assert.deepEqual(pairedClaim(current.topicSlug, current.slug), pair[1 - index]);
+				assert.equal(pairedClaim("other-topic", current.slug), undefined);
+			}
+		}
+		assert.equal(paired.size, 30);
 	});
 
 	it("ranks nearby reviews deterministically and never returns the current claim", () => {

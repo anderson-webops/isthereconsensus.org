@@ -964,7 +964,7 @@ function formatDate(value?: string, fallback = "Not available yet") {
 							v-for="relatedClaim in relatedClaims"
 							:key="relatedClaim._id"
 							class="related-claim-card"
-							:to="`/consensus/${topicSlug}/${relatedClaim.slug}`"
+							:to="`/consensus/${relatedClaim.topic?.slug ?? topicSlug}/${relatedClaim.slug}`"
 						>
 							<div>
 								<span

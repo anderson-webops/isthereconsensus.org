@@ -11,6 +11,7 @@ import { setTimeout as delay } from "node:timers/promises";
 import mongoose from "mongoose";
 import { catalogExpansionClaims, catalogExpansionReleases } from "../back-end/dist/data/catalogExpansion.js";
 import { readerExpansionClaims } from "../back-end/dist/data/claim-expansion-reader.js";
+import { relatedClaimPairs } from "../back-end/dist/data/relatedClaimPairs.js";
 import { seedClaims } from "../back-end/dist/data/seedClaims.js";
 import { seedTopics } from "../back-end/dist/data/seedTopics.js";
 import { Claim } from "../back-end/dist/models/schemas/Claim.js";
@@ -278,6 +279,22 @@ try {
 	assert.deepEqual(await Claim.findById(baseline._id).lean(), baselineBefore);
 	assert.deepEqual(await privateCollection.findOne({ _id: privateId }), privateBefore);
 	assert.equal((await Claim.findById(partial._id)).status, "published");
+	for (const pair of relatedClaimPairs) {
+		for (const [index, current] of pair.entries()) {
+			const target = pair[1 - index];
+			const url = `${base}/api/topics/${current.topicSlug}/claims/${current.slug}`;
+			const response = await fetchWithReadLimit(() => fetch(url, {
+				redirect: "error",
+				signal: AbortSignal.timeout(10000)
+			}));
+			assert.equal(response.status, 200, url);
+			const { relatedClaims } = await response.json();
+			const routes = relatedClaims.map(item => `${item.topic.slug}/${item.slug}`);
+			assert.equal(routes[0], `${target.topicSlug}/${target.slug}`, url);
+			assert.equal(new Set(routes).size, routes.length, url);
+			assert.ok(routes.length <= 4, url);
+		}
+	}
 	const identities = await SourcePublication.find().sort({ key: 1 }).lean();
 	for (const definition of publicationClaims) {
 		const response = await fetchWithReadLimit(() => fetch(`${base}/api/topics/${definition.topicSlug}/claims/${definition.slug}`, {
