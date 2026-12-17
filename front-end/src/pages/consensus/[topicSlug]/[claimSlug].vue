@@ -17,6 +17,8 @@ import { comparisonsForReview } from "~/data/comparisons";
 import { guidesForReview } from "~/data/reading-guides";
 import { buildApiUrl } from "~/utils/api";
 import {
+	distinctMisconceptions,
+	hasTechnicalBasis,
 	regulatoryContextLabel,
 	selectDistinctUncertaintyLimits,
 	selectReviewScopeGroups,
@@ -74,13 +76,20 @@ const citationCopyState = ref<"copied" | "error" | "idle">("idle");
 const canEditClaim = computed(() => role.value === "admin" || currentAccount.value?.expertiseStatus === "verified");
 const pageUrl = computed(() => `https://isthereconsensus.org/consensus/${topicSlug.value}/${claimSlug.value}`);
 const pageDescription = computed(() => claim.value?.bottomLine || "Evidence-backed claim review.");
+const reviewScopeGroups = computed(() => selectReviewScopeGroups(claim.value));
+const reviewScope = computed(() => reviewScopeGroups.value.flatMap(group => group.items));
 const evidenceSummaries = computed(() =>
-	selectVisibleEvidenceSummaries(claim.value?.evidenceSummaries ?? [], claim.value?.title, claim.value?.bottomLine)
+	selectVisibleEvidenceSummaries(claim.value?.evidenceSummaries ?? [], claim.value?.title, claim.value?.bottomLine, {
+		scope: reviewScope.value,
+		uncertaintySummary: claim.value?.uncertaintySummary,
+		certainty: claim.value?.evidenceCertainty,
+		band: claim.value?.consensusBand
+	})
 );
 const evidenceLandscape = computed(() => claim.value?.evidenceLandscape);
 const uncertaintyDrivers = computed(() => claim.value?.uncertaintyDrivers ?? []);
 const sourceCount = computed(() => claim.value?.sources?.length ?? 0);
-const reviewScopeGroups = computed(() => selectReviewScopeGroups(claim.value));
+const technicalBasis = computed(() => hasTechnicalBasis(claim.value));
 const claimSnapshotGroups = computed(() => {
 	const groups = [
 		{
@@ -99,11 +108,11 @@ const claimSnapshotGroups = computed(() => {
 			key: "misconceptions",
 			title: "Common misconceptions",
 			icon: "i-carbon-warning-alt",
-			items: claim.value?.misconceptions ?? []
+			items: distinctMisconceptions(claim.value?.stableCore ?? [], claim.value?.misconceptions ?? [])
 		},
 		{
 			key: "change-threshold",
-			title: "What would change this",
+			title: technicalBasis.value ? "How to check this" : "Further evidence and checks",
 			icon: "i-carbon-renew",
 			items: claim.value?.whatWouldChangeMinds ?? []
 		}
@@ -159,7 +168,11 @@ const tocItems = computed(() =>
 	[
 		{ id: "claim-evidence", label: "What the evidence says", show: claimSnapshotGroups.value.length > 0 },
 		{ id: "claim-scope", label: "Scope of this review", show: reviewScopeGroups.value.length > 0 },
-		{ id: "claim-certainty", label: "Certainty", show: true },
+		{
+			id: "claim-certainty",
+			label: technicalBasis.value ? "Limits" : "Certainty",
+			show: true
+		},
 		{
 			id: "claim-assessment",
 			label: "Evidence assessment",
@@ -233,7 +246,12 @@ const uncertaintyLimits = computed(() =>
 	selectDistinctUncertaintyLimits({
 		drivers: uncertaintyDrivers.value,
 		openQuestions: claim.value?.openQuestions ?? [],
-		evidenceSummaries: evidenceSummaries.value
+		evidenceSummaries: evidenceSummaries.value,
+		alreadyShown: [
+			uncertaintySummary.value,
+			...reviewScope.value,
+			...evidenceSummaries.value.flatMap(summary => [summary.population ?? "", ...summary.limitations])
+		]
 	})
 );
 
@@ -505,11 +523,12 @@ function formatDate(value?: string, fallback = "Not available yet") {
 					<div class="claim-verdict">
 						<span v-if="regulatoryContext" class="tag">{{ regulatoryContext }}</span>
 						<span v-if="shortAnswer" class="claim-short-answer">Answer: {{ shortAnswer }}</span>
-						<span class="verdict-pill" :data-verdict-tone="claimTone">
+						<span v-if="technicalBasis" class="tag">Technical references</span>
+						<span v-else class="verdict-pill" :data-verdict-tone="claimTone">
 							<span :class="verdictIcons[claimTone]" aria-hidden="true" />
 							Agreement: {{ claimMeta.verdict }}
 						</span>
-						<span class="certainty-meter">
+						<span v-if="!technicalBasis" class="certainty-meter">
 							<span class="certainty-meter__steps" aria-hidden="true">
 								<span
 									v-for="step in CERTAINTY_STEP_COUNT"
@@ -655,10 +674,13 @@ function formatDate(value?: string, fallback = "Not available yet") {
 
 				<section id="claim-certainty" class="uncertainty-strip">
 					<div>
-						<p class="eyebrow">
+						<p v-if="!technicalBasis" class="eyebrow">
 							Uncertainty
 						</p>
-						<h2 class="uncertainty-strip__title">
+						<h2 v-if="technicalBasis" class="uncertainty-strip__title">
+							Limits
+						</h2>
+						<h2 v-else class="uncertainty-strip__title">
 							<span class="certainty-meter__steps" aria-hidden="true">
 								<span
 									v-for="step in CERTAINTY_STEP_COUNT"
@@ -714,7 +736,9 @@ function formatDate(value?: string, fallback = "Not available yet") {
 									<p v-if="summary.population" class="muted">
 										<strong>Population / context:</strong> {{ summary.population }}
 									</p>
-									<p><strong>Finding:</strong> {{ summary.finding }}</p>
+									<p v-if="summary.finding">
+										<strong>Finding:</strong> {{ summary.finding }}
+									</p>
 									<p v-if="summary.magnitude">
 										<strong>Magnitude / range:</strong> {{ summary.magnitude }}
 									</p>

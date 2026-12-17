@@ -29,6 +29,9 @@ export function regulatoryContextLabel(title?: string) {
 		: null;
 }
 
+const genericExclusion
+	= "Do not interpret average group differences as guaranteed individual results or as a measured percentage of expert agreement.";
+
 export function selectReviewScopeGroups(claim?: Pick<Claim, "inclusionRules" | "exclusionRules"> | null) {
 	return [
 		{ key: "included", title: "Included evidence", items: claim?.inclusionRules ?? [] },
@@ -36,7 +39,7 @@ export function selectReviewScopeGroups(claim?: Pick<Claim, "inclusionRules" | "
 	]
 		.map(group => ({
 			...group,
-			items: group.items.map(item => item.trim()).filter(Boolean)
+			items: group.items.map(item => item.trim()).filter(item => item && item !== genericExclusion)
 		}))
 		.filter(group => group.items.length > 0);
 }
@@ -78,18 +81,78 @@ export function isGeneratedFallbackEvidenceSummary(
 	);
 }
 
+function comparableText(value?: string) {
+	return value?.trim().replace(/\s+/g, " ") ?? "";
+}
+
+export function hasTechnicalBasis(claim?: {
+	consensusBand?: Claim["consensusBand"];
+	sources?: { kind: string }[];
+} | null) {
+	return claim?.consensusBand === "broad" && Boolean(claim.sources?.length)
+		&& claim.sources!.every(source => source.kind === "technical_reference");
+}
+
+export function distinctMisconceptions(stableCore: string[], misconceptions: string[]) {
+	const settled = new Set(stableCore.map(comparableText));
+	return misconceptions.filter(item => !settled.has(comparableText(item)));
+}
+
+interface EvidenceContext {
+	scope: string[];
+	uncertaintySummary?: string;
+	certainty?: Claim["evidenceCertainty"];
+	band?: Claim["consensusBand"];
+}
+
 export function selectVisibleEvidenceSummaries(
 	summaries: ClaimEvidenceSummary[],
 	claimTitle?: string,
-	bottomLine?: string
+	bottomLine?: string,
+	context?: EvidenceContext
 ) {
-	return summaries.filter(summary => !isGeneratedFallbackEvidenceSummary(summary, claimTitle, bottomLine));
+	const visible = new Set([
+		...(context?.scope ?? []),
+		context?.uncertaintySummary
+	].map(comparableText));
+	return summaries.flatMap((summary) => {
+		if (isGeneratedFallbackEvidenceSummary(summary, claimTitle, bottomLine)) return [];
+		if (!context) return [summary];
+		const finding = comparableText(summary.finding) === comparableText(bottomLine)
+			? ""
+			: summary.finding;
+		const population = visible.has(comparableText(`Population and setting: ${summary.population}`))
+			? undefined
+			: summary.population;
+		const limitations = (summary.limitations ?? []).filter(item =>
+			!visible.has(comparableText(item)) && comparableText(item) !== comparableText(population)
+		);
+		const direction = context.band === "mixed" || context.band === "unclear"
+			? context.band
+			: "supports";
+		if (
+			!finding && !population && !summary.magnitude && !limitations.length
+			&& comparableText(summary.question) === comparableText(claimTitle)
+			&& summary.certainty === context.certainty && summary.effectDirection === direction
+		) {
+			return [];
+		}
+		return [
+			{
+				...summary,
+				finding,
+				population,
+				limitations
+			}
+		];
+	});
 }
 
 interface SelectUncertaintyLimitsOptions {
 	drivers: ClaimUncertaintyDriver[];
 	openQuestions: string[];
 	evidenceSummaries: ClaimEvidenceSummary[];
+	alreadyShown?: string[];
 	limit?: number;
 }
 
@@ -97,9 +160,13 @@ export function selectDistinctUncertaintyLimits({
 	drivers,
 	openQuestions,
 	evidenceSummaries,
+	alreadyShown = [],
 	limit = 4
 }: SelectUncertaintyLimitsOptions) {
-	const openQuestionSet = new Set(openQuestions.map(normalizeText));
+	const visible = new Set([
+		...openQuestions,
+		...alreadyShown
+	].map(comparableText));
 	const seen = new Set<string>();
 	const limits: string[] = [];
 	const candidates = [
@@ -109,11 +176,11 @@ export function selectDistinctUncertaintyLimits({
 
 	for (const candidate of candidates) {
 		const trimmed = candidate.trim();
-		const normalized = normalizeText(trimmed);
+		const normalized = comparableText(trimmed);
 		if (
 			!normalized
-			|| openQuestionSet.has(normalized)
-			|| retiredFallbackLimits.has(normalized)
+			|| visible.has(normalized)
+			|| retiredFallbackLimits.has(normalizeText(trimmed))
 			|| seen.has(normalized)
 		) {
 			continue;

@@ -2,6 +2,8 @@ import type { ClaimEvidenceSummary } from "../src/types/board.js";
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+	distinctMisconceptions,
+	hasTechnicalBasis,
 	isGeneratedFallbackEvidenceSummary,
 	selectDistinctUncertaintyLimits,
 	selectReviewScopeGroups,
@@ -91,6 +93,65 @@ const generatedSummary: ClaimEvidenceSummary = {
 };
 
 describe("claim presentation", () => {
+	it("distinguishes a technical basis from a research synthesis or a dispute", () => {
+		const sources = [
+			{ kind: "technical_reference" }
+		];
+		assert.equal(hasTechnicalBasis({ consensusBand: "broad", sources }), true);
+		assert.equal(hasTechnicalBasis({ consensusBand: "mixed", sources }), false);
+		assert.equal(hasTechnicalBasis({ consensusBand: "broad", sources: [] }), false);
+		assert.equal(hasTechnicalBasis({
+			consensusBand: "broad",
+			sources: [
+				...sources,
+				{ kind: "meta_analysis" }
+			]
+		}), false);
+	});
+
+	it("keeps a statement of fact out of the misconception list when it is already presented as settled", () => {
+		assert.deepEqual(distinctMisconceptions(["One fact."], ["One  fact.", "A different claim."]), ["A different claim."]);
+	});
+
+	it("omits an empty findings panel and repeated uncertainty without editing the recorded evidence", () => {
+		const population = "Adults in the trial.";
+		const uncertaintySummary = "Results after one year are unknown.";
+		const scope = ["First month only.", `Population and setting: ${population}`];
+		const context = { scope, uncertaintySummary, certainty: "high" as const };
+		const summary = {
+			...generatedSummary,
+			population,
+			limitations: [uncertaintySummary]
+		};
+		const before = structuredClone(summary);
+		assert.deepEqual(selectVisibleEvidenceSummaries([summary], title, bottomLine, context), []);
+		assert.deepEqual(selectDistinctUncertaintyLimits({
+			drivers: [scope[0]!, uncertaintySummary, "Small sample."].map(detail => ({ type: "other", detail })),
+			openQuestions: [],
+			evidenceSummaries: [],
+			alreadyShown: [...scope, uncertaintySummary]
+		}), ["Small sample."]);
+		assert.deepEqual(summary, before);
+	});
+
+	it("preserves a distinct subgroup, effect, limit and case-sensitive unit", () => {
+		const summary = {
+			...generatedSummary,
+			population: "First-time participants.",
+			magnitude: "2 mW",
+			limitations: ["Up to 2 MW.", "Up to 2 mW."]
+		};
+		assert.deepEqual(selectVisibleEvidenceSummaries([summary], title, bottomLine, {
+			scope: [], uncertaintySummary: "Up to 2 MW."
+		}), [
+			{
+				...summary,
+				finding: "",
+				limitations: ["Up to 2 mW."]
+			}
+		]);
+	});
+
 	it("hides the generated evidence summary that restates the claim", () => {
 		assert.equal(isGeneratedFallbackEvidenceSummary(generatedSummary, title, bottomLine), true);
 		assert.deepEqual(selectVisibleEvidenceSummaries([generatedSummary], title, bottomLine), []);
