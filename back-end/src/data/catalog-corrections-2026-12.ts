@@ -2,7 +2,7 @@ import type { CompleteSeedClaim } from "./claims.js";
 
 type Source = CompleteSeedClaim["sources"][number];
 
-type ReviewField = "title" | "bottomLine" | "editorSummary" | "uncertaintySummary" | "agreementLevel" | "stableCore";
+type ReviewField = "title" | "bottomLine" | "editorSummary" | "uncertaintySummary" | "agreementLevel" | "stableCore" | "whatWouldChangeMinds";
 
 export interface CatalogCorrection extends Partial<Pick<CompleteSeedClaim, ReviewField>> {
 	sources?: Record<string, Partial<Source> | null>;
@@ -10,6 +10,407 @@ export interface CatalogCorrection extends Partial<Pick<CompleteSeedClaim, Revie
 }
 
 export const catalogCorrections: Record<string, CatalogCorrection> = {
+	"nutrition-and-diet/are-seed-oils-uniquely-toxic-or-inflammatory": {
+		bottomLine: "No. Studies in adults do not show that seed oils as a group are unusually harmful or consistently raise signs of inflammation. The type of oil, what it replaces and the rest of the diet matter. Long-term studies of individual oils are limited.",
+		editorSummary: "Studies of a single nutrient or a blood marker cannot tell us how every oil affects health.",
+		add: [
+			{
+				order: 4,
+				isAnchor: true,
+				appraisal: "not_appraised",
+				stance: "supports",
+				title: "Seed Oils, Dietary Linoleic Acid, and Omega-6 Biomarkers in Adult Health: An Umbrella Review of Systematic Reviews and Meta-Analyses",
+				publisher: "Nutrients",
+				year: 2026,
+				doi: "10.3390/nu18223802",
+				pmid: "43092919",
+				kind: "systematic_review",
+				note: "The review separated specific oils from linoleic acid intake and blood or tissue levels. Much of the evidence concerned markers rather than illness, and certainty was generally low."
+			}
+		]
+	},
+	"sleep-and-circadian-health/are-sedating-antihistamines-good-regular-treatments-for-chronic-insomnia": {
+		bottomLine: "No. Diphenhydramine can make you sleepy, but there is little evidence it helps with ongoing insomnia. Its effect may wear off with repeated use. Next-day drowsiness and other side effects are a particular concern for older adults. Guidelines favor cognitive behavioral therapy for insomnia (CBT-I).",
+		add: [
+			{
+				order: 4,
+				isAnchor: true,
+				appraisal: "not_appraised",
+				stance: "supports",
+				title: "Management of Chronic Insomnia Disorder and Obstructive Sleep Apnea: Provider Summary",
+				publisher: "U.S. Department of Veterans Affairs and Department of Defense",
+				url: "https://healthquality.va.gov/HEALTHQUALITY/guidelines/CD/insomnia/I-OSA-CPG_2025-Provider-Summary_final_20250422.pdf#page=15",
+				year: 2025,
+				kind: "guideline",
+				note: "The guideline advises against using diphenhydramine to treat chronic insomnia. This recommendation concerns ongoing insomnia, not treatment for allergies."
+			}
+		]
+	},
+	"reproductive-and-sexual-health/is-menopausal-hormone-therapy-effective-for-hot-flashes-with-risks-that-should-be-individualized": {
+		bottomLine: "Yes. Hormones that act throughout the body are the most effective treatment for hot flashes and night sweats. They also slow bone loss during use. Benefits and risks vary with age, time since menopause, symptoms, whether a person has a uterus and how treatment is given. Breast cancer, clot, stroke and heart disease risks matter when choosing a drug and dose.",
+		sources: {
+			"10.1001/jama.2022.24140": {
+				title: "Management of Menopausal Symptoms: A Review",
+				pmid: "36749328",
+				kind: "context",
+				isAnchor: false
+			},
+			"10.1371/journal.pmed.1003731": {
+				pmid: "34339416",
+				isAnchor: true,
+				note: "In randomized trials, hormone therapy reduced the frequency and severity of hot flashes. Evidence on other outcomes includes observational studies, which cannot establish cause on their own."
+			}
+		}
+	},
+	"nutrition-and-diet/are-frozen-fruits-and-vegetables-substantially-less-nutritious-than-fresh-produce": {
+		bottomLine: "Usually no. Frozen produce often keeps its nutrients well. Heat used before freezing can lower levels of some vitamins, while fresh produce can lose nutrients in transit or in the fridge. Which has more depends on the food, the nutrient and how it is stored and cooked.",
+		add: [
+			{
+				order: 4,
+				isAnchor: false,
+				appraisal: "not_appraised",
+				stance: "supports",
+				title: "Fresh, Frozen or Canned Fruit and Vegetables: All Can Be Healthy Choices",
+				publisher: "American Heart Association",
+				year: 2025,
+				url: "https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/nutrition-basics/fresh-frozen-or-canned-fruits-and-vegetables-all-can-be-healthy-choices/",
+				kind: "guideline",
+				note: "The guidance includes frozen produce as a nutritious choice. It does not claim that fresh and frozen foods contain identical amounts of every vitamin."
+			}
+		]
+	},
+	"sleep-and-circadian-health/does-treating-obstructive-sleep-apnea-reduce-motor-vehicle-crash-risk": {
+		bottomLine: "Treatment can lower crash risk. Many studies found fewer crashes after drivers began using continuous positive airway pressure (CPAP) for sleep apnea. One long-term study found no clear change. How sleepy a driver feels, how often they use CPAP and how well it works all matter.",
+		editorSummary: "The clearest guidance concerns drivers at high risk because of sleepiness. Starting CPAP alone does not establish that someone can drive safely.",
+		uncertaintySummary: "Most studies compared crash rates before and after treatment. They cannot fully separate the effect of CPAP from changes in driving habits or other risks. The size of the benefit for any one driver is uncertain.",
+		add: [
+			{
+				order: 4,
+				isAnchor: true,
+				appraisal: "not_appraised",
+				stance: "supports",
+				title: "Sleep apnea, sleepiness, and driving risk in noncommercial drivers: an official American Thoracic Society clinical practice guideline",
+				publisher: "American Journal of Respiratory and Critical Care Medicine",
+				year: 2013,
+				doi: "10.1164/rccm.201304-0726ST",
+				pmid: "23725615",
+				kind: "guideline",
+				note: "The guideline recommends CPAP for high-risk drivers with confirmed obstructive sleep apnea to reduce driving risk. Its scope is noncommercial drivers."
+			},
+			{
+				order: 5,
+				isAnchor: false,
+				appraisal: "not_appraised",
+				stance: "debate",
+				title: "Motor vehicle accidents in CPAP-compliant obstructive sleep apnea patients: a long-term observational study",
+				publisher: "Sleep and Breathing",
+				year: 2020,
+				doi: "10.1007/s11325-020-02023-2",
+				pmid: "32060778",
+				kind: "landmark_study",
+				note: "The study found no statistically clear difference in recorded crashes before and after CPAP in 1,030 treated patients or compared with 1,030 matched controls. Crashes were infrequent."
+			}
+		]
+	},
+	"oral-and-dental-health/do-xylitol-products-help-prevent-cavities": {
+		bottomLine: "It depends on the product. Daily xylitol gum may help children who already have moderate to high levels of tooth decay. Evidence for toothpaste in children is weaker. In adults, a large lozenge trial found no clear benefit, while a smaller gum trial found fewer new cavities. Swallowed xylitol can cause digestive symptoms.",
+		add: [
+			{
+				order: 4,
+				isAnchor: true,
+				appraisal: "not_appraised",
+				stance: "supports",
+				title: "The effect of xylitol chewing gums and candies on caries occurrence in children: a systematic review with special reference to caries level at study baseline",
+				publisher: "European Archives of Paediatric Dentistry",
+				doi: "10.1007/s40368-024-00875-w",
+				pmid: "38430364",
+				year: 2024,
+				kind: "systematic_review",
+				note: "The clearest signal for daily gum was in children and adolescents who started with more tooth decay. The result does not apply to every xylitol product."
+			}
+		]
+	},
+	"oral-and-dental-health/do-routine-scale-and-polish-cleanings-improve-gum-health-in-regular-dental-attenders": {
+		bottomLine: "Regular cleanings remove hardened deposits and can make teeth feel cleaner. But over two to three years they did little to reduce gum inflammation in adults who already saw a dentist regularly and had no severe gum disease. The studies did not test whether people can skip checkups or treatment for gum disease.",
+		add: [
+			{
+				order: 5,
+				isAnchor: false,
+				appraisal: "not_appraised",
+				stance: "supports",
+				title: "Benefits of Dental Scaling and Polishing in Adults: A Rapid Review and Evidence Synthesis",
+				year: 2025,
+				publisher: "JDR Clinical & Translational Research",
+				doi: "10.1177/23800844241271684",
+				pmid: "39382084",
+				kind: "systematic_review",
+				note: "The rapid review separates routine care in regular dental attenders from ongoing care after treatment for periodontitis. The two groups have different needs."
+			}
+		]
+	},
+	"digestive-health/can-people-with-lactose-intolerance-still-eat-dairy": {
+		bottomLine: "Yes, many adults can eat some dairy without symptoms. The amount varies from person to person. Trouble absorbing lactose does not always cause symptoms, and many trials studied poor absorption rather than confirmed intolerance. Other health conditions and nutrition needs also matter.",
+		add: [
+			{
+				order: 4,
+				isAnchor: false,
+				appraisal: "not_appraised",
+				stance: "supports",
+				title: "Dietary advice for lactose intolerance (adults)",
+				publisher: "University Hospitals of Leicester NHS Trust",
+				year: 2026,
+				url: "https://yourhealth.leicestershospitals.nhs.uk/library/csi/dietetics/4916-dietary-advice-for-following-a-low-lactose-diet-adults/file",
+				kind: "guideline",
+				note: "The guidance describes tolerance of small amounts of lactose in adults. This differs from an allergy to milk proteins."
+			}
+		]
+	},
+	"digestive-health/does-fiber-improve-hemorrhoid-symptoms": {
+		add: [
+			{
+				order: 3,
+				isAnchor: false,
+				appraisal: "not_appraised",
+				stance: "supports",
+				title: "The American Society of Colon and Rectal Surgeons Clinical Practice Guidelines for the Management of Hemorrhoids",
+				publisher: "Diseases of the Colon & Rectum",
+				year: 2024,
+				doi: "10.1097/DCR.0000000000003276",
+				pmid: "38294832",
+				kind: "guideline",
+				note: "The guideline includes fiber and fluids in first-line care. The evidence for fiber is clearer for bleeding and persistent symptoms than for pain or prolapse."
+			}
+		]
+	},
+	"health-and-medicine/are-nicotine-e-cigarettes-less-harmful-than-smoking-and-do-they-help-people-quit": {
+		sources: {
+			"10.1002/14651858.CD010216.pub11": {
+				citationStatus: "current",
+				statusSources: [
+					"Crossref",
+					"PubMed",
+					"Europe PMC",
+					"https://www.cochrane.org/evidence/CD010216_can-electronic-cigarettes-help-people-stop-smoking-and-do-they-have-any-unwanted-effects-when-used"
+				]
+			},
+			"https://www.nhs.uk/better-health/quit-smoking/ready-to-quit-smoking/vaping-to-quit-smoking/": {
+				citationStatus: "current",
+				statusSources: [
+					"https://www.nhs.uk/better-health/quit-smoking/ready-to-quit-smoking/vaping-to-quit-smoking/"
+				]
+			}
+		}
+	},
+	"health-and-medicine/does-radon-in-homes-cause-lung-cancer": {
+		sources: {
+			"https://www.who.int/news-room/fact-sheets/detail/radon-and-health": {
+				citationStatus: "current",
+				statusSources: [
+					"https://www.who.int/news-room/fact-sheets/detail/radon-and-health"
+				]
+			}
+		}
+	},
+	"climate-and-environment/is-nuclear-power-more-dangerous-than-fossil-fuel-energy": {
+		sources: {
+			"https://www.unscear.org/unscear/en/areas-of-work/chernobyl.html": {
+				citationStatus: "current",
+				statusSources: [
+					"https://www.unscear.org/unscear/en/areas-of-work/chernobyl.html"
+				]
+			}
+		}
+	},
+	"historical-case-studies/did-smoking-cause-lung-cancer": {
+		sources: {
+			"https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/cessation-fact-sheet": {
+				citationStatus: "current",
+				statusSources: [
+					"https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/cessation-fact-sheet"
+				]
+			}
+		}
+	},
+	"consensus-foundations/does-scientific-consensus-mean-every-scientist-agrees": {
+		sources: {
+			"10.1086/718273": {
+				year: 2025
+			}
+		}
+	},
+	"science-communication/do-corrections-to-misinformation-usually-backfire": {
+		sources: {
+			"https://consensus.app/papers/factual-corrections-concerns-and-current-evidence-porter-wood/5e0fb506460e5d938d2d571005a8b68f/": {
+				doi: "10.1016/j.copsyc.2023.101715",
+				isAnchor: false,
+				pmid: "37988954"
+			},
+			"https://consensus.app/papers/why-the-backfire-effect-does-not-explain-the-durability-of-nyhan/3901a7be594c5ea7b056d917880a308f/": {
+				doi: "10.1073/pnas.1912440117"
+			},
+			"https://consensus.app/papers/a-metaanalytic-examination-of-the-continued-influence-of-walter-tukachinsky/84d2ddd6b1475f1ba8161a278ad3204c/": {
+				doi: "10.1177/0093650219854600"
+			},
+			"https://consensus.app/papers/the-backfire-effect-after-correcting-misinformation-is-swirethompson-miklaucic/e17092d8d13e5259a8062434bbda6ff9/": {
+				doi: "10.1037/xge0001131",
+				isAnchor: true,
+				pmid: "35130012"
+			},
+			"https://consensus.app/papers/can-corrections-spread-misinformation-to-new-audiences-ecker-lewandowsky/9fde0ce99b0853728488ba40e408e0e4/": {
+				doi: "10.1186/s41235-020-00241-6",
+				isAnchor: true
+			},
+			"https://consensus.app/papers/a-metaanalysis-of-correction-effects-in-sciencerelevant-chan-albarracn/649a3a8b1c955ebdba723f0cee3cc8c4/": {
+				doi: "10.1038/s41562-023-01623-8",
+				pmid: "37322236",
+				note: "The corrected analysis included 245 effect sizes from 75 reports. For science misinformation, the average effect of a correction was small and uncertain (d = 0.11, 95% CI −0.04 to 0.26). That uncertainty does not show that corrections usually backfire."
+			}
+		}
+	},
+	"science-communication/does-communicating-uncertainty-destroy-public-trust-in-science": {
+		sources: {
+			"https://consensus.app/papers/how-communication-of-scientific-uncertainty-affects-schuster-scheu/e9c39ed915db57c780c95165c940e5c0/": {
+				doi: "10.1111/risa.70233"
+			},
+			"https://consensus.app/papers/the-impact-of-uncertainty-communication-on-trust-in-its-dries-schneider/74b8c3f387d1570e83d88b1df9c42612/": {
+				doi: "10.1098/rsos.251896"
+			},
+			"https://consensus.app/papers/a-metaanalysis-synthesizing-the-effects-of-three-guo-liu/866c2359099e5514a7a5077e0d29fca2/": {
+				doi: "10.1177/10755470251314129"
+			},
+			"https://consensus.app/papers/the-effects-of-communicating-uncertainty-on-public-trust-bles-linden/ea014a4798f2566085340c5dc1c14a1b/": {
+				doi: "10.1073/pnas.1913678117"
+			},
+			"https://consensus.app/papers/a-review-of-the-effects-of-uncertainty-in-public-science-gustafson-rice/e1d4bda6eed856b28a95e6e301a90c48/": {
+				doi: "10.1177/0963662520942122"
+			},
+			"https://consensus.app/papers/the-effects-of-communicating-uncertainty-around-kerr-bles/c0a6ccdaa0d25e628349917f3b6a8124/": {
+				doi: "10.1098/rsos.230604"
+			},
+			"https://consensus.app/papers/transparent-communication-of-evidence-does-not-undermine-kerr-schneider/f066900a77f75892b86d1bc84231abf8/": {
+				doi: "10.1093/pnasnexus/pgac280"
+			}
+		}
+	},
+	"other-questions/do-working-smoke-alarms-reduce-deaths-in-home-fires": {
+		sources: {
+			"https://www.nfpa.org/education-and-research/research/nfpa-research/fire-statistical-reports/smoke-alarms-in-us-home-fires": {
+				isAnchor: false
+			},
+			"https://consensus.app/papers/the-association-between-smoke-alarm-presence-and-injury-rohde-corcoran/6b1edccb86cc5cfc8bbf5aebdcc40c67/": {
+				doi: "10.1016/j.firesaf.2016.01.008",
+				isAnchor: true,
+				note: "Meta-analysis finding household fire death rates about half as high with working alarms; injury evidence was less clear."
+			},
+			"https://consensus.app/papers/surveillance-and-prevention-of-residentialfire-injuries-mallonee-istre/f43508b7c4e7591b852f3d2c66381b64/": {
+				doi: "10.1056/NEJM199607043350106",
+				note: "Oklahoma City field study finding an 80% decline in residential fire-injury rates after smoke-alarm distribution."
+			},
+			"https://consensus.app/papers/preventing-deaths-and-injuries-from-house-fires-an-outcome-istre-mccoy/bf26b5c575035779aa60875a964db917/": {
+				doi: "10.1136/injuryprev-2013-040823",
+				note: "Dallas installation-program study finding fewer house-fire deaths and injuries in homes receiving lithium-powered smoke alarms."
+			},
+			"https://consensus.app/papers/systematic-review-of-controlled-trials-of-interventions-diguiseppi-higgins/85f07aaa32e7562e9b3f9365f5c7ab3d/": {
+				doi: "10.1136/adc.82.5.341",
+				note: "Intervention review showing education alone had modest effects and giveaway programs need installation and maintenance follow-up."
+			}
+		}
+	},
+	"nutrition-and-diet/does-the-dash-eating-plan-lower-blood-pressure": {
+		sources: {
+			"https://www.nhlbi.nih.gov/health/dash-eating-plan": {
+				citationStatus: "current",
+				statusSources: [
+					"https://www.nhlbi.nih.gov/health/dash-eating-plan"
+				]
+			}
+		}
+	},
+	"neuroscience-and-psychology/does-single-session-psychological-debriefing-prevent-ptsd-after-trauma": {
+		bottomLine: "No. A single session that asks everyone to recount a trauma and their feelings does not prevent PTSD. It may slow recovery for some people. Offering practical help, checking in over time and treating lasting symptoms are different forms of support.",
+		sources: {
+			"10.1002/14651858.CD000560": {
+				pmid: "12076399"
+			}
+		}
+	},
+	"crime-and-justice/do-focused-deterrence-strategies-reduce-serious-crime": {
+		bottomLine: "Serious crime fell in many places that tried focused deterrence. These programs reach out to groups at high risk of violence and combine clear warnings with services and targeted enforcement. Few studies assigned programs at random, so the size of the effect is less certain. Local trust and how the program runs also matter."
+	},
+	"sports-nutrition-and-supplements/are-electrolyte-sports-drinks-necessary-for-ordinary-short-workouts": {
+		sources: {
+			"10.4085/1062-6050-0682.22": {
+				year: 2025,
+				pmid: "38116803"
+			}
+		}
+	},
+	"economics-and-social-policy/does-housing-first-improve-housing-stability-for-people-experiencing-homelessness": {
+		sources: {
+			"10.1002/cl2.1165": {
+				pmid: "37131929"
+			}
+		}
+	},
+	"education-and-learning/does-a-flipped-classroom-improve-learning": {
+		sources: {
+			"10.1016/j.edurev.2020.100314": {
+				url: "https://doi.org/10.1016/j.edurev.2020.100314"
+			},
+			"10.1016/j.edurev.2019.05.003": {
+				url: "https://doi.org/10.1016/j.edurev.2019.05.003"
+			},
+			"10.3102/00346543241261732": {
+				url: "https://doi.org/10.3102/00346543241261732"
+			}
+		}
+	},
+	"education-and-learning/does-gamification-improve-learning": {
+		sources: {
+			"10.1007/s10648-019-09498-w": {
+				url: "https://doi.org/10.1007/s10648-019-09498-w"
+			},
+			"10.1007/s11423-020-09807-z": {
+				url: "https://doi.org/10.1007/s11423-020-09807-z"
+			},
+			"10.1007/s11423-023-10337-7": {
+				url: "https://doi.org/10.1007/s11423-023-10337-7"
+			}
+		}
+	},
+	"vision-and-hearing/does-sleeping-in-contact-lenses-increase-infection-risk": {
+		add: [
+			{
+				order: 4,
+				isAnchor: false,
+				appraisal: "not_appraised",
+				stance: "supports",
+				title: "About Contact Lens Types",
+				year: 2025,
+				publisher: "Centers for Disease Control and Prevention",
+				url: "https://www.cdc.gov/contact-lenses/about/about-contact-lens-types.html",
+				kind: "guideline",
+				note: "Daily wear lenses are for daytime use. Even lenses approved for overnight wear carry an infection risk. The appropriate wear schedule depends on the lens and the eye care provider’s assessment."
+			}
+		]
+	},
+	"energy-and-infrastructure/how-much-does-snow-cover-reduce-solar-panel-output": {
+		bottomLine: "Snow cut yearly solar output by 1% to 12% at sites in Colorado and Wisconsin. In a single month, losses reached 90%. The yearly loss depends on when snow covers the panels, how long it stays and how much power the panels would otherwise produce."
+	},
+	"energy-and-infrastructure/why-can-a-navigation-app-put-you-on-a-parallel-road": {
+		bottomLine: "An app uses a process called map matching to fit your estimated position to nearby roads. When two roads run close together, small errors or long gaps between readings can make the wrong road look like a better fit."
+	},
+	"energy-and-infrastructure/does-the-epa-range-label-give-the-distance-for-every-ev-trip": {
+		title: "Does the U.S. EPA range label give the distance for every EV trip?"
+	},
+	"historical-case-studies/can-the-chemistry-of-volcanic-ash-link-different-dig-sites": {
+		bottomLine: "Yes. Glass fragments from an eruption can have a distinctive mix of elements. If the chemistry and other clues match, two ash layers may mark the same eruption. Using ash layers to link the timelines of different sites is called tephrochronology."
+	},
+	"historical-case-studies/does-a-matching-checksum-prove-who-created-a-file": {
+		whatWouldChangeMinds: [
+			"A dated record of the file’s creation and a documented chain of custody could help tie it to a creator. A matching checksum alone cannot establish authorship."
+		]
+	},
 	"health-and-medicine/how-big-is-the-myocarditis-risk-after-mrna-covid-19-vaccination": {
 		bottomLine: "Myocarditis is rare. Risk has been higher in teenage boys and young men, especially after the second dose in early programs. For the 2023–24 mRNA vaccines, the FDA estimated about 27 cases of myocarditis or pericarditis combined per million doses in males aged 12 to 24, in the first seven days. That figure includes both conditions and does not measure excess cases caused by vaccination.",
 		uncertaintySummary: "Rates vary with age, dose and vaccine formulation. Many patients feel better before heart scans return to normal. Researchers are still studying what those changes mean over time.",

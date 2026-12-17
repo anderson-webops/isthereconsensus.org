@@ -14,7 +14,7 @@ import { summarizeClaimSourceReadiness } from "../src/utils/publicClaimReadiness
 
 const catalog = new Map(reviewedCatalog.map(claim => [`${claim.topicSlug}/${claim.slug}`, claim]));
 const changed = reviewedCatalog.filter((claim, index) => claim !== defaultClaims[index]);
-const updated = changed.flatMap(claim => claim.sources).filter(source => source.citationCheckedAt === "2026-12-17T02:19:00.000Z");
+const updated = reviewedCatalog.flatMap((claim, index) => claim.sources.filter(source => !defaultClaims[index]!.sources.includes(source)));
 
 describe("December catalog review", () => {
 	it("applies each revised answer once and validates every proposed article", async () => {
@@ -61,9 +61,9 @@ describe("December catalog review", () => {
 		}
 	});
 
-	it("separates six overlapping questions and keeps the original links and evidence questions aligned", () => {
+	it("separates six overlaps, scopes the EPA label and preserves evidence alignment", () => {
 		const refocused = reviewedCatalog.filter((claim, index) => claim.title !== defaultClaims[index]?.title);
-		assert.equal(refocused.length, 6);
+		assert.equal(refocused.length, 7);
 		assert.equal(new Set(reviewedCatalog.map(claim => claim.title)).size, 3001);
 		for (const claim of refocused) {
 			assert.equal(claim.evidenceSummaries[0]?.question, claim.title);
@@ -127,7 +127,7 @@ describe("December catalog review", () => {
 
 	it("validates replacement metadata, notice links and preserved legacy labels", async () => {
 		const corrected = updated.filter(source => source.citationStatus === "corrected");
-		assert.equal(corrected.length, 104);
+		assert.equal(corrected.length, 110);
 		assert.deepEqual(new Set(corrected.map(source => source.doi!.toLowerCase())), new Set(Object.keys(correctionNotices)));
 		for (const source of updated) {
 			await new ClaimSource({ ...source, claim: "123456789012345678901234" }).validate();
@@ -141,6 +141,22 @@ describe("December catalog review", () => {
 		const trial = corrected.find(source => source.doi === "10.1007/s10940-014-9236-3");
 		assert.ok(trial?.statusSources?.includes("Crossref"));
 		assert.ok(trial?.statusSources?.includes("https://doi.org/10.1007/s10940-019-09423-y"));
+	});
+
+	it("uses the corrected estimates and preserves direct links and provenance when identifying a study", () => {
+		const citation = updated.find(source => source.doi === "10.1038/s41562-023-01623-8")!;
+		assert.equal(citation.citationStatus, "corrected");
+		assert.ok(citation.statusSources?.includes("Crossref"));
+		assert.ok(citation.statusSources?.includes("https://doi.org/10.1038/s41562-025-02294-3"));
+		assert.match(citation.note, /245 effect sizes from 75 reports/);
+		assert.match(citation.note, /0\.11/);
+		assert.doesNotMatch(citation.note, /205 effect|60,861|0\.19/);
+		for (const [index, claim] of reviewedCatalog.entries()) {
+			const before = defaultClaims[index]!;
+			if (before.sources.every(source => source.url?.startsWith("https://consensus.app/"))) {
+				assert.ok(claim.sources.some(source => source.url?.startsWith("https://doi.org/")), claim.slug);
+			}
+		}
 	});
 
 	it("suspends reliance on the disputed insect estimate without erasing the notice or calling it a retraction", () => {

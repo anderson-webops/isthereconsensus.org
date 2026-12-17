@@ -1,4 +1,6 @@
 export const correctionNotices: Record<string, string[]> = {
+	"10.1038/s41562-023-01623-8": ["https://doi.org/10.1038/s41562-025-02294-3"],
+	"10.1177/0194599816671491": ["https://doi.org/10.1177/0194599817725542", "https://pubmed.ncbi.nlm.nih.gov/28786340/"],
 	"10.1103/4dyc-z8zf": ["https://journals.aps.org/prl/abstract/10.1103/4dyc-z8zf"],
 	"10.1001/jama.2017.3086": [
 		"https://pubmed.ncbi.nlm.nih.gov/28586870/",

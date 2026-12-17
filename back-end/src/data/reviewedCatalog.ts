@@ -8,7 +8,7 @@ import { defaultClaims } from "./claims.js";
 
 type Source = CompleteSeedClaim["sources"][number];
 
-const checkedAt = "2026-12-17T02:19:00.000Z";
+const checkedAt = "2026-12-17T03:06:00.000Z";
 
 function replaceStudy(source: Source, replacement: Partial<Source>) {
 	if (!replacement.pmid) delete source.pmid;
@@ -37,14 +37,28 @@ function updateReference(source: Source, replacement?: Partial<Source>) {
 	return revised;
 }
 
+function updateStudyIdentity(next: Source, source: Source, replacement?: Partial<Source>) {
+	if (!replacement?.doi || replacement.doi === source.doi) return;
+	if (source.doi || !source.url?.startsWith("https://consensus.app/papers/")) {
+		replaceStudy(next, replacement);
+		return;
+	}
+	next.url = `https://doi.org/${replacement.doi}`;
+	next.statusSources = [
+		...new Set([
+			...(source.statusSources ?? []),
+			next.url
+		])
+	];
+}
+
 function reviewSource(source: Source, replacement?: Partial<Source>): Source {
-	const changedWork = replacement?.doi && replacement.doi !== source.doi;
-	const notices = !changedWork && source.doi
-		? correctionNotices[source.doi.toLowerCase()]
-		: undefined;
+	const doi = replacement?.doi ?? source.doi;
+	const notices = doi && correctionNotices[doi.toLowerCase()];
 	if (!replacement && !notices) return source;
-	if (!replacement && source.citationStatus === "corrected") return source;
-	if (source.citationStatus && source.citationStatus !== "current") {
+	const linkingNotice = notices && !replacement && source.citationStatus === "corrected";
+	if (linkingNotice && notices.every(url => source.statusSources?.includes(url))) return source;
+	if (source.citationStatus && source.citationStatus !== "current" && !linkingNotice) {
 		throw new Error(`Existing integrity status needs reconciliation: ${source.title}`);
 	}
 
@@ -53,7 +67,7 @@ function reviewSource(source: Source, replacement?: Partial<Source>): Source {
 		...replacement,
 		citationCheckedAt: checkedAt
 	};
-	if (changedWork) replaceStudy(next, replacement);
+	updateStudyIdentity(next, source, replacement);
 	if (notices) {
 		next.citationStatus = "corrected";
 		next.statusSources = [
@@ -95,8 +109,10 @@ function reviewSources(claim: CompleteSeedClaim, correction?: CatalogCorrection)
 		].join(", ")}`);
 	}
 	for (const addition of correction?.add ?? []) {
-		if (!addition.doi) throw new Error(`Missing DOI on additional study for ${claim.slug}`);
-		const url = `https://doi.org/${addition.doi}`;
+		const url = addition.doi
+			? `https://doi.org/${addition.doi}`
+			: addition.url;
+		if (!url || new URL(url).protocol !== "https:") throw new Error(`Missing secure reference for ${claim.slug}`);
 		revised.push({
 			...addition,
 			url,
@@ -123,6 +139,7 @@ export function reviewCatalogEntry(claim: CompleteSeedClaim): CompleteSeedClaim 
 		...claim,
 		title,
 		stableCore: correction?.stableCore ?? claim.stableCore,
+		whatWouldChangeMinds: correction?.whatWouldChangeMinds ?? claim.whatWouldChangeMinds,
 		sources,
 		bottomLine,
 		uncertaintySummary,
