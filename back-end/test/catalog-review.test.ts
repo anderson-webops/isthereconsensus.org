@@ -141,6 +141,14 @@ describe("December catalog review", () => {
 		const trial = corrected.find(source => source.doi === "10.1007/s10940-014-9236-3");
 		assert.ok(trial?.statusSources?.includes("Crossref"));
 		assert.ok(trial?.statusSources?.includes("https://doi.org/10.1007/s10940-019-09423-y"));
+		const organicFoods = corrected.find(source => source.doi === "10.7326/0003-4819-157-5-201209040-00007");
+		for (const link of [
+			"https://pubmed.ncbi.nlm.nih.gov/22944875/",
+			"https://doi.org/10.7326/0003-4819-157-7-201210020-00021",
+			"https://doi.org/10.7326/0003-4819-157-9-201211060-00026"
+		]) {
+			assert.ok(organicFoods?.statusSources?.includes(link));
+		}
 	});
 
 	it("keeps the corrected scope of results when a study appears on more than one page", () => {

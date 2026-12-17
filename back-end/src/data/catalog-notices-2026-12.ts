@@ -73,6 +73,7 @@ export const correctionNotices: Record<string, string[]> = {
 		"https://pubmed.ncbi.nlm.nih.gov/40699558/"
 	],
 	"10.1002/ijc.22453": [
+		"https://doi.org/10.1002/ijc.22670",
 		"https://pubmed.ncbi.nlm.nih.gov/17131335/"
 	],
 	"10.1007/s10940-014-9236-3": [
@@ -121,6 +122,7 @@ export const correctionNotices: Record<string, string[]> = {
 		"https://pubmed.ncbi.nlm.nih.gov/10475183/"
 	],
 	"10.1016/s0749-3797(01)00381-6": [
+		"https://doi.org/10.1016/S0749-3797(02)00435-X",
 		"https://pubmed.ncbi.nlm.nih.gov/11691562/"
 	],
 	"10.1016/s1473-3099(11)70295-x": [
@@ -213,6 +215,7 @@ export const correctionNotices: Record<string, string[]> = {
 		"https://pubmed.ncbi.nlm.nih.gov/37161091/"
 	],
 	"10.1056/nejmoa1107579": [
+		"https://doi.org/10.1056/NEJMx120034",
 		"https://pubmed.ncbi.nlm.nih.gov/22085343/"
 	],
 	"10.1073/pnas.1212247109": [
@@ -244,6 +247,7 @@ export const correctionNotices: Record<string, string[]> = {
 		"https://pubmed.ncbi.nlm.nih.gov/12683469/"
 	],
 	"10.1093/toxsci/kfr088": [
+		"https://doi.org/10.1093/toxsci/kfr341",
 		"https://pubmed.ncbi.nlm.nih.gov/21507989/"
 	],
 	"10.1097/adm.0000000000000633": [
@@ -251,6 +255,7 @@ export const correctionNotices: Record<string, string[]> = {
 		"https://pubmed.ncbi.nlm.nih.gov/32487948/"
 	],
 	"10.1111/j.1469-185x.2007.00027.x": [
+		"https://doi.org/10.1111/j.1469-185X.2009.00083.x",
 		"https://pubmed.ncbi.nlm.nih.gov/17944619/"
 	],
 	"10.1111/j.1745-3992.2011.00220.x": [
@@ -258,6 +263,7 @@ export const correctionNotices: Record<string, string[]> = {
 		"https://doi.org/10.1111/emip.12083"
 	],
 	"10.1113/jphysiol.2007.143180": [
+		"https://doi.org/10.1113/jphysiol.2008.152074",
 		"https://pubmed.ncbi.nlm.nih.gov/18006583/"
 	],
 	"10.1126/science.aaq0216": [
@@ -363,6 +369,8 @@ export const correctionNotices: Record<string, string[]> = {
 		"https://pubmed.ncbi.nlm.nih.gov/35140996/"
 	],
 	"10.7326/0003-4819-157-5-201209040-00007": [
+		"https://doi.org/10.7326/0003-4819-157-7-201210020-00021",
+		"https://doi.org/10.7326/0003-4819-157-9-201211060-00026",
 		"https://pubmed.ncbi.nlm.nih.gov/22944875/"
 	],
 	"10.7326/m22-2056": [
