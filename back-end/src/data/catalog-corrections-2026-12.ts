@@ -10,6 +10,53 @@ export interface CatalogCorrection extends Partial<Pick<CompleteSeedClaim, Revie
 }
 
 export const catalogCorrections: Record<string, CatalogCorrection> = {
+	"climate-and-environment/is-recent-global-warming-mainly-caused-by-human-activity": {
+		bottomLine: "Yes. Human activities account for essentially all global warming over recent decades. Greenhouse gases trap heat. Other human influences, such as particles that reflect sunlight, offset some of that warming. Natural factors still affect individual years and regions.",
+		sources: {
+			"https://www.ipcc.ch/report/ar6/syr/": {
+				isAnchor: true
+			}
+		}
+	},
+	"biology-and-evolution/is-evolution-just-a-theory": {
+		bottomLine: "No. In science, a theory explains evidence. Evolution explains how populations change over time and how species share ancestors. Scientists test those ideas against changes they observe today and records of the past. Details about particular species can still change as new evidence comes in.",
+		sources: {
+			"10.17226/11876": {
+				isAnchor: true
+			}
+		}
+	},
+	"neuroscience-and-psychology/does-regular-cannabis-use-increase-the-risk-of-psychosis-and-schizophrenia-especially-for-adolescents-and-heavy-or-high-thc-users": {
+		title: "How is frequent cannabis use linked to psychosis and schizophrenia?"
+	},
+	"physics-and-chemistry/must-electrons-move-all-the-way-from-an-ac-source-to-a-load-in-each-cycle-to-transfer-energy": {
+		title: "Must electrons travel from source to load each cycle to deliver AC power?",
+		bottomLine: "No. In a wire carrying a symmetric alternating current (AC), electrons drift back and forth. The electric and magnetic fields transfer energy. In a resistor, voltage and current reverse together. It can receive energy in both halves of the cycle even when the net charge that passes through is zero.",
+		whatWouldChangeMinds: [
+			"Check the current over a full cycle. If it has a direct-current component, the net charge passing a point need not be zero."
+		]
+	},
+	"physics-and-chemistry/does-adding-energy-as-heat-always-raise-a-substances-temperature": {
+		title: "Does adding heat always raise the temperature?",
+		bottomLine: "No. When pure ice and water are in balance at a fixed pressure, heat can melt more ice without raising the temperature. This energy is called latent heat. In other situations, energy can also leave the sample or go into work.",
+		whatWouldChangeMinds: [
+			"Check that both phases are present and the pressure stays fixed. Once the last ice melts, adding more heat can warm the water."
+		]
+	},
+	"nutrition-and-diet/does-it-matter-what-replaces-saturated-fat": {
+		sources: {
+			"10.1161/CIR.0000000000000510": {
+				note: "The advisory favors replacing saturated fats with unsaturated fats, especially polyunsaturated fats. A correction updated one author's affiliation and disclosed research support from Unilever."
+			}
+		}
+	},
+	"nutrition-and-diet/is-coconut-oil-a-heart-healthy-replacement-for-unsaturated-vegetable-oils": {
+		sources: {
+			"10.1161/CIR.0000000000000510": {
+				note: "The advisory recommends replacing saturated fats with polyunsaturated fats and advises against coconut oil for heart health. A correction updated one author's affiliation and disclosed research support from Unilever."
+			}
+		}
+	},
 	"science-communication/can-prebunking-and-corrections-reduce-misinformation": {
 		sources: {
 			"10.2196/49255": {
@@ -777,6 +824,12 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 	},
 	"climate-and-environment/is-nuclear-power-more-dangerous-than-fossil-fuel-energy": {
 		sources: {
+			"https://www.ipcc.ch/report/ar6/wg3/": {
+				isAnchor: true
+			},
+			"10.1038/s41560-023-01241-8": {
+				isAnchor: true
+			},
 			"https://www.unscear.org/unscear/en/areas-of-work/chernobyl.html": {
 				citationStatus: "current",
 				statusSources: [
@@ -787,6 +840,9 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 	},
 	"historical-case-studies/did-smoking-cause-lung-cancer": {
 		sources: {
+			"https://www.govinfo.gov/content/pkg/GPO-SMOKINGANDHEALTH/pdf/GPO-SMOKINGANDHEALTH.pdf": {
+				isAnchor: true
+			},
 			"https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/cessation-fact-sheet": {
 				citationStatus: "current",
 				statusSources: [
@@ -980,12 +1036,25 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 		uncertaintySummary: "Rates vary with age, dose and vaccine formulation. Many patients feel better before heart scans return to normal. Researchers are still studying what those changes mean over time.",
 		sources: {
 			"https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/fda-approves-required-updated-warning-labeling-mrna-covid-19-vaccines-regarding-myocarditis-and": {
+				isAnchor: true,
 				note: "FDA estimates for days 1 through 7 combine myocarditis and pericarditis. The follow-up scans discussed in the same notice concern people who received earlier formulations."
 			}
 		}
 	},
 	"health-and-medicine/does-fluoride-in-community-drinking-water-prevent-tooth-decay-and-is-it-safe": {
-		bottomLine: "Fluoridating water may prevent a small amount of tooth decay in children beyond the benefit of fluoride toothpaste. Modern studies leave the size of that extra benefit uncertain. The studies of tooth decay do not answer questions about safety at different exposure levels."
+		bottomLine: "Fluoridating water may prevent a small amount of tooth decay in children beyond the benefit of fluoride toothpaste. Modern studies leave the size of that extra benefit uncertain. The studies of tooth decay do not answer questions about safety at different exposure levels.",
+		sources: {
+			"10.1001/jamapediatrics.2024.5542": {
+				pmid: "39761023",
+				pmcid: "PMC11877182",
+				citationStatus: "current",
+				citationCheckedAt: "2026-12-17T04:37:11.000Z",
+				statusSources: [
+					"https://jamanetwork.com/journals/jamapediatrics/fullarticle/2828425",
+					"https://api.crossref.org/works?filter=updates%3A10.1001%2Fjamapediatrics.2024.5542&rows=10"
+				]
+			}
+		}
 	},
 	"nutrition-and-diet/can-dietary-supplements-legally-claim-to-treat-or-cure-diseases": {
 		bottomLine: "No. In the United States, a dietary supplement cannot claim to treat or cure a disease. Some labels may describe a link between a nutrient and a lower risk of disease under FDA rules. That is different from claiming that the product treats or prevents the disease.",
@@ -1131,6 +1200,20 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 				isAnchor: true,
 				kind: "landmark_study",
 				stance: "supports"
+			}
+		}
+	},
+	"public-policy-and-safety/does-boarding-through-every-door-cut-time-at-bus-stops": {
+		sources: {
+			"10.17226/29448": {
+				isAnchor: false
+			},
+			"10.3141/2538-08": {
+				kind: "landmark_study",
+				isAnchor: true
+			},
+			"10.17610/t6nc8s": {
+				kind: "landmark_study"
 			}
 		}
 	},

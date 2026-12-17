@@ -72,7 +72,7 @@ function reviewSource(source: Source, replacement?: Partial<Source>): Source {
 	const next = {
 		...source,
 		...replacement,
-		citationCheckedAt: checkedAt
+		citationCheckedAt: replacement?.citationCheckedAt ?? checkedAt
 	};
 	updateStudyIdentity(next, source, replacement);
 	if (notices) {

@@ -33,6 +33,7 @@ describe("December catalog review", () => {
 	it("checks study identifiers against the indexed work before publication", () => {
 		const records = [
 			["10.1001/jamanetworkopen.2021.20391", "34436612", "Primary Ovarian Insufficiency"],
+			["10.1001/jamapediatrics.2024.5542", "39761023", "Fluoride Exposure"],
 			["10.1002/14651858.CD011161.pub2", "27455163", "Sun protection"],
 			["10.1016/j.sleep.2018.09.030", "30529774", "obstructive sleep apnea"],
 			["10.1289/ehp.1408092", "24911630", "Lung Cancer"],
@@ -61,14 +62,32 @@ describe("December catalog review", () => {
 		}
 	});
 
-	it("separates six overlaps, scopes the EPA label and preserves evidence alignment", () => {
+	it("separates six overlaps, scopes the EPA label and keeps shortened questions aligned with the evidence", () => {
 		const refocused = reviewedCatalog.filter((claim, index) => claim.title !== defaultClaims[index]?.title);
-		assert.equal(refocused.length, 7);
+		assert.equal(refocused.length, 10);
 		assert.equal(new Set(reviewedCatalog.map(claim => claim.title)).size, 3001);
 		for (const claim of refocused) {
 			assert.equal(claim.evidenceSummaries[0]?.question, claim.title);
 			assert.equal(claim.evidenceSummaries[0]?.finding, claim.bottomLine);
 		}
+	});
+
+	it("records every citation check and distinguishes direct evidence from background", () => {
+		for (const claim of reviewedCatalog) {
+			for (const source of claim.sources) {
+				assert.ok(source.citationStatus && Number.isFinite(Date.parse(source.citationCheckedAt ?? "")), source.title);
+			}
+			if (claim.consensusBand !== "strong" && claim.consensusBand !== "broad") continue;
+			assert.ok(claim.sources.some(source => source.isAnchor && source.kind !== "context"), claim.slug);
+			assert.ok(claim.sources.some(source => source.kind !== "context" && source.stance !== "context"), claim.slug);
+		}
+		const fluoride = updated.find(source => source.doi === "10.1001/jamapediatrics.2024.5542")!;
+		assert.equal(fluoride.pmcid, "PMC11877182");
+		assert.equal(fluoride.citationCheckedAt, "2026-12-17T04:37:11.000Z");
+		assert.ok(fluoride.statusSources?.includes("https://pubmed.ncbi.nlm.nih.gov/39761023/"));
+		const boarding = catalog.get("public-policy-and-safety/does-boarding-through-every-door-cut-time-at-bus-stops")!;
+		assert.deepEqual(boarding.sources.filter(source => source.isAnchor).map(source => source.doi), ["10.3141/2538-08"]);
+		assert.equal(boarding.sources[2]?.kind, "landmark_study");
 	});
 
 	it("generates only bounded source changes for a protected review", () => {
