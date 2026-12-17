@@ -62,6 +62,26 @@ describe("December catalog review", () => {
 		}
 	});
 
+	it("pairs PubMed Central records with the verified PubMed and DOI identities", () => {
+		const records = [
+			["10.1289/EHP7932", "33730866", "PMC7969125"],
+			["10.1136/bmj.323.7304.81", "11451782", "PMC34542"],
+			["10.1371/journal.pone.0264661", "35947594", "PMC9365132"]
+		] as const;
+		for (const [doi, pmid, pmcid] of records) {
+			const source = updated.find(row => row.doi === doi);
+			assert.equal(source?.pmid, pmid, doi);
+			assert.equal(source?.pmcid, pmcid, doi);
+			assert.ok(source?.statusSources?.includes(`https://pmc.ncbi.nlm.nih.gov/articles/${pmcid}/`), doi);
+			assert.ok(source?.statusSources?.includes("Crossref"), doi);
+		}
+		const baseline = defaultClaims.find(claim => claim.slug === "does-the-hpv-vaccine-cause-fertility-problems")!;
+		const divergent = structuredClone(baseline);
+		const oldSource = divergent.sources.find(source => source.doi === "10.1001/jamanetworkopen.2021.20391")!;
+		oldSource.pmcid = "PMC123456";
+		assert.throws(() => reviewCatalogEntry(divergent), /Verify the PubMed Central ID/);
+	});
+
 	it("separates six overlaps, scopes the EPA label and keeps shortened questions aligned with the evidence", () => {
 		const refocused = reviewedCatalog.filter((claim, index) => claim.title !== defaultClaims[index]?.title);
 		assert.equal(refocused.length, 10);

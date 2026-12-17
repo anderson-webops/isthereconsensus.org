@@ -1312,7 +1312,18 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 	"historical-case-studies/did-removing-lead-from-gasoline-lower-childrens-lead-exposure": {
 		sources: {
 			"10.1289/EHP7932": {
-				pmid: "33730866"
+				pmid: "33730866",
+				pmcid: "PMC7969125",
+				citationCheckedAt: "2026-12-17T06:38:16.000Z"
+			}
+		}
+	},
+	"historical-case-studies/did-oral-rehydration-therapy-save-lives-from-diarrheal-disease": {
+		sources: {
+			"10.1136/bmj.323.7304.81": {
+				pmid: "11451782",
+				pmcid: "PMC34542",
+				citationCheckedAt: "2026-12-17T06:38:16.000Z"
 			}
 		}
 	},
@@ -1320,7 +1331,9 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 		uncertaintySummary: "Peer review can change the analysis, the size of an effect or the conclusion. Check the published version before relying on a preprint’s results.",
 		sources: {
 			"10.1371/journal.pone.0264661": {
-				pmid: "35947594"
+				pmid: "35947594",
+				pmcid: "PMC9365132",
+				citationCheckedAt: "2026-12-17T06:38:16.000Z"
 			}
 		}
 	},

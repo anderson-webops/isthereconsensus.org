@@ -52,6 +52,17 @@ function updateStudyIdentity(next: Source, source: Source, replacement?: Partial
 	];
 }
 
+function updatePubMedIdentity(next: Source, source: Source, replacement?: Partial<Source>) {
+	if (next.pmid !== source.pmid && next.pmcid && !replacement?.pmcid) {
+		throw new Error(`Verify the PubMed Central ID when changing the PubMed ID: ${source.title}`);
+	}
+	if (next.pmid === source.pmid && next.pmcid === source.pmcid) return;
+	const links = new Set(next.statusSources);
+	if (next.pmid) links.add(`https://pubmed.ncbi.nlm.nih.gov/${next.pmid}/`);
+	if (next.pmcid) links.add(`https://pmc.ncbi.nlm.nih.gov/articles/${next.pmcid}/`);
+	next.statusSources = [...links];
+}
+
 function reviewSource(source: Source, replacement?: Partial<Source>): Source {
 	const doi = replacement?.doi ?? source.doi;
 	const notices = doi && correctionNotices[doi.toLowerCase()];
@@ -84,14 +95,7 @@ function reviewSource(source: Source, replacement?: Partial<Source>): Source {
 			])
 		];
 	}
-	if (next.pmid && next.pmid !== source.pmid) {
-		next.statusSources = [
-			...new Set([
-				...(next.statusSources ?? []),
-				`https://pubmed.ncbi.nlm.nih.gov/${next.pmid}/`
-			])
-		];
-	}
+	updatePubMedIdentity(next, source, replacement);
 	return next;
 }
 
