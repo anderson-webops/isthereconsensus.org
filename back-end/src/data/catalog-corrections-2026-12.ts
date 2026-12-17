@@ -10,6 +10,207 @@ export interface CatalogCorrection extends Partial<Pick<CompleteSeedClaim, Revie
 }
 
 export const catalogCorrections: Record<string, CatalogCorrection> = {
+	"health-and-medicine/does-prep-prevent-hiv-infection-when-taken-as-prescribed": {
+		sources: {
+			"10.1136/bmjopen-2020-048478": {
+				year: 2022,
+				citationCheckedAt: "2026-12-17T23:34:00.000Z"
+			}
+		}
+	},
+	"neuroscience-and-psychology/do-probiotics-reliably-treat-depression-or-anxiety": {
+		sources: {
+			"https://www.nice.org.uk/guidance/ng222/chapter/recommendations": {
+				year: 2022,
+				citationCheckedAt: "2026-12-17T23:34:00.000Z"
+			}
+		}
+	},
+	"active-debates/is-psilocybin-assisted-therapy-an-established-treatment-for-depression": {
+		sources: {
+			"https://www.nice.org.uk/guidance/ng222/chapter/recommendations": {
+				year: 2022,
+				citationCheckedAt: "2026-12-17T23:34:00.000Z"
+			}
+		}
+	},
+	"neuroscience-and-psychology/do-violent-video-games-cause-serious-real-world-violence": {
+		sources: {
+			"https://www.apa.org/news/press/releases/2015/08/violent-video-games": {
+				kind: "context",
+				isAnchor: false
+			},
+			"10.1177/1745691619850104": {
+				year: 2019,
+				citationCheckedAt: "2026-12-17T23:34:00.000Z",
+				kind: "meta_analysis",
+				isAnchor: true,
+				note: "This reanalysis of published meta-analyses found that estimated effects on aggressive behavior were usually small. It did not establish that games cause violent crime."
+			}
+		}
+	},
+	"education-and-learning/does-matching-instruction-to-a-students-learning-style-improve-achievement": {
+		sources: {
+			"10.1111/j.1539-6053.2009.01038.x": {
+				year: 2008,
+				citationCheckedAt: "2026-12-17T23:34:00.000Z",
+				kind: "context",
+				isAnchor: false
+			},
+			"10.1002/ase.1777": {
+				isAnchor: true
+			},
+			"10.3389/feduc.2020.602451": {
+				stance: "context"
+			}
+		},
+		uncertaintySummary: "Many studies were of low quality. A small gain across a group does not tell teachers which students would learn more from a diagram than from a spoken explanation.",
+		add: [
+			{
+				order: 4,
+				isAnchor: true,
+				appraisal: "not_appraised",
+				stance: "debate",
+				kind: "meta_analysis",
+				publisher: "Frontiers in Psychology",
+				title: "Is it really a neuromyth? A meta-analysis of the learning styles matching hypothesis",
+				year: 2024,
+				doi: "10.3389/fpsyg.2024.1428732",
+				pmid: "39055994",
+				citationCheckedAt: "2026-12-17T23:34:00.000Z",
+				note: "The pooled results favored matching by a small amount. Only about a quarter of the outcome measures showed the pattern predicted for two or more learning styles."
+			}
+		]
+	},
+	"astronomy-and-space/is-the-universe-expanding": {
+		sources: {
+			"https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-cosmological-redshift/": {
+				kind: "technical_reference"
+			},
+			"10.1051/0004-6361/201833910": {
+				kind: "landmark_study"
+			}
+		}
+	},
+	"astronomy-and-space/is-the-hot-big-bang-the-best-supported-broad-model-of-cosmic-history": {
+		sources: {
+			"https://science.nasa.gov/mission/cobe/science/": {
+				kind: "technical_reference"
+			},
+			"10.1051/0004-6361/201833910": {
+				kind: "landmark_study"
+			}
+		}
+	},
+	"earth-and-geoscience/can-volcano-monitoring-forecast-elevated-eruption-risk": {
+		sources: {
+			"https://www.usgs.gov/programs/VHP/vhp-uses-monitoring-data-and-volcanic-history-forecast-eruptions": {
+				kind: "technical_reference"
+			},
+			"https://www.usgs.gov/faqs/how-can-we-tell-when-a-volcano-will-erupt": {
+				kind: "technical_reference",
+				isAnchor: false
+			},
+			"10.4401/ag-7655": {
+				year: 2019,
+				citationCheckedAt: "2026-12-17T23:34:00.000Z",
+				kind: "technical_reference"
+			}
+		}
+	},
+	"media-misinformation/can-press-releases-and-headlines-turn-association-into-causation": {
+		sources: {
+			"10.12688/f1000research.52894.2": {
+				year: 2022,
+				citationCheckedAt: "2026-12-17T23:34:00.000Z"
+			}
+		}
+	},
+	"science-communication/can-unexplained-scientific-jargon-reduce-understanding-and-engagement": {
+		sources: {
+			"10.1177/0963662519865687": {
+				year: 2019,
+				citationCheckedAt: "2026-12-17T23:34:00.000Z"
+			}
+		}
+	},
+	"public-policy-and-safety/do-lower-legal-blood-alcohol-limits-reduce-alcohol-related-crashes": {
+		sources: {
+			"10.1016/j.aap.2004.02.006": {
+				year: 2005,
+				citationCheckedAt: "2026-12-17T23:34:00.000Z"
+			}
+		}
+	},
+	"cancer-prevention-and-care/does-quitting-smoking-after-a-cancer-diagnosis-improve-survival": {
+		sources: {
+			"https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/cessation-fact-sheet": {
+				year: 2017,
+				citationCheckedAt: "2026-12-17T23:34:00.000Z",
+				kind: "technical_reference",
+				isAnchor: false
+			},
+			"10.1136/tc-2024-058873": {
+				isAnchor: true
+			}
+		}
+	},
+	"cardiovascular-metabolic-and-kidney-health/does-home-blood-pressure-monitoring-help-control-hypertension": {
+		sources: {
+			"https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home": {
+				year: 2025,
+				citationCheckedAt: "2026-12-17T23:34:00.000Z",
+				kind: "technical_reference"
+			}
+		}
+	},
+	"exercise-and-sports-science/can-post-exercise-readings-establish-long-term-blood-pressure-control": {
+		sources: {
+			"https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings/monitoring-your-blood-pressure-at-home": {
+				kind: "technical_reference"
+			}
+		}
+	},
+	"astronomy-and-space/does-faster-than-light-cosmic-recession-violate-relativity": {
+		sources: {
+			"10.1071/AS03040": {
+				kind: "technical_reference"
+			},
+			"https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-cosmological-redshift/": {
+				year: 2024,
+				citationCheckedAt: "2026-12-17T23:34:00.000Z",
+				kind: "technical_reference"
+			},
+			"10.1051/0004-6361/201833910": {
+				kind: "landmark_study",
+				stance: "context"
+			}
+		}
+	},
+	"astronomy-and-space/is-the-observable-universe-necessarily-the-entire-universe": {
+		sources: {
+			"10.1051/0004-6361/201833910": {
+				kind: "landmark_study",
+				isAnchor: false,
+				stance: "context"
+			},
+			"10.1071/AS03040": {
+				kind: "technical_reference",
+				isAnchor: true
+			},
+			"https://science.nasa.gov/universe/overview/": {
+				kind: "technical_reference"
+			}
+		}
+	},
+	"astronomy-and-space/do-distant-galaxy-images-show-the-galaxies-as-they-are-now": {
+		sources: {
+			"https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-cosmological-redshift/": {
+				year: 2024,
+				citationCheckedAt: "2026-12-17T23:34:00.000Z"
+			}
+		}
+	},
 	"historical-case-studies/can-a-checksum-repair-a-corrupted-archive-file": {
 		whatWouldChangeMinds: [
 			"Compare the replacement file's checksum with the one recorded before the damage, using the same algorithm."
@@ -1170,6 +1371,7 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 				isAnchor: true
 			},
 			"https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/cessation-fact-sheet": {
+				kind: "technical_reference",
 				citationStatus: "current",
 				statusSources: [
 					"https://www.cancer.gov/about-cancer/causes-prevention/risk/tobacco/cessation-fact-sheet"
@@ -1195,7 +1397,9 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 				doi: "10.1073/pnas.1912440117"
 			},
 			"https://consensus.app/papers/a-metaanalytic-examination-of-the-continued-influence-of-walter-tukachinsky/84d2ddd6b1475f1ba8161a278ad3204c/": {
-				doi: "10.1177/0093650219854600"
+				doi: "10.1177/0093650219854600",
+				year: 2020,
+				citationCheckedAt: "2026-12-17T23:34:00.000Z"
 			},
 			"https://consensus.app/papers/the-backfire-effect-after-correcting-misinformation-is-swirethompson-miklaucic/e17092d8d13e5259a8062434bbda6ff9/": {
 				doi: "10.1037/xge0001131",
@@ -1784,6 +1988,10 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 	},
 	"crime-and-justice/do-police-body-worn-cameras-consistently-reduce-use-of-force-and-complaints": {
 		sources: {
+			"10.1002/cl2.1112": {
+				year: 2020,
+				citationCheckedAt: "2026-12-17T23:34:00.000Z"
+			},
 			"10.1007/s10940-014-9236-3": {
 				note: "The trial measured use of force and complaints. A correction fixed two upper confidence limits. The authors reported that this did not change their interpretation."
 			}

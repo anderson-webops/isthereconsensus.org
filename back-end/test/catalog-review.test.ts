@@ -90,6 +90,35 @@ describe("December catalog review", () => {
 		}
 	});
 
+	it("uses a consistent year for repeated works and the cited edition rather than a protocol or earlier version", () => {
+		const years = new Map<string, number>();
+		for (const source of reviewedCatalog.flatMap(claim => claim.sources)) {
+			if (!source.year) continue;
+			const doi = source.doi?.toLowerCase();
+			for (const key of [doi, source.url]) {
+				if (!key) continue;
+				if (years.has(key)) assert.equal(source.year, years.get(key), key);
+				years.set(key, source.year);
+			}
+		}
+		assert.equal(years.get("10.1002/cl2.1112"), 2020);
+		assert.equal(years.get("10.12688/f1000research.52894.2"), 2022);
+		assert.equal(years.get("10.1136/bmjopen-2020-048478"), 2022);
+		assert.equal(years.get("10.4401/ag-7655"), 2019);
+		assert.equal(years.get("https://www.nice.org.uk/guidance/ng222/chapter/recommendations"), 2022);
+	});
+
+	it("distinguishes a small pooled benefit from reliable matching for individual students", () => {
+		const matching = catalog.get("education-and-learning/does-matching-instruction-to-a-students-learning-style-improve-achievement")!;
+		assert.match(matching.bottomLine, /small average benefit/);
+		assert.match(matching.uncertaintySummary, /quality/);
+		assert.equal(matching.sources.find(source => source.doi === "10.1111/j.1539-6053.2009.01038.x")?.isAnchor, false);
+		const analysis = matching.sources.find(source => source.doi === "10.3389/fpsyg.2024.1428732")!;
+		assert.equal(analysis.kind, "meta_analysis");
+		assert.equal(analysis.pmid, "39055994");
+		assert.ok(analysis.isAnchor);
+	});
+
 	it("links the LK-99 measurement rather than the editorial and distinguishes technical explanations from systematic reviews", () => {
 		const physics = catalog.get("physics-and-chemistry/has-room-temperature-superconductivity-at-ordinary-pressure-been-independently-confirmed")!;
 		const experiment = physics.sources[2]!;

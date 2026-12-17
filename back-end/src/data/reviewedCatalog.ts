@@ -134,7 +134,7 @@ function reviewSources(claim: CompleteSeedClaim, correction?: CatalogCorrection)
 			...addition,
 			url,
 			citationStatus: "current",
-			citationCheckedAt: checkedAt,
+			citationCheckedAt: addition.citationCheckedAt ?? checkedAt,
 			statusSources: [url]
 		});
 	}
