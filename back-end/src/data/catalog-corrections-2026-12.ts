@@ -10,6 +10,56 @@ export interface CatalogCorrection extends Partial<Pick<CompleteSeedClaim, Revie
 }
 
 export const catalogCorrections: Record<string, CatalogCorrection> = {
+	"science-communication/can-prebunking-and-corrections-reduce-misinformation": {
+		sources: {
+			"10.2196/49255": {
+				note: "The review of 42 studies included a controlled study without random assignment. Leaving it out gave similar results. People got better at telling true from false claims, but their overall intent to share false claims did not clearly fall."
+			}
+		}
+	},
+	"nutrition-and-diet/are-ultra-processed-foods-linked-to-worse-health-outcomes-and-how-much-is-causation-versus-confounding": {
+		sources: {
+			"10.1016/j.cmet.2019.05.008": {
+				note: "In a crossover trial of 20 adults, participants ate about 508 more calories per day on the ultra-processed diet and gained weight. A correction changed the breakdown by meal, but the daily total stood."
+			}
+		}
+	},
+	"education-and-learning/does-formative-assessment-improve-k12-learning": {
+		sources: {
+			"10.1111/j.1745-3992.2011.00220.x": {
+				note: "The corrected analysis found a small average gain. Revising the science results changed their confidence interval. Differences in study design and in what counted as formative assessment limit the estimate."
+			}
+		}
+	},
+	"exercise-and-sports-science/are-10000-daily-steps-necessary-for-health-benefits": {
+		sources: {
+			"10.1093/eurjpc/zwad229": {
+				note: "Higher step counts were linked to fewer deaths even well below 10,000 steps a day. The corrected analysis reports 3,867 steps for its all-cause mortality comparison. That value is specific to the analysis, not a minimum needed for benefit."
+			}
+		}
+	},
+	"active-debates/can-direct-air-capture-deliver-affordable-large-scale-carbon-removal": {
+		sources: {
+			"10.1016/j.joule.2018.05.006": {
+				note: "The study models the cost of a proposed plant and a later, more mature design. The authors corrected engineering costs in Table 3. The estimates depend on assumptions about commercial operation."
+			}
+		}
+	},
+	"aging-and-longevity/are-senolytic-drugs-established-anti-aging-treatments": {
+		sources: {
+			"10.1016/j.ebiom.2019.08.069": {
+				appraisal: "not_appraised",
+				note: "In this small early study, the corrected analysis found changes in fat tissue and in a combined measure of blood markers. It did not show the same effect in skin. The study did not test whether people lived longer or had better health."
+			}
+		}
+	},
+	"oceans-and-marine-science/is-aquaculture-always-more-sustainable-than-catching-wild-seafood": {
+		sources: {
+			"10.1038/s41586-021-03308-6": {
+				note: "The review compares feed, environmental impacts and farming practices across regions. The corrected disclosures list advisory roles with industry and conservation groups and foundation funding for staff and visiting scholars."
+			}
+		}
+	},
 	"health-and-medicine/do-masks-and-respirators-reduce-the-spread-of-respiratory-viruses": {
 		sources: {
 			"10.1371/journal.pone.0271517": {
@@ -1298,6 +1348,9 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 	},
 	"active-debates/does-ultra-processing-harm-health-beyond-a-foods-nutrient-profile": {
 		sources: {
+			"10.1016/j.cmet.2019.05.008": {
+				note: "Adults ate more calories and gained weight on the ultra-processed diet. A correction changed estimates for individual meals, but the difference in daily intake held. The trial did not isolate processing from other features of the food."
+			},
 			"10.1093/ajcn/nqac123": {
 				kind: "context",
 				stance: "debate",

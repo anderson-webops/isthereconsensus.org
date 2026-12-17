@@ -143,6 +143,19 @@ describe("December catalog review", () => {
 		assert.ok(trial?.statusSources?.includes("https://doi.org/10.1007/s10940-019-09423-y"));
 	});
 
+	it("keeps the corrected scope of results when a study appears on more than one page", () => {
+		const meals = updated.filter(source => source.doi === "10.1016/j.cmet.2019.05.008");
+		assert.equal(meals.length, 2);
+		for (const citation of meals) {
+			assert.match(citation.note, /meal/);
+			assert.match(citation.note, /daily/);
+			assert.equal(citation.citationStatus, "corrected");
+		}
+		const markers = updated.find(source => source.doi === "10.1016/j.ebiom.2019.08.069")!;
+		assert.match(markers.note, /did not show the same effect in skin/);
+		assert.notEqual(markers.appraisal, "high");
+	});
+
 	it("uses the corrected estimates and preserves direct links and provenance when identifying a study", () => {
 		const citation = updated.find(source => source.doi === "10.1038/s41562-023-01623-8")!;
 		assert.equal(citation.citationStatus, "corrected");
