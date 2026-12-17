@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { readerExpansionClaims } from "../back-end/dist/data/claim-expansion-reader.js";
-import { defaultClaims } from "../back-end/dist/data/claims.js";
+import { reviewedCatalog } from "../back-end/dist/data/reviewedCatalog.js";
 import { Claim } from "../back-end/dist/models/schemas/Claim.js";
 import { createIsolatedBrowserPage } from "./isolated-browser-page.mjs";
 
@@ -29,7 +29,7 @@ export async function checkReaderContent({ api, browser, base, restartBackend })
 			assert.deepEqual(data.claims, [], `${path}: incidental evidence for an individual treatment decision`);
 		}
 		for (const entry of readerExpansionClaims) {
-			const seed = defaultClaims.find(claim => claim.slug === entry.slug);
+			const seed = reviewedCatalog.find(claim => claim.topicSlug === entry.topicSlug && claim.slug === entry.slug);
 			const { data } = await api(`/topics/${seed.topicSlug}/claims/${seed.slug}`);
 			assert.equal(data.claim.bottomLine, seed.bottomLine);
 			assert.deepEqual(data.claim.stableCore, seed.stableCore);

@@ -11,7 +11,7 @@ import process from "node:process";
 import { setTimeout as delay } from "node:timers/promises";
 import puppeteer from "puppeteer";
 import { catalogExpansionClaims } from "../back-end/src/data/catalogExpansion.ts";
-import { defaultClaims } from "../back-end/src/data/claims.ts";
+import { reviewedCatalog } from "../back-end/src/data/reviewedCatalog.ts";
 import { defaultTopics } from "../back-end/src/data/topics.ts";
 import { validateCatalogExpansion } from "../back-end/src/utils/catalogExpansionPublication.ts";
 import { createClaimSearchIndex } from "../back-end/src/utils/claimSearch.ts";
@@ -22,7 +22,7 @@ import { checkReviewStatus } from "./lib/check-review-status.mjs";
 
 await validateCatalogExpansion();
 const reviewedExpansionKeys = new Set(catalogExpansionClaims.map(claim => `${claim.topicSlug}/${claim.slug}`));
-const publishedFixtureClaims = defaultClaims
+const publishedFixtureClaims = reviewedCatalog
 	.filter(claim => claim.status === "published" || reviewedExpansionKeys.has(`${claim.topicSlug}/${claim.slug}`))
 	.map(claim => ({ ...claim, status: "published" }));
 const topics = defaultTopics.map((topic) => ({

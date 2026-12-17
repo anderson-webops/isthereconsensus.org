@@ -3,14 +3,14 @@ import assert from "node:assert/strict";
 import { createIsolatedBrowserPage } from "./isolated-browser-page.mjs";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
-import { defaultClaims } from "../back-end/dist/data/claims.js";
+import { reviewedCatalog } from "../back-end/dist/data/reviewedCatalog.js";
 import { Claim } from "../back-end/dist/models/schemas/Claim.js";
 import { ClaimSource } from "../back-end/dist/models/schemas/ClaimSource.js";
 
 export async function checkLivingEvidenceRefreshes({ api, browser, base }) {
 	const registry = JSON.parse(readFileSync(new URL("../docs/living-evidence-refreshes.json", import.meta.url), "utf8"));
 	const keys = new Set(registry.refreshes.map(record => `${record.topicSlug}/${record.slug}`));
-	const seeds = defaultClaims.filter(claim => keys.has(`${claim.topicSlug}/${claim.slug}`));
+	const seeds = reviewedCatalog.filter(claim => keys.has(`${claim.topicSlug}/${claim.slug}`));
 	assert.ok(seeds.length > 0);
 	assert.equal(seeds.length, registry.refreshes.length);
 	const context = await browser.createBrowserContext();
