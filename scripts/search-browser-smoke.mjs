@@ -654,7 +654,9 @@ try {
 			fullPage: true
 		});
 	await page.setViewport({ width: 1280, height: 900 });
-	for (const claim of catalogExpansionClaims) {
+	for (const entry of catalogExpansionClaims) {
+		const claim = reviewedCatalog.find(candidate => candidate.topicSlug === entry.topicSlug && candidate.slug === entry.slug);
+		assert.ok(claim, entry.slug);
 		await open(`/consensus/${claim.topicSlug}/${claim.slug}`);
 		assert.equal(await page.$eval("h1", element => element.textContent), claim.title);
 		const renderedAnswer = await page.$$eval(".bottom-line__text--lead, .bottom-line__context", paragraphs => paragraphs.map(paragraph => paragraph.textContent.trim()).join(" "));
