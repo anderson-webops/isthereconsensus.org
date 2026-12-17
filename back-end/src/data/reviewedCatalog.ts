@@ -1,5 +1,6 @@
 import type { CatalogCorrection } from "./catalog-corrections-2026-12.js";
 import type { CompleteSeedClaim } from "./claims.js";
+import { revisedAnswers } from "./catalog-answers-2026-12.js";
 import { catalogCorrections } from "./catalog-corrections-2026-12.js";
 import { updatedReferences } from "./catalog-links-2026-12.js";
 import { correctionNotices } from "./catalog-notices-2026-12.js";
@@ -111,8 +112,8 @@ export function reviewCatalogEntry(claim: CompleteSeedClaim): CompleteSeedClaim 
 	const key = `${claim.topicSlug}/${claim.slug}`;
 	const correction = catalogCorrections[key];
 	const sources = reviewSources(claim, correction);
-	if (!correction && sources.every((source, index) => source === claim.sources[index])) return claim;
-	const bottomLine = correction?.bottomLine ?? claim.bottomLine;
+	if (!correction && !revisedAnswers[key] && sources.every((source, index) => source === claim.sources[index])) return claim;
+	const bottomLine = correction?.bottomLine ?? revisedAnswers[key] ?? claim.bottomLine;
 	const title = correction?.title ?? claim.title;
 	const uncertaintySummary = correction?.uncertaintySummary ?? claim.uncertaintySummary;
 	const reviseLimit = (text: string) => text === claim.uncertaintySummary

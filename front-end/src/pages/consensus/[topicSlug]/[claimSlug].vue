@@ -282,9 +282,9 @@ const sourceGroups = computed(() => {
 		{
 			key: "tier3",
 			tier: "Tier 3",
-			title: "Pivotal primary studies",
+			title: "Primary studies",
 			description:
-				"These studies matter when a specific trial or landmark paper changed the field or clarified a major point.",
+				"Individual experiments and observational studies.",
 			kinds: ["landmark_study"]
 		},
 		{

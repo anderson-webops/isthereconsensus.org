@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { revisedAnswers } from "../src/data/catalog-answers-2026-12.js";
 import { catalogCorrections } from "../src/data/catalog-corrections-2026-12.js";
 import { updatedReferences } from "../src/data/catalog-links-2026-12.js";
 import { correctionNotices } from "../src/data/catalog-notices-2026-12.js";
 import { defaultClaims } from "../src/data/claims.js";
 import { reviewCatalogEntry, reviewedCatalog } from "../src/data/reviewedCatalog.js";
+import { seedClaimFields } from "../src/data/seedClaims.js";
+import { Claim } from "../src/models/schemas/Claim.js";
 import { ClaimSource } from "../src/models/schemas/ClaimSource.js";
 import { createCatalogReviewProposal } from "../src/utils/catalogReviewProposal.js";
 import { summarizeClaimSourceReadiness } from "../src/utils/publicClaimReadiness.js";
@@ -14,6 +17,50 @@ const changed = reviewedCatalog.filter((claim, index) => claim !== defaultClaims
 const updated = changed.flatMap(claim => claim.sources).filter(source => source.citationCheckedAt === "2026-12-17T02:19:00.000Z");
 
 describe("December catalog review", () => {
+	it("applies each revised answer once and validates every proposed article", async () => {
+		for (const [key, answer] of Object.entries(revisedAnswers)) {
+			assert.equal(catalog.get(key)?.bottomLine, answer, key);
+		}
+		for (const claim of changed) {
+			await new Claim({
+				...seedClaimFields(claim),
+				slug: claim.slug,
+				topic: "123456789012345678901234"
+			}).validate();
+		}
+	});
+
+	it("checks study identifiers against the indexed work before publication", () => {
+		const records = [
+			["10.1001/jamanetworkopen.2021.20391", "34436612", "Primary Ovarian Insufficiency"],
+			["10.1002/14651858.CD011161.pub2", "27455163", "Sun protection"],
+			["10.1016/j.sleep.2018.09.030", "30529774", "obstructive sleep apnea"],
+			["10.1289/ehp.1408092", "24911630", "Lung Cancer"],
+			["10.1289/EHP7932", "33730866", "Blood Lead Levels"],
+			["10.1371/journal.pone.0264661", "35947594", "medRxiv preprints"],
+			["10.1001/jama.2024.6739", "38888913", "Weight Management"],
+			["10.1093/eurheartj/ehab454", "34333589", "adiposity"],
+			["10.1111/jsr.13939", "37434463", "melatonin and ramelteon"],
+			["10.1098/rstb.2005.1711", "16553317", "Tropical forests"],
+			["10.1519/JSC.0000000000000434", "24552795", "Cold-Water Immersion"],
+			["10.1093/ajcn/nqac123", "35670128", "ultra-processed foods"],
+			["10.1126/sciadv.abq0135", "36223462", "fishing gear lost"],
+			["10.1002/14651858.CD001800.pub5", "42754260", "cardiac rehabilitation"],
+			["10.1007/s11904-017-0363-y", "28875422", "Public Order Outcomes"],
+			["10.1016/j.drugpo.2018.09.009", "30344005", "young adults"],
+			["10.1126/science.abh3629", "34882461", "tropical forest recovery"],
+			["10.1126/science.adp4671", "40048533", "butterfly declines"]
+		] as const;
+		for (const [doi, pmid, title] of records) {
+			const matches = updated.filter(source => source.doi === doi);
+			assert.ok(matches.length, doi);
+			for (const source of matches) {
+				assert.equal(source.pmid, pmid, doi);
+				assert.ok(source.title.toLowerCase().includes(title.toLowerCase()), doi);
+			}
+		}
+	});
+
 	it("separates six overlapping questions and keeps the original links and evidence questions aligned", () => {
 		const refocused = reviewedCatalog.filter((claim, index) => claim.title !== defaultClaims[index]?.title);
 		assert.equal(refocused.length, 6);

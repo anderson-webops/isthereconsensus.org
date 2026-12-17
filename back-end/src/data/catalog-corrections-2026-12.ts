@@ -10,6 +10,175 @@ export interface CatalogCorrection extends Partial<Pick<CompleteSeedClaim, Revie
 }
 
 export const catalogCorrections: Record<string, CatalogCorrection> = {
+	"health-and-medicine/how-big-is-the-myocarditis-risk-after-mrna-covid-19-vaccination": {
+		bottomLine: "Myocarditis is rare. Risk has been higher in teenage boys and young men, especially after the second dose in early programs. For the 2023–24 mRNA vaccines, the FDA estimated about 27 cases of myocarditis or pericarditis combined per million doses in males aged 12 to 24, in the first seven days. That figure includes both conditions and does not measure excess cases caused by vaccination.",
+		uncertaintySummary: "Rates vary with age, dose and vaccine formulation. Many patients feel better before heart scans return to normal. Researchers are still studying what those changes mean over time.",
+		sources: {
+			"https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/fda-approves-required-updated-warning-labeling-mrna-covid-19-vaccines-regarding-myocarditis-and": {
+				note: "FDA estimates for days 1 through 7 combine myocarditis and pericarditis. The follow-up scans discussed in the same notice concern people who received earlier formulations."
+			}
+		}
+	},
+	"health-and-medicine/does-fluoride-in-community-drinking-water-prevent-tooth-decay-and-is-it-safe": {
+		bottomLine: "Fluoridating water may prevent a small amount of tooth decay in children beyond the benefit of fluoride toothpaste. Modern studies leave the size of that extra benefit uncertain. The studies of tooth decay do not answer questions about safety at different exposure levels."
+	},
+	"nutrition-and-diet/can-dietary-supplements-legally-claim-to-treat-or-cure-diseases": {
+		bottomLine: "No. In the United States, a dietary supplement cannot claim to treat or cure a disease. Some labels may describe a link between a nutrient and a lower risk of disease under FDA rules. That is different from claiming that the product treats or prevents the disease.",
+		uncertaintySummary: "The exact wording matters. A claim about normal body function can imply treatment when read alongside the rest of the label."
+	},
+	"nutrition-and-diet/does-a-mediterranean-style-diet-reduce-cardiovascular-events-in-high-risk-adults": {
+		bottomLine: "Yes, for adults at high risk of heart disease. In the PREDIMED trial, people assigned a Mediterranean diet with olive oil or nuts had fewer major cardiovascular events than those advised to cut dietary fat. The study tested whole eating patterns.",
+		uncertaintySummary: "Some PREDIMED participants did not receive a randomly assigned diet. The 2018 reanalysis addressed the problem. The size of the benefit in lower-risk groups is less clear.",
+		sources: {
+			"https://pubmed.ncbi.nlm.nih.gov/29897866/": {
+				doi: "10.1056/NEJMoa1800389",
+				url: "https://pubmed.ncbi.nlm.nih.gov/29897866/",
+				pmid: "29897866",
+				note: "The authors republished the analysis in 2018 after finding that some participants had not been assigned at random. The revised analysis accounted for these departures from the trial plan."
+			}
+		}
+	},
+	"nutrition-and-diet/do-vitamin-d-supplements-prevent-fractures-or-falls-in-generally-healthy-adults": {
+		sources: {
+			"10.1016/S2213-8587(18)30265-1": {
+				note: "This review pooled trials with falls and fractures as separate outcomes. It found no meaningful reduction in either outcome from routine supplementation."
+			},
+			"10.1007/s11606-024-08933-1": {
+				title: "Vitamin D Supplementation and the Incidence of Fractures in the Elderly Healthy Population: A Meta-analysis of Randomized Controlled Trials",
+				note: "The review studied fractures in generally healthy older adults. It does not supply the estimate for falls."
+			}
+		}
+	},
+	"crime-and-justice/does-pretrial-detention-influence-later-case-and-life-outcomes": {
+		sources: {
+			"10.1080/07418825.2023.2193624": {
+				title: "The Pretrial Detention Penalty: A Systematic Review and Meta-Analysis of Pretrial Detention and Case Outcomes",
+				note: "The review examines case outcomes such as convictions and sentences. It does not establish later employment effects or citywide crime trends."
+			},
+			"10.1257/aer.20161503": {
+				isAnchor: true
+			}
+		}
+	},
+	"crime-and-justice/does-reducing-cash-bail-clearly-increase-crime": {
+		bottomLine: "Not consistently. Some studies find little change in crime after bail reform. Results vary with who is released, local supervision and changes in policing. A study of detained defendants alone cannot show what a change in bail rules does to crime across a city.",
+		sources: {
+			"10.1080/07418825.2023.2193624": {
+				title: "The Pretrial Detention Penalty: A Systematic Review and Meta-Analysis of Pretrial Detention and Case Outcomes",
+				note: "The review examines case outcomes such as convictions and sentences. It does not establish later employment effects or citywide crime trends.",
+				isAnchor: false,
+				stance: "context"
+			},
+			"10.1080/07418825.2023.2209145": {
+				isAnchor: true
+			}
+		}
+	},
+	"agriculture-and-food-systems/does-organic-farming-generally-trade-lower-yields-for-higher-on-farm-biodiversity": {
+		bottomLine: "Often. Organic farms tend to support more kinds of plants and animals per hectare. They also tend to produce less food per hectare. The size of each difference depends on the crop, the way it is grown and the surrounding landscape.",
+		sources: {
+			"10.1038/s44185-023-00034-2": {
+				title: "Farming practices to enhance biodiversity across biomes: a systematic review",
+				publisher: "npj Biodiversity",
+				pmid: "39242701",
+				note: "Across 331 studies, the benefits of farming practices differed among groups of plants and animals. The yield estimates come from separate reviews."
+			},
+			"10.1098/rspb.2014.1396": {
+				isAnchor: true
+			}
+		}
+	},
+	"historical-case-studies/did-the-1952-great-smog-demonstrate-that-severe-air-pollution-can-rapidly-kill": {
+		bottomLine: "Yes. In December 1952, still air trapped coal smoke over London. Deaths and breathing problems rose sharply. Deaths stayed above expected levels after the fog lifted.",
+		sources: {
+			"10.1289/ehp.110-a734": {
+				kind: "context",
+				stance: "context",
+				isAnchor: false,
+				pmid: "12501843",
+				note: "This anniversary editorial describes the event and the history of air pollution research."
+			},
+			"10.1289/ehp.01109s3389": {
+				isAnchor: true,
+				pmid: "11427388",
+				note: "The authors estimated about 12,000 excess deaths from December 1952 through February 1953. That period extends well beyond the days of visible fog."
+			}
+		}
+	},
+	"education-and-learning/do-universal-free-school-meals-increase-meal-participation": {
+		bottomLine: "Participation was generally higher in schools that offered free meals to everyone. The studies give a clearer picture of who ate school meals than of changes in attendance, grades or long-term health."
+	},
+	"vision-and-hearing/how-does-caption-speed-affect-video-comprehension": {
+		sources: {
+			"https://dcmp.org/learn/601-captioning-key---presentation-rate": {
+				isAnchor: false
+			},
+			"10.1179/146431509790559606": {
+				isAnchor: true,
+				kind: "landmark_study",
+				stance: "supports"
+			},
+			"10.1093/deafed/enn003": {
+				isAnchor: true,
+				kind: "landmark_study",
+				stance: "supports"
+			}
+		}
+	},
+	"vision-and-hearing/does-audio-description-help-blind-viewers-follow-video": {
+		bottomLine: "Yes, in a study of two science programs. Blind viewers learned and remembered more with audio description. The gain was larger when the original program had less narration. Other kinds of programs may differ.",
+		sources: {
+			"https://www.w3.org/WAI/media/av/description/": {
+				isAnchor: false
+			},
+			"10.1177/0145482x0109500402": {
+				isAnchor: true,
+				kind: "landmark_study",
+				stance: "supports"
+			}
+		}
+	},
+	"public-policy-and-safety/do-dedicated-bus-lanes-make-bus-trips-more-reliable": {
+		bottomLine: "They can. On rush-hour routes in Santiago, Chile, travel times varied less on routes with dedicated bus infrastructure. A separate study found less variation in how far buses ran behind schedule on some priority lanes. Faster trips alone would not show that service was more reliable.",
+		sources: {
+			"10.17226/29526": {
+				isAnchor: false
+			},
+			"10.1080/00036846.2019.1644441": {
+				isAnchor: true,
+				kind: "landmark_study",
+				stance: "supports"
+			},
+			"10.1016/j.trip.2025.101473": {
+				isAnchor: true,
+				kind: "landmark_study",
+				stance: "supports"
+			}
+		}
+	},
+	"public-policy-and-safety/can-traffic-lights-that-give-buses-priority-reduce-delays": {
+		bottomLine: "Yes. In the Portland, Oregon, area, some buses spent less time waiting at signals when they got priority. Results varied by route and intersection. Saving seconds at a light does not guarantee the same time saving for a passenger’s whole trip.",
+		sources: {
+			"https://www.transit.dot.gov/research-innovation/signal-priority": {
+				isAnchor: false
+			},
+			"10.1177/03611981251337467": {
+				isAnchor: true,
+				kind: "landmark_study",
+				stance: "supports"
+			}
+		}
+	},
+	"energy-and-infrastructure/can-a-gps-position-show-which-way-youre-facing": {
+		bottomLine: "No. A single GPS fix gives a position. A series of fixes can show which way you are moving, even if you are facing sideways. A compass or a receiver with two antennas can measure which way the device points.",
+		sources: {
+			"https://docs.novatel.com/OEM7/Content/PDFs/CPT7_Installation_Operation_Manual.pdf#page=120": {
+				url: "https://docs.novatel.com/OEM7/Content/SPAN_Operation/Azimuth_Sources_on_SPAN.htm",
+				title: "SPAN system definition of azimuth",
+				note: "The manual distinguishes track over ground from the direction of the line between two antennas."
+			}
+		}
+	},
 	"exercise-and-sports-science/is-there-a-narrow-post-workout-anabolic-window-for-protein": {
 		title: "Does eating protein before a workout affect how soon you need it afterward?",
 		bottomLine: "It can. If you ate a protein-rich meal shortly before training, there is less reason to rush another serving. If you trained after a long fast, eating sooner may be useful. Total daily protein and enough energy matter more than hitting an exact time.",
