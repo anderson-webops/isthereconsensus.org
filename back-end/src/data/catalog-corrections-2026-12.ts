@@ -10,6 +10,41 @@ export interface CatalogCorrection extends Partial<Pick<CompleteSeedClaim, Revie
 }
 
 export const catalogCorrections: Record<string, CatalogCorrection> = {
+	"health-and-medicine/do-masks-and-respirators-reduce-the-spread-of-respiratory-viruses": {
+		sources: {
+			"10.1371/journal.pone.0271517": {
+				note: "This review of randomized trials found no clear overall effect in the unadjusted analysis. The authors excluded an ineligible study from one analysis. The revised comparison across studies was exploratory, so apparent differences among groups need caution."
+			}
+		}
+	},
+	"nutrition-and-diet/does-protein-supplementation-improve-muscle-and-strength-gains-during-resistance-training": {
+		sources: {
+			"10.1136/bjsports-2017-097608": {
+				note: "Across 49 studies, extra protein modestly improved strength and lean mass during resistance training. The estimated plateau near 1.62 g/kg/day is an average, not an individual cutoff. One author disclosed an advisory role with a sports supplement company."
+			}
+		}
+	},
+	"public-policy-and-safety/does-secure-firearm-storage-reduce-youth-firearm-injury-and-suicide": {
+		sources: {
+			"10.1001/jamapediatrics.2019.1078": {
+				note: "This U.S. model estimated how youth deaths might change if more households locked their firearms. It did not test how well any particular program changes storage habits. Evidence on those programs is mixed."
+			}
+		}
+	},
+	"oceans-and-marine-science/is-an-abrupt-amoc-collapse-this-century-certain": {
+		sources: {
+			"10.1038/s41467-023-39810-w": {
+				note: "This analysis uses indirect measurements to estimate when a major shift could occur. A correction to the calculation moved its estimate by eight years. The result depends on the model and is not a deadline for collapse."
+			}
+		}
+	},
+	"substance-use-and-addiction/is-moderate-alcohol-consumption-proven-to-protect-heart-health": {
+		sources: {
+			"10.1001/jamanetworkopen.2022.3849": {
+				note: "People who drank modest amounts also tended to have other habits linked to better health. Accounting for those habits weakened the apparent heart benefit. The study’s genetic analysis also found evidence of risk across intake levels."
+			}
+		}
+	},
 	"health-and-medicine/do-medications-for-opioid-use-disorder-reduce-overdose-deaths": {
 		sources: {
 			"https://www.cdc.gov/mmwr/volumes/73/wr/mm7325a1.htm": {
@@ -1060,6 +1095,11 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 		}
 	},
 	"exercise-and-sports-science/is-there-a-narrow-post-workout-anabolic-window-for-protein": {
+		sources: {
+			"10.1136/bjsports-2017-097608": {
+				note: "The analysis concerns total protein intake during resistance training. It cannot establish a precise deadline for eating after a workout. One author disclosed an advisory role with a sports supplement company."
+			}
+		},
 		title: "Does eating protein before a workout affect how soon you need it afterward?",
 		bottomLine: "It can. If you ate a protein-rich meal shortly before training, there is less reason to rush another serving. If you trained after a long fast, eating sooner may be useful. Total daily protein and enough energy matter more than hitting an exact time.",
 		editorSummary: "The timing of the previous meal affects how useful an immediate post-workout meal may be."
@@ -1154,7 +1194,11 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 	"health-and-medicine/are-intensive-behavioral-interventions-effective-for-children-with-obesity-and-does-dose-matter": {
 		sources: {
 			"10.1001/jama.2024.6739": {
-				pmid: "38888913"
+				pmid: "38888913",
+				note: "The full review included 58 trials. The corrected six- to twelve-month BMI analysis included 28 trials and 4,494 participants. Programs with more contact time or physical activity sessions generally had larger effects."
+			},
+			"10.1001/jama.2023.8061": {
+				note: "In this primary care trial of 452 children, family-based treatment improved weight outcomes over two years compared with usual care. The journal corrected the conflict-of-interest disclosures."
 			}
 		}
 	},
@@ -1459,6 +1503,7 @@ export const catalogCorrections: Record<string, CatalogCorrection> = {
 				statusSources: [
 					"https://doi.org/10.1126/science.aax9931",
 					"https://pubmed.ncbi.nlm.nih.gov/33093114/",
+					"https://doi.org/10.1126/science.abf1915",
 					"https://doi.org/10.1126/science.aee6983",
 					"https://pubmed.ncbi.nlm.nih.gov/41570158/"
 				],

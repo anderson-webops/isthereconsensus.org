@@ -3,54 +3,73 @@ export const correctionNotices: Record<string, string[]> = {
 	"10.1177/0194599816671491": ["https://doi.org/10.1177/0194599817725542", "https://pubmed.ncbi.nlm.nih.gov/28786340/"],
 	"10.1103/4dyc-z8zf": ["https://journals.aps.org/prl/abstract/10.1103/4dyc-z8zf"],
 	"10.1001/jama.2017.3086": [
+		"https://doi.org/10.1001/jama.2017.5715",
 		"https://pubmed.ncbi.nlm.nih.gov/28586870/",
+		"https://doi.org/10.1001/jama.2017.16766",
 		"https://pubmed.ncbi.nlm.nih.gov/29183047/"
 	],
 	"10.1001/jama.2018.20578": [
+		"https://doi.org/10.1001/jama.2019.3941",
 		"https://pubmed.ncbi.nlm.nih.gov/31184719/"
 	],
 	"10.1001/jama.2019.20788": [
+		"https://doi.org/10.1001/jama.2020.3544",
 		"https://pubmed.ncbi.nlm.nih.gov/32154829/"
 	],
 	"10.1001/jama.2022.3337": [
+		"https://doi.org/10.1001/jama.2022.7526",
 		"https://pubmed.ncbi.nlm.nih.gov/35522266/"
 	],
 	"10.1001/jama.2023.19761": [
+		"https://doi.org/10.1001/jama.2024.11331",
 		"https://pubmed.ncbi.nlm.nih.gov/39356516/"
 	],
 	"10.1001/jama.2023.8061": [
+		"https://doi.org/10.1001/jama.2023.14577",
 		"https://pubmed.ncbi.nlm.nih.gov/37477939/"
 	],
 	"10.1001/jama.2024.6739": [
+		"https://doi.org/10.1001/jama.2025.1399",
 		"https://pubmed.ncbi.nlm.nih.gov/39976995/"
 	],
 	"10.1001/jamainternmed.2016.7674": [
+		"https://doi.org/10.1001/jamainternmed.2024.4586",
 		"https://pubmed.ncbi.nlm.nih.gov/39186295/"
 	],
 	"10.1001/jamainternmed.2026.2215": [
+		"https://doi.org/10.1001/jamainternmed.2026.6013",
 		"https://pubmed.ncbi.nlm.nih.gov/43071398/"
 	],
 	"10.1001/jamanetworkopen.2022.3849": [
+		"https://doi.org/10.1001/jamanetworkopen.2022.12024",
 		"https://pubmed.ncbi.nlm.nih.gov/35442460/"
 	],
 	"10.1001/jamapediatrics.2019.1078": [
+		"https://doi.org/10.1001/jamapediatrics.2019.2104",
 		"https://pubmed.ncbi.nlm.nih.gov/31260058/"
 	],
 	"10.1001/jamapediatrics.2020.0327": [
+		"https://doi.org/10.1001/jamapediatrics.2022.0738",
 		"https://pubmed.ncbi.nlm.nih.gov/35344004/"
 	],
 	"10.1001/jamapsychiatry.2016.3478": [
+		"https://doi.org/10.1001/jamapsychiatry.2016.4174",
 		"https://pubmed.ncbi.nlm.nih.gov/28114445/"
 	],
 	"10.1001/jamapsychiatry.2020.4364": [
+		"https://doi.org/10.1001/jamapsychiatry.2023.5122",
 		"https://pubmed.ncbi.nlm.nih.gov/38150233/"
 	],
 	"10.1001/jamapsychiatry.2021.0976": [
+		"https://doi.org/10.1001/jamapsychiatry.2021.1754",
 		"https://pubmed.ncbi.nlm.nih.gov/34190969/",
+		"https://doi.org/10.1001/jamapsychiatry.2022.0357",
 		"https://pubmed.ncbi.nlm.nih.gov/35293962/",
+		"https://doi.org/10.1001/jamapsychiatry.2023.2537",
 		"https://pubmed.ncbi.nlm.nih.gov/37466992/"
 	],
 	"10.1001/jamapsychiatry.2025.0183": [
+		"https://doi.org/10.1001/jamapsychiatry.2025.1960",
 		"https://pubmed.ncbi.nlm.nih.gov/40699558/"
 	],
 	"10.1002/ijc.22453": [
@@ -120,6 +139,7 @@ export const correctionNotices: Record<string, string[]> = {
 		"https://pubmed.ncbi.nlm.nih.gov/32502387/"
 	],
 	"10.1016/s2542-5196(17)30141-9": [
+		"https://doi.org/10.1016/S2542-5196(17)30157-2",
 		"https://pubmed.ncbi.nlm.nih.gov/29851648/"
 	],
 	"10.1038/nature11148": [
@@ -207,13 +227,17 @@ export const correctionNotices: Record<string, string[]> = {
 		"https://pubmed.ncbi.nlm.nih.gov/36649437/"
 	],
 	"10.1093/emph/eoab018": [
+		"https://doi.org/10.1093/emph/eoab025",
 		"https://pubmed.ncbi.nlm.nih.gov/34730125/"
 	],
 	"10.1093/eurjpc/zwad229": [
+		"https://doi.org/10.1093/eurjpc/zwad263",
 		"https://pubmed.ncbi.nlm.nih.gov/37595090/"
 	],
 	"10.1093/jisesa/iew117": [
+		"https://doi.org/10.1093/jisesa/iex016",
 		"https://pubmed.ncbi.nlm.nih.gov/28365768/",
+		"https://doi.org/10.1093/jisesa/iex013",
 		"https://pubmed.ncbi.nlm.nih.gov/28365772/"
 	],
 	"10.1093/sleep/26.2.117": [
@@ -223,6 +247,7 @@ export const correctionNotices: Record<string, string[]> = {
 		"https://pubmed.ncbi.nlm.nih.gov/21507989/"
 	],
 	"10.1097/adm.0000000000000633": [
+		"https://doi.org/10.1097/ADM.0000000000000683",
 		"https://pubmed.ncbi.nlm.nih.gov/32487948/"
 	],
 	"10.1111/j.1469-185x.2007.00027.x": [
@@ -236,6 +261,7 @@ export const correctionNotices: Record<string, string[]> = {
 		"https://pubmed.ncbi.nlm.nih.gov/18006583/"
 	],
 	"10.1126/science.aaq0216": [
+		"https://doi.org/10.1126/science.aaw9908",
 		"https://pubmed.ncbi.nlm.nih.gov/30792276/"
 	],
 	"10.1136/bjsports-2017-097608": [
@@ -286,9 +312,11 @@ export const correctionNotices: Record<string, string[]> = {
 		"https://pubmed.ncbi.nlm.nih.gov/33685457/"
 	],
 	"10.1192/bjp.2017.28": [
+		"https://doi.org/10.1192/bjp.2018.67",
 		"https://pubmed.ncbi.nlm.nih.gov/29609664/"
 	],
 	"10.1289/ehp.7688": [
+		"https://doi.org/10.1289/EHP5685",
 		"https://pubmed.ncbi.nlm.nih.gov/31526192/"
 	],
 	"10.1371/journal.pmed.0020124": [
@@ -305,15 +333,19 @@ export const correctionNotices: Record<string, string[]> = {
 		"https://pubmed.ncbi.nlm.nih.gov/40445874/"
 	],
 	"10.1503/cmaj.230274": [
+		"https://doi.org/10.1503/cmaj.240432",
 		"https://pubmed.ncbi.nlm.nih.gov/38621784/"
 	],
 	"10.1542/peds.2018-3112": [
+		"https://doi.org/10.1542/peds.2018-3609",
 		"https://pubmed.ncbi.nlm.nih.gov/30705141/"
 	],
 	"10.1542/peds.2019-2528": [
+		"https://doi.org/10.1542/peds.2019-3997",
 		"https://pubmed.ncbi.nlm.nih.gov/32111626/"
 	],
 	"10.2196/49255": [
+		"https://doi.org/10.2196/80134",
 		"https://pubmed.ncbi.nlm.nih.gov/40802970/"
 	],
 	"10.3102/0034654316687036": [
@@ -323,6 +355,7 @@ export const correctionNotices: Record<string, string[]> = {
 		"https://doi.org/10.3102/0034654317700823"
 	],
 	"10.3389/fgwh.2024.1487820": [
+		"https://doi.org/10.3389/fgwh.2024.1530251",
 		"https://pubmed.ncbi.nlm.nih.gov/39717796/"
 	],
 	"10.3389/phrs.2021.1604212": [
@@ -333,6 +366,7 @@ export const correctionNotices: Record<string, string[]> = {
 		"https://pubmed.ncbi.nlm.nih.gov/22944875/"
 	],
 	"10.7326/m22-2056": [
+		"https://doi.org/10.7326/L23-0246",
 		"https://pubmed.ncbi.nlm.nih.gov/37459618/"
 	]
 };
