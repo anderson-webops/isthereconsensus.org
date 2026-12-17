@@ -4,7 +4,7 @@ import { ClaimSource } from "../models/schemas/ClaimSource.js";
 import { Topic } from "../models/schemas/Topic.js";
 import { recordedDate } from "../utils/claimReviewStatus.js";
 import { recordSeedReaderAnnouncement } from "../utils/seedReaderAnnouncement.js";
-import { defaultClaims } from "./claims.js";
+import { reviewedCatalog as defaultClaims } from "./reviewedCatalog.js";
 
 type SeedClaimSource = (typeof defaultClaims)[number]["sources"][number];
 type SeedClaim = (typeof defaultClaims)[number];

@@ -1,12 +1,12 @@
 import process from "node:process";
-import { defaultClaims } from "../data/claims.js";
 import {
 	CONTENT_COVERAGE_TARGET,
 	summarizeContentCoverage
 } from "../data/contentCoverage.js";
+import { reviewedCatalog } from "../data/reviewedCatalog.js";
 import { defaultTopics } from "../data/topics.js";
 
-const report = summarizeContentCoverage(defaultClaims, defaultTopics);
+const report = summarizeContentCoverage(reviewedCatalog, defaultTopics);
 const wantsJson = process.argv.includes("--json");
 const requiresTarget = process.argv.includes("--require-target");
 

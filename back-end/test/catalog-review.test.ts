@@ -1,0 +1,130 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { catalogCorrections } from "../src/data/catalog-corrections-2026-12.js";
+import { updatedReferences } from "../src/data/catalog-links-2026-12.js";
+import { correctionNotices } from "../src/data/catalog-notices-2026-12.js";
+import { defaultClaims } from "../src/data/claims.js";
+import { reviewCatalogEntry, reviewedCatalog } from "../src/data/reviewedCatalog.js";
+import { ClaimSource } from "../src/models/schemas/ClaimSource.js";
+import { createCatalogReviewProposal } from "../src/utils/catalogReviewProposal.js";
+import { summarizeClaimSourceReadiness } from "../src/utils/publicClaimReadiness.js";
+
+const catalog = new Map(reviewedCatalog.map(claim => [`${claim.topicSlug}/${claim.slug}`, claim]));
+const changed = reviewedCatalog.filter((claim, index) => claim !== defaultClaims[index]);
+const updated = changed.flatMap(claim => claim.sources).filter(source => source.citationCheckedAt === "2026-12-17T02:19:00.000Z");
+
+describe("December catalog review", () => {
+	it("separates six overlapping questions and keeps the original links and evidence questions aligned", () => {
+		const refocused = reviewedCatalog.filter((claim, index) => claim.title !== defaultClaims[index]?.title);
+		assert.equal(refocused.length, 6);
+		assert.equal(new Set(reviewedCatalog.map(claim => claim.title)).size, 3001);
+		for (const claim of refocused) {
+			assert.equal(claim.evidenceSummaries[0]?.question, claim.title);
+			assert.equal(claim.evidenceSummaries[0]?.finding, claim.bottomLine);
+		}
+	});
+
+	it("generates only bounded source changes for a protected review", () => {
+		const identity = {
+			commit: "1".repeat(40),
+			tree: "2".repeat(40)
+		};
+		const proposal = createCatalogReviewProposal(identity);
+		assert.equal(proposal.publicationStatus, "not_published");
+		assert.equal(proposal.targets.length, changed.length);
+		assert.equal(proposal.contentSha256, createCatalogReviewProposal(identity).contentSha256);
+		for (const target of proposal.targets) {
+			assert.deepEqual(Object.keys(target.proposedFields), target.changedFields);
+			assert.ok(target.changedFields.every(field => !/status|date|reviewed|author|score/i.test(field)));
+			assert.ok(catalog.has(target.key));
+		}
+	});
+
+	it("removes failed destinations from both citations and integrity links", () => {
+		const failed = new Set([
+			...Object.keys(updatedReferences),
+			"https://www.cmog.org/article/does-glass-flow"
+		]);
+		assert.equal(failed.size, 23);
+		const affected = defaultClaims.filter(row => row.sources.some(source => failed.has(source.url ?? "")));
+		assert.equal(affected.length, 29);
+		for (const row of affected) {
+			const claim = catalog.get(`${row.topicSlug}/${row.slug}`)!;
+			for (const source of claim.sources) {
+				assert.ok(!failed.has(source.url ?? ""), claim.slug);
+				assert.ok(!source.statusSources?.some(link => failed.has(link)), claim.slug);
+			}
+		}
+	});
+
+	it("preserves every route, publication record, review date and historical source baseline", () => {
+		assert.equal(catalog.size, 3001);
+		for (const key of Object.keys(catalogCorrections)) assert.ok(catalog.has(key), key);
+		for (const [index, claim] of reviewedCatalog.entries()) {
+			const before = defaultClaims[index]!;
+			assert.equal(catalog.get(`${before.topicSlug}/${before.slug}`), claim);
+			assert.deepEqual(claim.changeLog, before.changeLog);
+			assert.equal(claim.searchCutoffAt, before.searchCutoffAt);
+			assert.equal(claim.lastRetractionCheckAt, before.lastRetractionCheckAt);
+			assert.equal(claim.status, before.status);
+			if (before === claim) continue;
+			const readiness = summarizeClaimSourceReadiness(claim.sources);
+			assert.ok(readiness.linkedSourceCount >= 2, claim.slug);
+			assert.ok(readiness.decisionWeightSourceCount >= 1, claim.slug);
+			assert.equal(new Set(claim.sources.map(source => source.doi ?? source.url)).size, claim.sources.length, claim.slug);
+			for (const summary of claim.evidenceSummaries) {
+				if (before.bottomLine !== claim.bottomLine) assert.notEqual(summary.finding, before.bottomLine);
+			}
+		}
+	});
+
+	it("validates replacement metadata, notice links and preserved legacy labels", async () => {
+		const corrected = updated.filter(source => source.citationStatus === "corrected");
+		assert.equal(corrected.length, 104);
+		assert.deepEqual(new Set(corrected.map(source => source.doi!.toLowerCase())), new Set(Object.keys(correctionNotices)));
+		for (const source of updated) {
+			await new ClaimSource({ ...source, claim: "123456789012345678901234" }).validate();
+			if (source.url?.startsWith("https://doi.org/")) assert.equal(source.url, `https://doi.org/${source.doi}`);
+			if (source.citationStatus !== "corrected") continue;
+			for (const url of correctionNotices[source.doi!.toLowerCase()]!) {
+				assert.equal(new URL(url).protocol, "https:");
+				assert.ok(source.statusSources?.includes(url));
+			}
+		}
+		const trial = corrected.find(source => source.doi === "10.1007/s10940-014-9236-3");
+		assert.ok(trial?.statusSources?.includes("Crossref"));
+		assert.ok(trial?.statusSources?.includes("https://doi.org/10.1007/s10940-019-09423-y"));
+	});
+
+	it("suspends reliance on the disputed insect estimate without erasing the notice or calling it a retraction", () => {
+		const claim = catalog.get("ecology-and-conservation/are-all-insect-populations-collapsing-at-the-same-rate-everywhere")!;
+		const disputed = claim.sources.find(source => source.doi === "10.1126/science.aax9931")!;
+		assert.equal(disputed.citationStatus, "expression_of_concern");
+		assert.equal(disputed.isAnchor, false);
+		assert.equal(disputed.stance, "context");
+		assert.equal(disputed.kind, "context");
+		assert.ok(disputed.statusSources?.includes("https://doi.org/10.1126/science.aee6983"));
+		assert.ok(claim.sources.some(source => source.isAnchor && source.pmid === "40048533"));
+		assert.doesNotMatch(claim.bottomLine, /freshwater/i);
+		assert.match(claim.uncertaintySummary, /expression of concern/);
+		const baseline = defaultClaims.find(item => item.slug === claim.slug)!;
+		assert.equal(baseline.sources[0]?.citationStatus, "current");
+		const divergent = structuredClone(baseline);
+		divergent.sources[0]!.citationStatus = "retracted";
+		assert.throws(() => reviewCatalogEntry(divergent), /reconciliation/);
+		divergent.sources[0]!.doi = "10.1000/different";
+		assert.throws(() => reviewCatalogEntry(divergent), /baseline differs/);
+	});
+
+	it("aligns the agreement field to the published band and retains the outcome qualifications", () => {
+		const expected = {
+			broad: "broad_qualified",
+			strong: "strong",
+			mixed: "divided",
+			unclear: "frontier"
+		};
+		for (const claim of changed) {
+			assert.equal(claim.agreementLevel, expected[claim.consensusBand], claim.slug);
+		}
+	});
+});
