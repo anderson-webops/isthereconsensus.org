@@ -80,6 +80,23 @@ describe("December catalog review", () => {
 		}
 	});
 
+	it("preserves provenance when adding a DOI to the same PubMed record", () => {
+		const url = "https://pubmed.ncbi.nlm.nih.gov/29897866/";
+		const baseline = defaultClaims.find(claim => claim.sources.some(source => source.url === url))!;
+		const original = baseline.sources.find(source => source.url === url)!;
+		const revised = reviewCatalogEntry(baseline).sources.find(source => source.url === url)!;
+		assert.equal(revised.doi, "10.1056/NEJMoa1800389");
+		assert.equal(revised.pmid, original.pmid);
+		const labels = ["Crossref", "PubMed", "Europe PMC"];
+		assert.deepEqual(revised.statusSources, [...labels, url]);
+		assert.deepEqual(original.statusSources, labels);
+
+		const divergent = structuredClone(baseline);
+		divergent.sources.find(source => source.url === url)!.pmid = "123456";
+		const replacement = reviewCatalogEntry(divergent).sources.find(source => source.url === url)!;
+		assert.deepEqual(replacement.statusSources, [url]);
+	});
+
 	it("pairs PubMed Central records with the verified PubMed and DOI identities", () => {
 		const records = [
 			["10.1289/EHP7932", "33730866", "PMC7969125"],

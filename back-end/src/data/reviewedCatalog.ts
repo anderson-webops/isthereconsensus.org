@@ -39,11 +39,17 @@ function updateReference(source: Source, replacement?: Partial<Source>) {
 
 function updateStudyIdentity(next: Source, source: Source, replacement?: Partial<Source>) {
 	if (!replacement?.doi || replacement.doi === source.doi) return;
-	if (source.doi || !source.url?.startsWith("https://consensus.app/papers/")) {
+	const pubMedUrl = source.pmid && source.pmid === next.pmid
+		? `https://pubmed.ncbi.nlm.nih.gov/${source.pmid}/`
+		: undefined;
+	const retainedUrl = pubMedUrl === source.url && pubMedUrl === next.url
+		? pubMedUrl
+		: undefined;
+	if (source.doi || (!retainedUrl && !source.url?.startsWith("https://consensus.app/papers/"))) {
 		replaceStudy(next, replacement);
 		return;
 	}
-	next.url = `https://doi.org/${replacement.doi}`;
+	next.url = retainedUrl ?? `https://doi.org/${replacement.doi}`;
 	next.statusSources = [
 		...new Set([
 			...(source.statusSources ?? []),
