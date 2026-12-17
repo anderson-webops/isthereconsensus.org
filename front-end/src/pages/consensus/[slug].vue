@@ -14,6 +14,7 @@ import { formatLandscapeSupportLabel } from "~/constants/evidenceLandscape";
 import { comparisonsForTopic } from "~/data/comparisons";
 import { guidesForTopic } from "~/data/reading-guides";
 import { getTopicGuide } from "~/data/topicGuides";
+import { sourceBasisLabel } from "~/utils/claim-presentation";
 import { formatCountLabel } from "~/utils/format-count";
 import { formatSlugTitle } from "~/utils/format-slug-title";
 import { serializeJsonLd } from "~/utils/json-ld";
@@ -202,7 +203,7 @@ function formatBandLabel(band?: ClaimSummary["consensusBand"]) {
 function claimSupportLabel(claim: ClaimSummary) {
 	return claim.evidenceLandscape?.supportLabel
 		? formatLandscapeSupportLabel(claim.evidenceLandscape.supportLabel)
-		: formatBandLabel(claim.consensusBand);
+		: sourceBasisLabel(claim) ?? formatBandLabel(claim.consensusBand);
 }
 </script>
 

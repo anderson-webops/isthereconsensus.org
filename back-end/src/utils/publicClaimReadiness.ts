@@ -5,6 +5,7 @@ export interface PublicClaimSourceReadinessCounts {
 	sourceCount: number;
 	linkedSourceCount: number;
 	decisionWeightSourceCount: number;
+	sourceBasis?: "technical" | "primary";
 }
 
 export interface PublicClaimReadiness {
@@ -59,6 +60,18 @@ export function sourceHasPublicLink(source: Pick<IClaimSource, "doi" | "pmcid" |
 export function sourceIsUsableForPublicReadiness(source: ReadinessSource): boolean {
 	return source.citationStatus !== "retracted"
 		&& source.evidenceProfile?.publicationIntegrity?.retracted !== true;
+}
+
+export function publicSourceBasis(sources: ReadinessSource[]): PublicClaimSourceReadinessCounts["sourceBasis"] {
+	if (!sources.length) return undefined;
+	if (sources.every(source => source.kind === "technical_reference")) return "technical";
+	const evidence = sources.filter(source => source.kind !== "context");
+	if (evidence.length && evidence.every(source =>
+		source.kind === "landmark_study" && sourceIsUsableForPublicReadiness(source) && source.citationStatus !== "expression_of_concern"
+	)) {
+		return "primary";
+	}
+	return undefined;
 }
 
 export function summarizeClaimSourceReadiness(sources: ReadinessSource[]): PublicClaimSourceReadinessCounts {

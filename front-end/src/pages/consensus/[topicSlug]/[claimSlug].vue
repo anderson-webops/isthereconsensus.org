@@ -25,7 +25,8 @@ import {
 	selectDistinctUncertaintyLimits,
 	selectReviewScopeGroups,
 	selectVisibleEvidenceSummaries,
-	shortAnswerLabel
+	shortAnswerLabel,
+	sourceBasisLabel
 } from "~/utils/claim-presentation";
 import { claimReviewStatus, formatReviewDate } from "~/utils/claim-review-status";
 import { doiResolverUrl, pubMedCentralUrl, pubMedUrl, safeExternalHttpUrl } from "~/utils/external-links";
@@ -969,7 +970,7 @@ function formatDate(value?: string, fallback = "Not available yet") {
 								<span
 									class="eyebrow verdict-dot"
 									:data-verdict-tone="verdictTone({ consensusBand: relatedClaim.consensusBand })"
-								>{{ formatBandLabel(relatedClaim.consensusBand) }}</span>
+								>{{ sourceBasisLabel(relatedClaim) ?? formatBandLabel(relatedClaim.consensusBand) }}</span>
 								<h3>{{ relatedClaim.title }}</h3>
 								<p>{{ relatedClaim.bottomLine }}</p>
 							</div>

@@ -1588,6 +1588,7 @@ async function main() {
 							bottomLine: claim.bottomLine,
 							evidenceLandscape: toPublicEvidenceLandscape(claim),
 							sourceCount: sourceCounts.sourceCount,
+							sourceBasis: sourceCounts.sourceBasis,
 							searchCutoffAt: claim.searchCutoffAt,
 							lastReviewedAt: claim.lastReviewedAt,
 							publishedAt: claim.publishedAt,
@@ -1642,7 +1643,7 @@ async function main() {
 					...toPublicTopic(topic),
 					claimCount: publicReadyClaims.length,
 					featuredClaims: publicReadyClaims.slice(0, 5).map(claim => toPublicClaim(claim, {
-						sourceCount: publicClaimSourceCountsFor(sourceCountMap, claim._id).sourceCount,
+						...publicClaimSourceCountsFor(sourceCountMap, claim._id),
 						topic
 					}))
 				}
@@ -1666,7 +1667,7 @@ async function main() {
 			const publicReadyClaims = claims.filter(claim => publicClaimIsReady(claim, sourceCountMap));
 
 			const serializedClaims = publicReadyClaims.map(claim => toPublicClaim(claim, {
-				sourceCount: publicClaimSourceCountsFor(sourceCountMap, claim._id).sourceCount,
+				...publicClaimSourceCountsFor(sourceCountMap, claim._id),
 				topic: topic.toObject()
 			}));
 
@@ -1752,6 +1753,7 @@ async function main() {
 				reviewMode: claim.reviewMode,
 				bottomLine: claim.bottomLine,
 				sourceCount: publicClaimSourceCountsFor(sourceCountMap, claim._id).sourceCount,
+				sourceBasis: publicClaimSourceCountsFor(sourceCountMap, claim._id).sourceBasis,
 				searchCutoffAt: claim.searchCutoffAt,
 				lastReviewedAt: claim.lastReviewedAt,
 				publishedAt: claim.publishedAt,
@@ -1837,7 +1839,7 @@ async function main() {
 				.filter((relatedClaim): relatedClaim is NonNullable<typeof relatedClaim> => Boolean(relatedClaim))
 				.slice(0, 4)
 				.map(relatedClaim => toPublicClaimSummary(relatedClaim, {
-					sourceCount: publicClaimSourceCountsFor(relatedSourceCountMap, relatedClaim._id).sourceCount,
+					...publicClaimSourceCountsFor(relatedSourceCountMap, relatedClaim._id),
 					topic: topic.toObject()
 				}));
 			const citationBundle = buildClaimCitationBundle({

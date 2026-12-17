@@ -87,17 +87,26 @@ function comparableText(value?: string) {
 
 interface EvidenceBasis {
 	consensusBand?: Claim["consensusBand"];
+	sourceBasis?: Claim["sourceBasis"];
 	sources?: { kind: string; citationStatus?: string }[];
 }
 
+export function sourceBasisLabel(claim: EvidenceBasis) {
+	if (hasTechnicalBasis(claim)) return "Technical references";
+	if (hasPrimaryStudyBasis(claim)) return "Primary research";
+	return undefined;
+}
+
 export function hasTechnicalBasis(claim?: EvidenceBasis | null) {
-	return claim?.consensusBand === "broad" && Boolean(claim.sources?.length)
-		&& claim.sources!.every(source => source.kind === "technical_reference");
+	if (claim?.consensusBand !== "broad") return false;
+	if (!claim.sources) return claim.sourceBasis === "technical";
+	return claim.sources.length > 0 && claim.sources.every(source => source.kind === "technical_reference");
 }
 
 export function hasPrimaryStudyBasis(claim?: EvidenceBasis | null) {
 	if (claim?.consensusBand !== "broad" && claim?.consensusBand !== "strong") return false;
-	const evidence = (claim.sources ?? []).filter(source => source.kind !== "context");
+	if (!claim.sources) return claim.sourceBasis === "primary";
+	const evidence = claim.sources.filter(source => source.kind !== "context");
 	return evidence.length > 0 && evidence.every(source => source.kind === "landmark_study"
 		&& source.citationStatus !== "retracted" && source.citationStatus !== "expression_of_concern");
 }

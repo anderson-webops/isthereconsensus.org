@@ -4,6 +4,7 @@ import type { IExpertApplication } from "../models/schemas/ExpertApplication.js"
 import type { IQuestion } from "../models/schemas/Question.js";
 import type { ITopic } from "../models/schemas/Topic.js";
 import type { ITopicSentimentVote } from "../models/schemas/TopicSentimentVote.js";
+import type { PublicClaimSourceReadinessCounts } from "./publicClaimReadiness.js";
 import { claimReviewStatus } from "./claimReviewStatus.js";
 import { toPublicEvidenceLandscape } from "./evidenceLandscape.js";
 import { individualResearchFields, isRevisionCommentary, researchPreparation } from "./researchIntegrity.js";
@@ -292,6 +293,7 @@ export function toPublicClaimSummary(
 	value: Partial<IClaim>,
 	options: {
 		sourceCount?: number;
+		sourceBasis?: PublicClaimSourceReadinessCounts["sourceBasis"];
 		topic?: ITopic | UnknownRecord | null;
 	} = {}
 ) {
@@ -315,7 +317,8 @@ export function toPublicClaimSummary(
 		publishedAt: value.publishedAt,
 		createdAt: value.createdAt,
 		updatedAt: value.updatedAt,
-		sourceCount: options.sourceCount
+		sourceCount: options.sourceCount,
+		sourceBasis: options.sourceBasis
 	};
 }
 
@@ -323,6 +326,7 @@ export function toPublicClaim(
 	value: Partial<IClaim>,
 	options: {
 		sourceCount?: number;
+		sourceBasis?: PublicClaimSourceReadinessCounts["sourceBasis"];
 		sources?: PublicClaimSourceInput[];
 		topic?: ITopic | UnknownRecord | null;
 	} = {}
@@ -339,6 +343,7 @@ export function toPublicClaim(
 		status: value.status,
 		reviewDateBasis: value.reviewDateBasis ?? "unspecified",
 		reviewStatus: claimReviewStatus(value, options.sources),
+		sourceBasis: options.sourceBasis,
 		consensusBand: value.consensusBand,
 		agreementLevel: value.agreementLevel,
 		evidenceCertainty: value.evidenceCertainty,

@@ -11,6 +11,7 @@ import { useApi } from "~/composables/useApi";
 import { appName, siteUrl, socialImageUrl } from "~/constants";
 import { getTopicGuide, topicGuides } from "~/data/topicGuides";
 import { interleaveClaimsByTopic, loadCompleteClaimDirectory } from "~/utils/claim-directory";
+import { sourceBasisLabel } from "~/utils/claim-presentation";
 import { searchComparisons } from "~/utils/comparison-search";
 import { formatCountLabel } from "~/utils/format-count";
 import { formatSlugTitle } from "~/utils/format-slug-title";
@@ -466,7 +467,7 @@ watch([query, claimBand], () => {
 							<h3>{{ claim.title }}</h3>
 							<p class="claim-card__meta">
 								<span v-if="claim.topic">{{ claim.topic.title }}</span>
-								<span class="claim-card__status">{{ formatClaimBand(claim.consensusBand) }}</span>
+								<span class="claim-card__status">{{ sourceBasisLabel(claim) ?? formatClaimBand(claim.consensusBand) }}</span>
 							</p>
 						</div>
 						<span class="i-carbon-arrow-right card-arrow" aria-hidden="true" />

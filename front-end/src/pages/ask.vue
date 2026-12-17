@@ -23,6 +23,7 @@ import { useAuth } from "~/composables/useAuth";
 import { useStaticPageMeta } from "~/composables/useStaticPageMeta";
 import { formatLandscapeCertaintyLabel, formatLandscapeSupportLabel } from "~/constants/evidenceLandscape";
 import { analyzeAskQuery, defaultAskKind, matchExplainers, matchStrengthLabel } from "~/utils/ask-flow";
+import { sourceBasisLabel } from "~/utils/claim-presentation";
 import { searchComparisons } from "~/utils/comparison-search";
 import { createLatestRequest, settledSearchWatchOptions } from "~/utils/latest-request";
 
@@ -143,7 +144,7 @@ function formatBandLabel(band?: ClaimSummary["consensusBand"]) {
 function claimSupportLabel(claim: ClaimSummary) {
 	return claim.evidenceLandscape?.supportLabel
 		? formatLandscapeSupportLabel(claim.evidenceLandscape.supportLabel)
-		: formatBandLabel(claim.consensusBand);
+		: sourceBasisLabel(claim) ?? formatBandLabel(claim.consensusBand);
 }
 
 function claimCertaintyLabel(claim: ClaimSummary) {

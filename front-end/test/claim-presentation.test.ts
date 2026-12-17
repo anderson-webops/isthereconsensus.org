@@ -9,11 +9,28 @@ import {
 	relatedClinicalQuestion,
 	selectDistinctUncertaintyLimits,
 	selectReviewScopeGroups,
-	selectVisibleEvidenceSummaries
+	selectVisibleEvidenceSummaries,
+	sourceBasisLabel
 } from "../src/utils/claim-presentation.js";
 
 const title = "Are atoms physically real?";
 const bottomLine = "Yes. Their physical effects can be measured.";
+
+describe("directory and search evidence labels", () => {
+	it("uses the summary basis without masking a dispute or overriding full citations", () => {
+		assert.equal(sourceBasisLabel({ consensusBand: "broad", sourceBasis: "technical" }), "Technical references");
+		assert.equal(sourceBasisLabel({ consensusBand: "strong", sourceBasis: "primary" }), "Primary research");
+		assert.equal(sourceBasisLabel({ consensusBand: "mixed", sourceBasis: "technical" }), undefined);
+		assert.equal(sourceBasisLabel({ consensusBand: "broad" }), undefined);
+		assert.equal(sourceBasisLabel({
+			consensusBand: "broad",
+			sourceBasis: "primary",
+			sources: [
+				{ kind: "guideline" }
+			]
+		}), undefined);
+	});
+});
 
 describe("recorded review scope", () => {
 	it("keeps included and excluded evidence separate and ordered", () => {

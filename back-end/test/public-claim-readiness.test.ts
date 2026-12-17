@@ -3,9 +3,29 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
 	getPublicClaimReadiness,
+	publicSourceBasis,
 	sourceHasPublicLink,
 	summarizeClaimSourceReadiness
 } from "../src/utils/publicClaimReadiness.js";
+
+describe("public source labels", () => {
+	it("distinguishes technical references and primary studies without endorsing challenged evidence", () => {
+		const technical = { kind: "technical_reference" } as const;
+		const primary = { kind: "landmark_study" } as const;
+		const background = { kind: "context" } as const;
+		assert.equal(publicSourceBasis([]), undefined);
+		assert.equal(publicSourceBasis([background]), undefined);
+		assert.equal(publicSourceBasis([technical, technical]), "technical");
+		assert.equal(publicSourceBasis([primary, background]), "primary");
+		assert.equal(publicSourceBasis([primary, technical]), undefined);
+		assert.equal(publicSourceBasis([
+			{ ...primary, citationStatus: "expression_of_concern" }
+		]), undefined);
+		assert.equal(publicSourceBasis([
+			{ ...primary, citationStatus: "retracted" }
+		]), undefined);
+	});
+});
 
 const readyClaim: Partial<IClaim> = {
 	status: "published",

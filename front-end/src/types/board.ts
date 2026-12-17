@@ -272,6 +272,7 @@ export interface AtlasCollectionMembership {
 
 export interface ClaimSummary {
 	_id: string;
+	sourceBasis?: "technical" | "primary";
 	title: string;
 	slug: string;
 	status?: ClaimStatus;

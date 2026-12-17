@@ -11,6 +11,7 @@ import { appDescription, appName, socialImageUrl } from "~/constants";
 import { formatLandscapeSupportLabel } from "~/constants/evidenceLandscape";
 import { getTopicGuide } from "~/data/topicGuides";
 import { analyzeAskQuery, matchExplainers } from "~/utils/ask-flow";
+import { sourceBasisLabel } from "~/utils/claim-presentation";
 import { searchComparisons } from "~/utils/comparison-search";
 import { formatCountLabel } from "~/utils/format-count";
 import { serializeJsonLd } from "~/utils/json-ld";
@@ -285,7 +286,7 @@ function formatBandLabel(band?: ClaimSummary["consensusBand"]) {
 function claimSupportLabel(claim: ClaimSummary) {
 	return claim.evidenceLandscape?.supportLabel
 		? formatLandscapeSupportLabel(claim.evidenceLandscape.supportLabel)
-		: formatBandLabel(claim.consensusBand);
+		: sourceBasisLabel(claim) ?? formatBandLabel(claim.consensusBand);
 }
 
 function claimCardSummary(claim: ClaimSummary) {

@@ -5,6 +5,7 @@ import { ClaimSource } from "../models/schemas/ClaimSource.js";
 import {
 	emptyPublicClaimSourceReadinessCounts,
 	getPublicClaimReadiness,
+	publicSourceBasis,
 	summarizeClaimSourceReadiness
 } from "./publicClaimReadiness.js";
 
@@ -22,8 +23,12 @@ export async function loadClaimSourceReadinessCountMap(claimIds: Types.ObjectId[
 		]);
 	}
 	const sourceCountMap = new Map<string, PublicClaimSourceReadinessCounts>();
-	for (const [claimId, claimSources] of sourcesByClaim)
-		sourceCountMap.set(claimId, summarizeClaimSourceReadiness(claimSources));
+	for (const [claimId, claimSources] of sourcesByClaim) {
+		sourceCountMap.set(claimId, {
+			...summarizeClaimSourceReadiness(claimSources),
+			sourceBasis: publicSourceBasis(claimSources)
+		});
+	}
 	return sourceCountMap;
 }
 
