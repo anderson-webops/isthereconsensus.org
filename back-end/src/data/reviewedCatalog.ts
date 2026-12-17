@@ -62,6 +62,13 @@ function reviewSource(source: Source, replacement?: Partial<Source>): Source {
 		throw new Error(`Existing integrity status needs reconciliation: ${source.title}`);
 	}
 
+	if (!notices && replacement && Object.keys(replacement).every(key => ["kind", "stance", "isAnchor"].includes(key))) {
+		return {
+			...source,
+			...replacement
+		};
+	}
+
 	const next = {
 		...source,
 		...replacement,

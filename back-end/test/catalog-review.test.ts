@@ -179,6 +179,15 @@ describe("December catalog review", () => {
 		assert.throws(() => reviewCatalogEntry(divergent), /baseline differs/);
 	});
 
+	it("keeps study integrity dates when only the role changes and separates guides from experiments", () => {
+		const index = reviewedCatalog.findIndex(claim => claim.title === "Can tactile maps help blind people learn an unfamiliar layout?");
+		const sources = reviewedCatalog[index]!.sources;
+		assert.equal(sources[0]?.isAnchor, false);
+		assert.deepEqual(sources.slice(1).map(source => source.kind), ["landmark_study", "landmark_study"]);
+		assert.ok(sources.slice(1).every(source => source.isAnchor && source.stance === "supports"));
+		assert.deepEqual(sources.map(source => source.citationCheckedAt), defaultClaims[index]!.sources.map(source => source.citationCheckedAt));
+	});
+
 	it("aligns the agreement field to the published band and retains the outcome qualifications", () => {
 		const expected = {
 			broad: "broad_qualified",

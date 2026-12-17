@@ -10,6 +10,462 @@ export interface CatalogCorrection extends Partial<Pick<CompleteSeedClaim, Revie
 }
 
 export const catalogCorrections: Record<string, CatalogCorrection> = {
+	"neuroscience-and-psychology/do-learning-styles-improve-educational-outcomes": {
+		sources: {
+			"10.1111/j.1539-6053.2009.01038.x": {
+				isAnchor: false
+			},
+			"10.3389/fpsyg.2020.00164": {
+				isAnchor: true
+			}
+		}
+	},
+	"nutrition-and-diet/do-dietary-supplements-usually-improve-health-in-healthy-adults": {
+		sources: {
+			"https://ods.od.nih.gov/factsheets/WYNTK-Consumer/": {
+				isAnchor: false
+			},
+			"10.1001/jama.2021.15650": {
+				isAnchor: true
+			}
+		}
+	},
+	"genetics-and-biotechnology/are-commercial-gmo-foods-unsafe-to-eat": {
+		sources: {
+			"https://www.who.int/news-room/questions-and-answers/item/food-genetically-modified": {
+				isAnchor: false
+			},
+			"10.17226/23395": {
+				kind: "consensus_statement"
+			},
+			"https://www.efsa.europa.eu/en/topics/genetically-modified-organisms": {
+				isAnchor: false
+			}
+		}
+	},
+	"consensus-foundations/how-does-scientific-consensus-form": {
+		sources: {
+			"https://plato.stanford.edu/entries/scientific-progress/": {
+				isAnchor: false
+			},
+			"10.17226/25303": {
+				kind: "consensus_statement"
+			},
+			"10.1016/j.jclinepi.2013.12.002": {
+				isAnchor: true
+			}
+		}
+	},
+	"bias-incentives/does-preregistration-guarantee-a-study-is-trustworthy": {
+		sources: {
+			"10.1038/s41562-022-01497-2": {
+				isAnchor: false
+			},
+			"10.1177/25152459231187988": {
+				isAnchor: true
+			},
+			"10.1007/s10869-020-09695-3": {
+				isAnchor: true
+			}
+		}
+	},
+	"neuroscience-and-psychology/does-bright-light-therapy-help-seasonal-affective-disorder": {
+		bottomLine: "Yes. Bright white light can help many people with seasonal depression, especially in winter. Timing, brightness and regular use matter. Eye conditions and the risk of mania in bipolar disorder make safety screening important. Light therapy does not replace diagnosis or other needed care.",
+		sources: {
+			"https://www.psychiatry.org/patients-families/seasonal-affective-disorder": {
+				isAnchor: false
+			},
+			"https://pubmed.ncbi.nlm.nih.gov/31574513/": {
+				isAnchor: true
+			}
+		},
+		add: [
+			{
+				order: 5,
+				isAnchor: false,
+				appraisal: "not_appraised",
+				stance: "supports",
+				kind: "guideline",
+				publisher: "Mayo Clinic",
+				title: "Seasonal affective disorder treatment: Choosing a light box",
+				url: "https://www.mayoclinic.org/diseases-conditions/seasonal-affective-disorder/in-depth/seasonal-affective-disorder-treatment/art-20048298",
+				note: "The guidance covers timing and brightness, eye conditions and precautions for people with bipolar disorder."
+			}
+		]
+	},
+	"genetics-and-biotechnology/does-tumor-genomic-sequencing-guarantee-an-effective-matched-cancer-therapy": {
+		sources: {
+			"https://www.cancer.gov/about-cancer/treatment/types/biomarker-testing-cancer-treatment": {
+				stance: "supports"
+			},
+			"10.1016/j.clon.2025.103943": {
+				isAnchor: true,
+				stance: "supports"
+			},
+			"10.1093/annonc/mdy263": {
+				isAnchor: false
+			}
+		}
+	},
+	"genetics-and-biotechnology/can-blood-based-tumor-dna-testing-replace-tissue-biopsy-for-most-cancers": {
+		sources: {
+			"https://www.iaslc.org/iaslc-news/press-release/iaslc-issues-consensus-updated-report-liquid-biopsies": {
+				isAnchor: false
+			},
+			"10.1016/j.jtho.2021.06.017": {
+				kind: "consensus_statement",
+				stance: "supports"
+			},
+			"10.1200/JCO.2017.76.8671": {
+				isAnchor: true,
+				stance: "supports"
+			}
+		}
+	},
+	"education-and-learning/do-smaller-classes-substantially-improve-student-achievement": {
+		sources: {
+			"https://educationendowmentfoundation.org.uk/education-evidence/teaching-learning-toolkit/reducing-class-size": {
+				stance: "supports"
+			},
+			"10.4073/csr.2018.10": {
+				isAnchor: true,
+				stance: "supports"
+			}
+		}
+	},
+	"bias-incentives/do-retraction-counts-reveal-how-much-research-misconduct-exists": {
+		bottomLine: "No. Studies of retractions count papers that journals withdrew. They miss misconduct that went undetected or did not lead to a retraction. Some papers are withdrawn for honest mistakes. Better detection can also raise the count.",
+		sources: {
+			"10.1073/pnas.1212247109": {
+				pmid: "23027971",
+				note: "The researchers examined biomedical and life-science papers indexed as retracted in PubMed on May 3, 2012. Their findings describe those papers, not the share of all published research affected by misconduct."
+			},
+			"10.1136/jme.2010.040964": {
+				pmid: "21486985",
+				kind: "landmark_study",
+				note: "This analysis examined retractions in MEDLINE from 1988 through 2008, including cases of error and unreported reasons. The sample excludes papers that were never retracted."
+			}
+		}
+	},
+	"sleep-and-circadian-health/does-delaying-morning-caffeine-prevent-an-afternoon-crash": {
+		bottomLine: "The evidence reviewed here does not show that waiting 90 to 120 minutes after waking prevents an afternoon crash. The studies did not directly compare the same dose at both times. They cannot tell us that having caffeine right away is better, either.",
+		sources: {
+			"10.1080/15502783.2024.2323919": {
+				isAnchor: false
+			}
+		}
+	},
+	"health-and-medicine/can-you-add-earplug-and-earmuff-ratings-for-double-hearing-protection": {
+		sources: {
+			"https://stacks.cdc.gov/view/cdc/226371/cdc_226371_DS1.pdf": {
+				isAnchor: false
+			}
+		}
+	},
+	"agriculture-and-food-systems/does-reheating-make-improperly-stored-food-safe": {
+		sources: {
+			"10.3390/foods12040833": {
+				isAnchor: false
+			}
+		}
+	},
+	"digital-security-and-privacy/does-private-or-incognito-browsing-make-you-anonymous": {
+		sources: {
+			"https://support.google.com/chrome/answer/95464?hl=en": {
+				kind: "technical_reference"
+			},
+			"https://support.mozilla.org/en-US/kb/private-browsing-use-firefox-without-history": {
+				kind: "technical_reference",
+				isAnchor: true,
+				stance: "supports"
+			}
+		}
+	},
+	"digital-security-and-privacy/does-https-or-a-padlock-mean-a-website-is-trustworthy": {
+		sources: {
+			"https://blog.chromium.org/2023/05/an-update-on-lock-icon.html": {
+				isAnchor: false
+			},
+			"https://www.rfc-editor.org/rfc/rfc8446.html": {
+				isAnchor: true
+			},
+			"https://consumer.ftc.gov/articles/are-public-wi-fi-networks-safe-what-you-need-know": {
+				isAnchor: true
+			}
+		}
+	},
+	"human-origins-and-paleontology/did-upright-walking-evolve-before-large-human-brains": {
+		sources: {
+			"https://humanorigins.si.edu/human-characteristics/walking-upright": {
+				isAnchor: false
+			},
+			"10.1126/sciadv.aaz4729": {
+				isAnchor: true
+			}
+		}
+	},
+	"human-origins-and-paleontology/can-radiocarbon-dating-date-million-year-old-fossils": {
+		sources: {
+			"https://humanorigins.si.edu/evidence/dating": {
+				isAnchor: false
+			},
+			"10.1017/RDC.2020.41": {
+				isAnchor: true
+			}
+		}
+	},
+	"astronomy-and-space/does-being-in-the-habitable-zone-guarantee-a-habitable-planet": {
+		sources: {
+			"https://science.nasa.gov/blogs/webb/2024/06/05/reconnaissance-of-potentially-habitable-worlds-with-nasas-webb/": {
+				isAnchor: false
+			},
+			"10.1088/2041-8205/787/2/L29": {
+				isAnchor: true
+			}
+		}
+	},
+	"astronomy-and-space/does-dark-energy-mean-scientists-have-identified-the-cause-of-cosmic-acceleration": {
+		sources: {
+			"https://science.nasa.gov/astrophysics/programs/physics-of-the-cosmos/expand-our-knowledge-of-dark-energy/": {
+				kind: "technical_reference"
+			}
+		}
+	},
+	"climate-and-environment/can-an-indoor-co2-monitor-tell-you-how-well-a-room-is-ventilated": {
+		sources: {
+			"10.1111/ina.13059": {
+				isAnchor: false
+			},
+			"10.1038/s41370-024-00694-7": {
+				isAnchor: true
+			}
+		}
+	},
+	"reproductive-and-sexual-health/does-bed-rest-prevent-preterm-birth": {
+		sources: {
+			"10.1002/14651858.cd003581.pub3": {
+				stance: "supports"
+			},
+			"10.1016/j.ajog.2020.04.031": {
+				isAnchor: true,
+				stance: "supports"
+			}
+		}
+	},
+	"work-and-organizations/does-job-autonomy-improve-employee-wellbeing": {
+		sources: {
+			"10.1080/1359432x.2021.1972973": {
+				kind: "landmark_study"
+			},
+			"10.1037/0021-9010.92.5.1332": {
+				isAnchor: true,
+				stance: "supports"
+			},
+			"10.1111/joop.70087": {
+				kind: "landmark_study"
+			}
+		}
+	},
+	"work-and-organizations/does-workplace-diversity-training-reduce-discrimination": {
+		sources: {
+			"10.1073/pnas.1816076116": {
+				kind: "landmark_study",
+				stance: "supports",
+				isAnchor: true
+			},
+			"10.1080/01419870.2025.2478268": {
+				kind: "landmark_study"
+			}
+		}
+	},
+	"neuroscience-and-psychology/can-an-apology-help-repair-trust": {
+		sources: {
+			"10.5334/irsp.479": {
+				kind: "landmark_study",
+				stance: "supports",
+				isAnchor: true
+			},
+			"10.3389/fpsyg.2019.00758": {
+				kind: "landmark_study"
+			}
+		}
+	},
+	"language-and-communication/how-does-age-affect-learning-a-second-language": {
+		sources: {
+			"10.1016/j.cognition.2018.04.007": {
+				stance: "supports"
+			},
+			"10.18823/asiatefl.2021.18.2.5.451": {
+				isAnchor: true,
+				stance: "supports"
+			}
+		}
+	},
+	"language-and-communication/how-do-dual-language-school-programs-affect-achievement": {
+		sources: {
+			"10.1177/01614681241244934": {
+				isAnchor: false
+			},
+			"10.3102/0002831216634463": {
+				isAnchor: true
+			}
+		}
+	},
+	"arts-and-creativity/can-adults-learn-absolute-pitch": {
+		sources: {
+			"10.3758/s13423-024-02620-2": {
+				kind: "landmark_study"
+			},
+			"10.1371/journal.pone.0223047": {
+				isAnchor: true
+			}
+		}
+	},
+	"arts-and-creativity/do-art-museum-visits-improve-critical-thinking": {
+		sources: {
+			"10.1080/19345747.2015.1086915": {
+				isAnchor: false
+			},
+			"10.3102/0013189x13512675": {
+				isAnchor: true
+			}
+		}
+	},
+	"education-and-learning/does-school-chess-instruction-improve-academic-achievement": {
+		sources: {
+			"10.1007/s10648-022-09670-9": {
+				isAnchor: false
+			},
+			"10.1016/j.jdeveco.2020.102615": {
+				isAnchor: true
+			}
+		}
+	},
+	"weather-and-forecasting/do-flood-warnings-reduce-property-damage": {
+		sources: {
+			"10.1175/bams-d-20-0262.1": {
+				kind: "landmark_study",
+				stance: "supports",
+				isAnchor: true
+			}
+		}
+	},
+	"digestive-health/do-late-evening-meals-make-nighttime-reflux-worse": {
+		sources: {
+			"10.1111/j.1572-0241.2007.01348.x": {
+				kind: "landmark_study",
+				stance: "supports",
+				isAnchor: true
+			},
+			"10.14309/ajg.0000000000001538": {
+				isAnchor: true
+			}
+		}
+	},
+	"digestive-health/does-gut-directed-hypnotherapy-improve-irritable-bowel-syndrome-symptoms": {
+		bottomLine: "It may help some adults with IBS, especially with pain. Results for symptoms overall are less clear. Studies used different programs and comparison groups, so they cannot tell us which approach works best for everyone.",
+		sources: {
+			"10.1111/nmo.70037": {
+				isAnchor: true,
+				stance: "supports"
+			}
+		}
+	},
+	"digestive-health/does-senna-help-chronic-constipation-in-adults": {
+		sources: {
+			"10.14309/ajg.0000000000000942": {
+				kind: "landmark_study"
+			},
+			"10.14309/ajg.0000000000002227": {
+				isAnchor: true
+			}
+		}
+	},
+	"arts-and-creativity/does-ai-help-people-write-more-creative-stories": {
+		sources: {
+			"10.1126/sciadv.adn5290": {
+				kind: "landmark_study",
+				stance: "supports",
+				isAnchor: true
+			}
+		}
+	},
+	"vision-and-hearing/can-tactile-maps-help-blind-people-learn-an-unfamiliar-layout": {
+		sources: {
+			"https://www.brailleauthority.org/sites/default/files/tg/Tactile%20Graphics%20Standards%20and%20Guidelines%202022_a11y.pdf#page=333": {
+				isAnchor: false
+			},
+			"10.1038/s41598-022-15858-4": {
+				kind: "landmark_study",
+				stance: "supports",
+				isAnchor: true
+			},
+			"10.1016/j.chb.2017.04.057": {
+				kind: "landmark_study",
+				stance: "supports",
+				isAnchor: true
+			}
+		}
+	},
+	"arts-and-creativity/do-explanatory-museum-labels-change-how-people-look-at-art": {
+		sources: {
+			"https://www.getty.edu/education/museum_educators/downloads/aaim_completeguide.pdf#page=4": {
+				isAnchor: false
+			},
+			"10.1371/journal.pone.0284149": {
+				kind: "landmark_study",
+				stance: "supports",
+				isAnchor: true
+			},
+			"10.1007/s41809-026-00203-2": {
+				kind: "landmark_study",
+				stance: "supports",
+				isAnchor: true
+			}
+		}
+	},
+	"arts-and-creativity/does-gallery-layout-change-which-artworks-visitors-notice": {
+		sources: {
+			"https://www.sifacilities.si.edu/sites/default/files/Files/Accessibility/accessible-exhibition-design1.pdf#page=7": {
+				isAnchor: false
+			},
+			"10.3389/fpsyg.2020.00350": {
+				kind: "landmark_study",
+				stance: "supports",
+				isAnchor: true
+			},
+			"10.16910/jemr.13.2.6": {
+				kind: "landmark_study"
+			}
+		}
+	},
+	"language-and-communication/does-seeing-a-speakers-face-help-you-hear-in-noise": {
+		sources: {
+			"10.1044/JSLHR-H-13-0076": {
+				kind: "landmark_study"
+			}
+		}
+	},
+	"oceans-and-marine-science/can-waves-travel-beneath-the-ocean-surface": {
+		sources: {
+			"10.1146/annurev.fluid.39.050905.110227": {
+				isAnchor: false
+			},
+			"https://science.nasa.gov/earth/earth-observatory/internal-waves-in-the-indian-ocean-44567/": {
+				isAnchor: true
+			}
+		}
+	},
+	"consensus-foundations/do-overlapping-confidence-intervals-rule-out-a-difference": {
+		sources: {
+			"10.1198/000313001317097960": {
+				kind: "technical_reference"
+			},
+			"https://www.psychologicalscience.org/observer/understanding-confidence-intervals-cis-and-effect-size-estimation": {
+				isAnchor: true
+			}
+		}
+	},
 	"nutrition-and-diet/are-seed-oils-uniquely-toxic-or-inflammatory": {
 		bottomLine: "No. Studies in adults do not show that seed oils as a group are unusually harmful or consistently raise signs of inflammation. The type of oil, what it replaces and the rest of the diet matter. Long-term studies of individual oils are limited.",
 		editorSummary: "Studies of a single nutrient or a blood marker cannot tell us how every oil affects health.",
