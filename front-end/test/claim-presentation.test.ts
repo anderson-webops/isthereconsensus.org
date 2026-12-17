@@ -3,8 +3,10 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
 	distinctMisconceptions,
+	hasPrimaryStudyBasis,
 	hasTechnicalBasis,
 	isGeneratedFallbackEvidenceSummary,
+	relatedClinicalQuestion,
 	selectDistinctUncertaintyLimits,
 	selectReviewScopeGroups,
 	selectVisibleEvidenceSummaries
@@ -93,6 +95,43 @@ const generatedSummary: ClaimEvidenceSummary = {
 };
 
 describe("claim presentation", () => {
+	it("distinguishes primary evidence from pooled evidence and retains explicit disagreement", () => {
+		const study = { kind: "landmark_study" };
+		const sources = [
+			study,
+			{ kind: "context" }
+		];
+		assert.ok(hasPrimaryStudyBasis({ consensusBand: "broad", sources }));
+		assert.ok(!hasPrimaryStudyBasis({ consensusBand: "mixed", sources }));
+		assert.ok(!hasPrimaryStudyBasis({
+			consensusBand: "strong",
+			sources: [
+				{ kind: "context" }
+			]
+		}));
+		assert.ok(!hasPrimaryStudyBasis({
+			consensusBand: "strong",
+			sources: [
+				{ ...study, citationStatus: "retracted" }
+			]
+		}));
+		assert.ok(!hasPrimaryStudyBasis({
+			consensusBand: "strong",
+			sources: [
+				...sources,
+				{ kind: "meta_analysis" }
+			]
+		}));
+	});
+
+	it("links the separate questions about symptom relief and primary prevention", () => {
+		const path = "/consensus/health-and-medicine/should-menopausal-hormone-therapy-be-used-to-prevent-chronic-disease-in-most-postmenopausal-adults";
+		const symptomLink = relatedClinicalQuestion(path)!;
+		assert.match(symptomLink.path, /hot-flashes/);
+		assert.equal(relatedClinicalQuestion(symptomLink.path)?.path, path);
+		assert.equal(relatedClinicalQuestion("/consensus/unrelated"), null);
+	});
+
 	it("distinguishes a technical basis from a research synthesis or a dispute", () => {
 		const sources = [
 			{ kind: "technical_reference" }

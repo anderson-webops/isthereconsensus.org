@@ -85,12 +85,30 @@ function comparableText(value?: string) {
 	return value?.trim().replace(/\s+/g, " ") ?? "";
 }
 
-export function hasTechnicalBasis(claim?: {
+interface EvidenceBasis {
 	consensusBand?: Claim["consensusBand"];
-	sources?: { kind: string }[];
-} | null) {
+	sources?: { kind: string; citationStatus?: string }[];
+}
+
+export function hasTechnicalBasis(claim?: EvidenceBasis | null) {
 	return claim?.consensusBand === "broad" && Boolean(claim.sources?.length)
 		&& claim.sources!.every(source => source.kind === "technical_reference");
+}
+
+export function hasPrimaryStudyBasis(claim?: EvidenceBasis | null) {
+	if (claim?.consensusBand !== "broad" && claim?.consensusBand !== "strong") return false;
+	const evidence = (claim.sources ?? []).filter(source => source.kind !== "context");
+	return evidence.length > 0 && evidence.every(source => source.kind === "landmark_study"
+		&& source.citationStatus !== "retracted" && source.citationStatus !== "expression_of_concern");
+}
+
+const preventionPath = "/consensus/health-and-medicine/should-menopausal-hormone-therapy-be-used-to-prevent-chronic-disease-in-most-postmenopausal-adults";
+const treatmentPath = "/consensus/reproductive-and-sexual-health/is-menopausal-hormone-therapy-effective-for-hot-flashes-with-risks-that-should-be-individualized";
+
+export function relatedClinicalQuestion(path: string) {
+	if (path === preventionPath) return { path: treatmentPath, label: "Hormone therapy for hot flashes" };
+	if (path === treatmentPath) return { path: preventionPath, label: "Hormone therapy for chronic disease prevention" };
+	return null;
 }
 
 export function distinctMisconceptions(stableCore: string[], misconceptions: string[]) {

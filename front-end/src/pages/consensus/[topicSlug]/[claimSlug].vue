@@ -18,8 +18,10 @@ import { guidesForReview } from "~/data/reading-guides";
 import { buildApiUrl } from "~/utils/api";
 import {
 	distinctMisconceptions,
+	hasPrimaryStudyBasis,
 	hasTechnicalBasis,
 	regulatoryContextLabel,
+	relatedClinicalQuestion,
 	selectDistinctUncertaintyLimits,
 	selectReviewScopeGroups,
 	selectVisibleEvidenceSummaries,
@@ -90,6 +92,8 @@ const evidenceLandscape = computed(() => claim.value?.evidenceLandscape);
 const uncertaintyDrivers = computed(() => claim.value?.uncertaintyDrivers ?? []);
 const sourceCount = computed(() => claim.value?.sources?.length ?? 0);
 const technicalBasis = computed(() => hasTechnicalBasis(claim.value));
+const primaryStudyBasis = computed(() => hasPrimaryStudyBasis(claim.value));
+const clinicalQuestion = computed(() => relatedClinicalQuestion(`/consensus/${topicSlug.value}/${claimSlug.value}`));
 const claimSnapshotGroups = computed(() => {
 	const groups = [
 		{
@@ -434,6 +438,7 @@ function formatChangeKind(kind?: string) {
 }
 
 function formatSourceKind(kind: string) {
+	if (kind === "landmark_study") return "Primary study";
 	if (kind === "technical_reference") return "Technical/method reference";
 	const label = kind.replaceAll("_", " ");
 	return `${label.charAt(0).toUpperCase()}${label.slice(1)}`;
@@ -524,6 +529,7 @@ function formatDate(value?: string, fallback = "Not available yet") {
 						<span v-if="regulatoryContext" class="tag">{{ regulatoryContext }}</span>
 						<span v-if="shortAnswer" class="claim-short-answer">Answer: {{ shortAnswer }}</span>
 						<span v-if="technicalBasis" class="tag">Technical references</span>
+						<span v-else-if="primaryStudyBasis" class="tag">Primary research</span>
 						<span v-else class="verdict-pill" :data-verdict-tone="claimTone">
 							<span :class="verdictIcons[claimTone]" aria-hidden="true" />
 							Agreement: {{ claimMeta.verdict }}
@@ -554,6 +560,9 @@ function formatDate(value?: string, fallback = "Not available yet") {
 					<p v-if="bottomLineParts.context" class="bottom-line__context">
 						{{ bottomLineParts.context }}
 					</p>
+					<NuxtLink v-if="clinicalQuestion" :to="clinicalQuestion.path">
+						{{ clinicalQuestion.label }}
+					</NuxtLink>
 				</div>
 				<div class="bottom-line__actions">
 					<LibraryAction v-if="claim?._id" :id="claim._id" kind="review" />
