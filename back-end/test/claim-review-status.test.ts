@@ -84,6 +84,30 @@ describe("review status without false freshness", () => {
 			latest: now.toISOString()
 		});
 	});
+	it("reports notices and partial checks in topic lists without exposing the citations", () => {
+		const reviewSources = [
+			{ citationStatus: "corrected", citationCheckedAt: now, note: "Private fixture" },
+			{ citationStatus: "expression_of_concern" },
+			{
+				citationStatus: "current",
+				evidenceProfile: {
+					publicationIntegrity: { correctionOrErratum: true }
+				}
+			},
+			{ citationStatus: "current" }
+		];
+		const listed = toPublicClaim({ status: "published" }, { reviewSources });
+		assert.equal(listed.reviewStatus.state, "source_notice");
+		assert.equal(listed.reviewStatus.flaggedSourceCount, 3);
+		assert.deepEqual(listed.reviewStatus.sourceChecks, {
+			total: 4,
+			recorded: 1,
+			oldest: now.toISOString(),
+			latest: now.toISOString()
+		});
+		assert.equal(listed.sources, undefined);
+		assert.doesNotMatch(JSON.stringify(listed), /Private fixture|reviewSources|publicationIntegrity/);
+	});
 	it("serializes public status without reviewer identifiers or arbitrary private properties", () => {
 		const record = new Claim({
 			...reviewed,

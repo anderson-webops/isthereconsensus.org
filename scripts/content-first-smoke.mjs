@@ -161,9 +161,16 @@ try {
 	assert.ok(absentTopicSlugs.includes("family-and-child-development"));
 	assert.ok(absentTopicSlugs.includes("vision-and-hearing"));
 	assert.equal(await Claim.countDocuments({ status: "published" }), 800);
-	const baseline = await Claim.findOne({ status: "published" });
+	const baseline = await Claim.findOne({ status: "published" })
+		.sort({ lastReviewedAt: -1, publishedAt: -1, title: 1 });
 	baseline.editorSummary = "Preserved human correction in an existing review.";
 	await baseline.save();
+	await ClaimSource.updateOne({ claim: baseline._id }, {
+		$set: {
+			citationStatus: "corrected",
+			citationCheckedAt: new Date("2026-09-01")
+		}
+	});
 	const baselineBefore = await Claim.findById(baseline._id).lean();
 	const privateCollection = mongoose.connection.collection("users");
 	const privateId = new mongoose.Types.ObjectId();
@@ -267,6 +274,24 @@ try {
 		assert.deepEqual(await databaseSnapshot(), retainedState, "Production startup must preserve every retained document, collection option and index.");
 	}
 	await boot();
+	const baselineTopic = await Topic.findById(baseline.topic);
+	const topicUrl = `${base}/api/topics/${baselineTopic.slug}`;
+	const { topic: featured } = await (await fetch(`${topicUrl}?includeClaims=true`)).json();
+	const { claims } = await (await fetch(`${topicUrl}/claims`)).json();
+	const { claim: detail } = await (await fetch(`${topicUrl}/claims/${baseline.slug}`)).json();
+	assert.equal(featured.claimCount, claims.length);
+	assert.deepEqual(featured.featuredClaims.map(item => item.slug), claims.slice(0, 5).map(item => item.slug));
+	assert.equal(detail.reviewStatus.state, "source_notice");
+	assert.ok(detail.reviewStatus.flaggedSourceCount > 0);
+	assert.equal(detail.reviewStatus.sourceChecks.total, detail.sources.length);
+	for (const list of [claims, featured.featuredClaims]) {
+		const entry = list.find(item => item._id === String(baseline._id));
+		assert.equal(entry.reviewStatus.state, detail.reviewStatus.state);
+		assert.equal(entry.reviewStatus.flaggedSourceCount, detail.reviewStatus.flaggedSourceCount);
+		assert.deepEqual(entry.reviewStatus.sourceChecks, detail.reviewStatus.sourceChecks);
+		assert.equal(entry.sources, undefined);
+		assert.equal(entry.reviewSources, undefined);
+	}
 	await stop(backend);
 	await publishReviewedContent();
 	await boot();

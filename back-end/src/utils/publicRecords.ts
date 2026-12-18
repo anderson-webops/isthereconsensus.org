@@ -4,6 +4,7 @@ import type { IExpertApplication } from "../models/schemas/ExpertApplication.js"
 import type { IQuestion } from "../models/schemas/Question.js";
 import type { ITopic } from "../models/schemas/Topic.js";
 import type { ITopicSentimentVote } from "../models/schemas/TopicSentimentVote.js";
+import type { ReviewSourceInput } from "./claimReviewStatus.js";
 import type { PublicClaimSourceReadinessCounts } from "./publicClaimReadiness.js";
 import { claimReviewStatus } from "./claimReviewStatus.js";
 import { toPublicEvidenceLandscape } from "./evidenceLandscape.js";
@@ -328,6 +329,7 @@ export function toPublicClaim(
 		sourceCount?: number;
 		sourceBasis?: PublicClaimSourceReadinessCounts["sourceBasis"];
 		sources?: PublicClaimSourceInput[];
+		reviewSources?: ReviewSourceInput[];
 		topic?: ITopic | UnknownRecord | null;
 	} = {}
 ) {
@@ -342,7 +344,7 @@ export function toPublicClaim(
 		slug: value.slug,
 		status: value.status,
 		reviewDateBasis: value.reviewDateBasis ?? "unspecified",
-		reviewStatus: claimReviewStatus(value, options.sources),
+		reviewStatus: claimReviewStatus(value, options.sources ?? options.reviewSources),
 		sourceBasis: options.sourceBasis,
 		consensusBand: value.consensusBand,
 		agreementLevel: value.agreementLevel,

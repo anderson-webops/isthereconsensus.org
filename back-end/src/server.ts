@@ -96,7 +96,7 @@ import { toPublicEvidenceLandscape } from "./utils/evidenceLandscape.js";
 import { observeHttpRequestCancellation } from "./utils/httpRequestCancellation.js";
 import { resolveMongoConfiguration } from "./utils/mongoConfiguration.js";
 import { createProbeRouter } from "./utils/probes.js";
-import { loadClaimSourceReadinessCountMap } from "./utils/publicClaimQueries.js";
+import { loadClaimSourceReadinessCountMap, loadPublicTopicClaims } from "./utils/publicClaimQueries.js";
 import {
 	emptyPublicClaimSourceReadinessCounts,
 	getPublicClaimReadiness,
@@ -1634,19 +1634,12 @@ async function main() {
 				});
 			}
 
-			const featuredClaims = await Claim.find({ topic: topic._id, status: "published" })
-				.sort({ lastReviewedAt: -1, publishedAt: -1, title: 1 })
-				.lean();
-			const sourceCountMap = await loadClaimSourceReadinessCountMap(featuredClaims.map(claim => claim._id));
-			const publicReadyClaims = featuredClaims.filter(claim => publicClaimIsReady(claim, sourceCountMap));
+			const featured = await loadPublicTopicClaims(topic, 5);
 			return res.json({
 				topic: {
 					...toPublicTopic(topic),
-					claimCount: publicReadyClaims.length,
-					featuredClaims: publicReadyClaims.slice(0, 5).map(claim => toPublicClaim(claim, {
-						...publicClaimSourceCountsFor(sourceCountMap, claim._id),
-						topic
-					}))
+					claimCount: featured.slugs.length,
+					featuredClaims: featured.claims
 				}
 			});
 		}
@@ -1661,23 +1654,11 @@ async function main() {
 			const topic = await findTopicOr404(res, req.params.slug);
 			if (!topic) return;
 
-			const claims = await Claim.find({ topic: topic._id, status: "published" })
-				.sort({ lastReviewedAt: -1, publishedAt: -1, title: 1 })
-				.lean();
-			const sourceCountMap = await loadClaimSourceReadinessCountMap(claims.map(claim => claim._id));
-			const publicReadyClaims = claims.filter(claim => publicClaimIsReady(claim, sourceCountMap));
-
-			const serializedClaims = publicReadyClaims.map(claim => toPublicClaim(claim, {
-				...publicClaimSourceCountsFor(sourceCountMap, claim._id),
-				topic: topic.toObject()
-			}));
+			const { claims, slugs } = await loadPublicTopicClaims(topic.toObject());
 
 			return res.json({
-				claims: serializedClaims,
-				collections: buildPublicAtlasCollections(
-					topic.slug,
-					publicReadyClaims.map(claim => claim.slug)
-				)
+				claims,
+				collections: buildPublicAtlasCollections(topic.slug, slugs)
 			});
 		}
 		catch (error) {
