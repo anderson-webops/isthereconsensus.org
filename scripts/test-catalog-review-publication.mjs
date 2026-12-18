@@ -180,6 +180,27 @@ function evidence(plan, backupSha256) {
 	};
 }
 
+async function checkRetainedReviews(backupSha256) {
+	const history = JSON.parse(await readFile(new URL("../docs/living-evidence-publication-2026-09-13.json", import.meta.url), "utf8"));
+	const reviewed = history.articles.map(row => routes.get(row.key)).filter(id => selected.includes(id));
+	assert.equal(reviewed.length, 14);
+	assert.equal(selected.filter(id => !reviewed.includes(id)).length, 629);
+	const plan = await prepareCatalogBatch([15, 96]);
+	const result = await Claim.collection.updateMany({
+		_id: {
+			$in: reviewed.map(id => articles.get(id)._id)
+		}
+	}, {
+		$set: { reviewDateBasis: "editorial_review" }
+	});
+	assert.equal(result.modifiedCount, reviewed.length);
+	const retained = await fingerprint();
+	for (const id of reviewed) await assert.rejects(prepareCatalogBatch([15, id]), /retained review/);
+	await assert.rejects(applyCatalogBatch(plan, evidence(plan, backupSha256)), /retained review/);
+	await prepareCatalogBatch([15, 101, 127]);
+	assert.deepEqual(await fingerprint(), retained);
+}
+
 async function checkConflicts(backupSha256) {
 	for (const id of holdIds) await assert.rejects(prepareCatalogBatch([id]), /on hold/);
 	for (const ids of [
@@ -407,6 +428,8 @@ try {
 	await restore();
 	await checkConflicts(backupSha256);
 	assert.deepEqual(await fingerprint(), before);
+	await checkRetainedReviews(backupSha256);
+	await restore();
 	const scope = await checkCommand(uri, directory, backup, backupSha256, "rehearsal");
 	assert.match(scope, /^[a-f0-9]{64}$/);
 	await restore();

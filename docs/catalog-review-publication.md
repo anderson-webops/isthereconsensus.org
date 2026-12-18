@@ -16,6 +16,13 @@ notice holds cover 26, 169, 238, 521, 593, 611, 612, 613 and 721. Numbers 72
 and 345 await separate decisions. All eleven are excluded in both modes.
 Any change to these boundaries requires a reviewed source change.
 
+Fourteen additional targets match the [September editorial publication](living-evidence-publication-2026-09-13.json):
+10, 14, 55, 73, 88, 90, 96, 99, 103, 104, 111, 117, 126 and 176.
+Their retained reviews require [authenticated editorial reconciliation](claim-refresh-reconciliation.md).
+This leaves at most 629 batch candidates on that baseline. The actual restored
+records can further restrict the selection. A retained review blocks its entire
+batch, even when the reviewer ID is absent and only the review basis remains.
+
 ## Protected operator requirements
 
 The operator verifies the exact tooling and runtime identities, the target
@@ -39,7 +46,7 @@ Choose 1 to 20 distinct eligible numbers per batch. For example:
 
 ```sh
 node --import tsx scripts/promote-catalog-review.mjs --preview \
-  --ids 15,96,101,127 --plan /private/plan.json
+  --ids 15,101,127 --plan /private/plan.json
 ```
 
 The new owner-only plan contains the original article and citation records,
@@ -120,5 +127,7 @@ node --import tsx scripts/test-catalog-review-publication.mjs
 ```
 
 This creates its own loopback replica set and synthetic data, exercises both CLI
-modes and the 643 eligible fixtures, and removes its temporary database. Its
-results do not establish protected-copy compatibility or permission to publish.
+modes and 643 synthetic records without prior reviews, and removes its temporary
+database. A separate case checks the September overlap and rejects mixed batches
+when a review appears after preview. These checks do not establish protected-copy
+compatibility or permission to publish.
