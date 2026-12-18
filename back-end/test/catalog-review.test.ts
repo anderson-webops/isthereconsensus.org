@@ -4,8 +4,10 @@ import { revisedAnswers } from "../src/data/catalog-answers-2026-12.js";
 import { catalogCorrections } from "../src/data/catalog-corrections-2026-12.js";
 import { updatedReferences } from "../src/data/catalog-links-2026-12.js";
 import { correctionNotices } from "../src/data/catalog-notices-2026-12.js";
+import { reconcilePublisherNotices } from "../src/data/catalog-publisher-notices-2026-12.js";
+import { observedEditorialCompletionBaseline } from "../src/data/claim-editorial-completion-baselines.js";
 import { defaultClaims } from "../src/data/claims.js";
-import { reviewCatalogEntry, reviewedCatalog } from "../src/data/reviewedCatalog.js";
+import { decemberReview, indexedCatalog, reviewCatalogEntry, reviewedCatalog } from "../src/data/reviewedCatalog.js";
 import { seedClaimFields } from "../src/data/seedClaims.js";
 import { Claim } from "../src/models/schemas/Claim.js";
 import { ClaimSource } from "../src/models/schemas/ClaimSource.js";
@@ -246,10 +248,13 @@ describe("December catalog review", () => {
 		const titles = createCatalogReviewProposal(identity, "citation-titles");
 		assert.equal(titles.kind, "catalog-citation-titles-2026-12");
 		assert.equal(titles.targets.length, 8);
+		assert.equal(titles.contentSha256, "9f39056c302ce9ddc4b7b7d3afcce5c50af5ff718bfbce7710450e8ba83b6bf3");
 		const keys = new Set([
 			...initial.targets,
-			...titles.targets
+			...titles.targets,
+			...createCatalogReviewProposal(identity, "publisher-notices").targets
 		].map(target => target.key));
+		assert.equal(keys.size, 670);
 		assert.deepEqual(keys, new Set(changed.map(claim => `${claim.topicSlug}/${claim.slug}`)));
 		const titlesById = new Map([
 			["10.1016/j.jacc.2019.03.009", "Cardiovascular Disease: Executive Summary"],
@@ -282,6 +287,141 @@ describe("December catalog review", () => {
 		}
 		assert.equal(checked.length, 10);
 		assert.deepEqual(new Set(checked), new Set(titlesById.keys()));
+	});
+
+	it("reconciles 19 references separately without replacing labels or changing article text", () => {
+		const proposal = createCatalogReviewProposal({
+			commit: "1".repeat(40),
+			tree: "2".repeat(40)
+		}, "publisher-notices");
+		assert.equal(proposal.kind, "catalog-publisher-notices-2026-12");
+		assert.equal(proposal.publicationStatus, "not_published");
+		assert.equal(proposal.contentSha256, "1d07a5d1043d3bcb09dc6c0d64997fe7bf91c350309f246cff4c981a76223deb");
+		assert.equal(proposal.targets.length, 15);
+		const noticeCounts: Record<string, number> = {
+			"174:3": 2,
+			"190:1": 0,
+			"190:5": 2,
+			"208:3": 2
+		};
+		const checked: string[] = [];
+		let links = 0;
+		for (const target of proposal.targets) {
+			const index = indexedCatalog.findIndex(row => target.key === `${row.topicSlug}/${row.slug}`);
+			const before = indexedCatalog[index]!;
+			assert.deepEqual(target.expectedSources, before.sources);
+			assert.deepEqual(target.changedFields, []);
+			assert.deepEqual(reviewedCatalog[index], { ...before, sources: target.proposedSources });
+			assert.equal(target.proposedSources.length, before.sources.length);
+			for (const [position, source] of target.proposedSources.entries()) {
+				const prior = before.sources[position]!;
+				if (source === prior) continue;
+				const key = `${index + 1}:${source.order}`;
+				checked.push(key);
+				assert.equal(source.order, prior.order);
+				assert.ok(source.doi && source.pmid);
+				assert.equal(source.isAnchor, prior.isAnchor);
+				assert.equal(source.stance, prior.stance);
+				assert.equal(source.year, prior.year);
+				if (key !== "190:5") assert.equal(source.url, prior.url);
+				const labels = prior.statusSources!;
+				assert.deepEqual(source.statusSources!.slice(0, labels.length), labels);
+				const notices = source.statusSources!.slice(labels.length);
+				assert.ok(notices.every(url => url.startsWith("https://doi.org/10.") && url !== `https://doi.org/${source.doi}`));
+				links += notices.length;
+				assert.equal(source.citationStatus === "corrected", key !== "190:1");
+				assert.equal(notices.length, noticeCounts[key] ?? 1);
+			}
+		}
+		assert.equal(links, 21);
+		assert.deepEqual(checked, [
+			"167:7",
+			"169:3",
+			"174:3",
+			"174:5",
+			"174:6",
+			"177:5",
+			"180:5",
+			"185:4",
+			"188:7",
+			"190:1",
+			"190:5",
+			"198:3",
+			"199:4",
+			"200:2",
+			"208:2",
+			"208:3",
+			"209:4",
+			"213:3",
+			"216:3"
+		]);
+	});
+
+	it("keeps the BMJ concern and resolution, links the trial and identifies the non-systematic review", () => {
+		const study = reviewedCatalog[173]!.sources.find(source => source.order === 3)!;
+		assert.equal(study.doi, "10.1136/bmj-2023-078084");
+		assert.deepEqual(study.statusSources!.slice(-2), ["https://doi.org/10.1136/bmj.q1025", "https://doi.org/10.1136/bmj.r111"]);
+		assert.match(study.note, /closed its earlier concern/);
+		const trial = reviewedCatalog[189]!.sources.find(source => source.order === 5)!;
+		assert.equal(trial.url, "https://jamanetwork.com/journals/jama/fullarticle/2801827");
+		assert.equal(trial.doi, "10.1001/jama.2023.1650");
+		const review = reviewedCatalog[215]!.sources.find(source => source.order === 3)!;
+		assert.equal(review.kind, "context");
+		assert.equal(review.appraisal, "not_appraised");
+		assert.match(review.note, /funded/);
+	});
+
+	it("holds conflicting publication warnings and identifiers", () => {
+		const claim = indexedCatalog[168]!;
+		const source = claim.sources.find(row => row.order === 3)!;
+		for (const mismatch of [
+			{ citationStatus: "retracted" },
+			{ citationStatus: "expression_of_concern" },
+			{ pmid: "12345678" },
+			{ doi: "10.1136/bmj.r111" }
+		] as const) {
+			assert.throws(() => reconcilePublisherNotices({
+				...claim,
+				sources: [
+					{
+						...source,
+						...mismatch
+					}
+				]
+			}), /Publisher baseline differs/);
+		}
+	});
+
+	it("preserves only unchanged historical magnitudes on existing editorial records", async () => {
+		const historical = new Map([
+			[129, "A 2024 JAMA review found 22 of 37 FDA-listed nononcologic surrogate markers had no eligible published meta-analysis; among pairs reporting r or R2, only 10 of 59 had at least one high-strength association. A 2019 oncology umbrella review found most settings had low, modest, or mixed correlations with overall survival."],
+			[181, "NHTSA summarizes best-controlled fixed-camera studies as roughly 20% to 25% site-specific injury-crash reductions; the 2010 Cochrane review found reductions across all speed and crash studies it included, and a 2025 NYC quasi-experiment estimated 30% fewer collisions and 16% fewer injuries over seven months."]
+		]);
+		for (const id of [122, 129, 135, 167, 175, 181]) {
+			const seed = defaultClaims[id - 1]!;
+			const summary = observedEditorialCompletionBaseline(seed).evidenceSummaries[0]!;
+			const magnitude = historical.get(id) ?? summary.magnitude!;
+			assert.ok(magnitude.length > 280);
+			const fields = {
+				...seedClaimFields(seed),
+				slug: seed.slug,
+				topic: "123456789012345678901234",
+				evidenceSummaries: [
+					{ ...summary, magnitude }
+				]
+			};
+			const record = Claim.hydrate(fields);
+			record.status = "needs_update";
+			await record.validate();
+			assert.equal(record.evidenceSummaries[0]!.magnitude, magnitude);
+			assert.equal(record.isModified("evidenceSummaries"), false);
+			await assert.rejects(new Claim(fields).validate(), /magnitude/);
+			await assert.rejects(Claim.hydrate({ ...fields, slug: "another-claim" }).validate(), /magnitude/);
+			record.evidenceSummaries[0]!.magnitude = magnitude.slice(1);
+			await assert.rejects(record.validate(), /magnitude/);
+			record.evidenceSummaries[0]!.magnitude = magnitude.slice(0, 280);
+			await record.validate();
+		}
 	});
 
 	it("keeps resolvers and repeated paper identifiers consistent across the full catalog", () => {
@@ -338,13 +478,14 @@ describe("December catalog review", () => {
 	});
 
 	it("validates replacement metadata, notice links and preserved legacy labels", async () => {
-		const corrected = updated.filter(source => source.citationStatus === "corrected");
+		const corrected = decemberReview.flatMap((claim, index) => claim.sources.filter(source => source.citationStatus === "corrected" && !defaultClaims[index]!.sources.includes(source)));
 		assert.equal(corrected.length, 110);
 		assert.deepEqual(new Set(corrected.map(source => source.doi!.toLowerCase())), new Set(Object.keys(correctionNotices)));
 		for (const source of updated) {
 			await new ClaimSource({ ...source, claim: "123456789012345678901234" }).validate();
 			if (source.url?.startsWith("https://doi.org/")) assert.equal(source.url, `https://doi.org/${source.doi}`);
-			if (source.citationStatus !== "corrected") continue;
+		}
+		for (const source of corrected) {
 			for (const url of correctionNotices[source.doi!.toLowerCase()]!) {
 				assert.equal(new URL(url).protocol, "https:");
 				assert.ok(source.statusSources?.includes(url));

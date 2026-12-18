@@ -18,6 +18,44 @@ notices. The title changes preserve citation identifiers, check dates, review
 dates and conclusions. They are outside the batch publisher's approved scope.
 The default proposal and its digest remain unchanged.
 
+## Supplemental publisher checks
+
+`prepareCatalogReview.ts --publisher-notices` produces the separate
+`catalog-publisher-notices-2026-12` proposal, SHA-256
+`1d07a5d1043d3bcb09dc6c0d64997fe7bf91c350309f246cff4c981a76223deb`.
+It uses the post-title catalog as its baseline. There are 19 citation changes
+on 15 articles, including 18 corrected works with 21 notice links. The union
+of all three proposals is 670 distinct routes. Both earlier proposal digests
+and the batch publisher's selection remain unchanged.
+
+Reconcile this supplement through the authenticated editor after matching
+the prior stages and checking for new warnings or assessments. Preserve
+source identities, provenance labels, review dates and unchanged summaries.
+For 167, 174, 199 and 208, verify the earlier edits first. The eight other
+independent candidates are 177, 180, 185, 188, 190, 198, 213 and 216.
+
+- Keep 169 on its existing hold for citation 4. The separate
+  [sunbed correction](https://www.bmj.com/content/345/bmj.e8503) covers citation 3 only.
+- Hold 200 and 209 pending the full text and impact of the Lancet corrections
+  linked to [the vision trial](https://pubmed.ncbi.nlm.nih.gov/28712537/)
+  and [the carbohydrate review](https://pubmed.ncbi.nlm.nih.gov/30638909/).
+  The index confirms the notices but does not describe their scope.
+- On 174 retain both the [concern](https://www.bmj.com/content/385/bmj.q1025)
+  and the [BMJ correction closing it](https://www.bmj.com/content/388/bmj.r111).
+  Preserve independent monitoring observations for review.
+- On 190 distinguish the [BMJ guideline](https://www.bmj.com/content/370/bmj.m3379)
+  from the WHO document and the [ACTIV-6 trial](https://jamanetwork.com/journals/jama/fullarticle/2801827)
+  from its accompanying editorial. On 216 the [authors' limitations](https://www.mdpi.com/2072-6643/17/6/965)
+  rule out a systematic review, and the [funding disclosure](https://www.mdpi.com/2072-6643/18/11/1701) changed.
+
+The twelve candidates add eight distinct routes to the earlier 649.
+The maximum combined selection under these holds is 657. Rehearse with
+verified recovery, account for revisions separately from the earlier receipts,
+and check each public notice, link and article after authorized publication.
+An earlier receipt describes its own postimage, not a later editorial revision.
+
+## Initial selection
+
 Article numbers are one-based in that revision's `defaultClaims`. The command
 checks the ordered numbers and route keys as well as the proposal digest. The
 notice holds cover 26, 169, 238, 521, 593, 611, 612, 613 and 721. Numbers 72
@@ -75,6 +113,9 @@ Six of these are historical evidence summaries with a magnitude longer than
 every database update use the current schema. No patch writes those six
 summaries. Their original fingerprints must match after application, and the
 actual saved article and sources must pass public readiness.
+The editor recognizes those six unchanged historical magnitudes by slug
+and exact digest on saved records. New or revised magnitudes remain limited
+to 280 characters. An unchanged form submission preserves the entire summary.
 It preserves existing review dates and schedules. It holds unexpected changes
 to the baseline, reviewed evidence, stronger warnings, and conflicting references
 to removed or replaced sources. The private receipt retains the preimages.

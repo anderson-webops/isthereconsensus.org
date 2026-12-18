@@ -17,6 +17,7 @@ import type { PublicClaimSourceReadinessCounts } from "./utils/publicClaimReadin
 
 // src/server.ts
 import process, { env, exit } from "node:process";
+import { isDeepStrictEqual } from "node:util";
 import cookieSession from "cookie-session";
 import express from "express";
 import rateLimit from "express-rate-limit";
@@ -50,7 +51,7 @@ import { pairedClaim } from "./data/relatedClaimPairs.js";
 import { optionalAuth, requireAdmin, requireAuth, requireEditorial } from "./middleware/auth.js";
 import { AccountEmailChallenge } from "./models/schemas/AccountEmailChallenge.js";
 import { AccountEmailIssueBudget } from "./models/schemas/AccountEmailIssueBudget.js";
-import { Claim } from "./models/schemas/Claim.js";
+import { Claim, MAX_EVIDENCE_MAGNITUDE } from "./models/schemas/Claim.js";
 import { ClaimRevision } from "./models/schemas/ClaimRevision.js";
 import { CLAIM_SOURCE_TITLE_MAX_LENGTH, ClaimSource } from "./models/schemas/ClaimSource.js";
 import { EvidenceLandscapeReview } from "./models/schemas/EvidenceLandscapeReview.js";
@@ -633,6 +634,12 @@ async function main() {
 		return "other";
 	}
 
+	function hasLongMagnitude(value: unknown) {
+		return Array.isArray(value) && value.some(item =>
+			typeof item?.magnitude === "string" && item.magnitude.trim().length > MAX_EVIDENCE_MAGNITUDE
+		);
+	}
+
 	function normalizeEvidenceSummaries(value: unknown): IClaimEvidenceSummary[] {
 		if (!Array.isArray(value)) return [];
 		return value
@@ -649,7 +656,7 @@ async function main() {
 					population: normalizeText(record.population, 200),
 					finding,
 					effectDirection: normalizeEvidenceDirection(record.effectDirection),
-					magnitude: normalizeText(record.magnitude, 280),
+					magnitude: normalizeText(record.magnitude, MAX_EVIDENCE_MAGNITUDE),
 					certainty: record.certainty
 						? normalizeEvidenceCertainty(record.certainty)
 						: undefined,
@@ -2801,6 +2808,9 @@ async function main() {
 			if (!topicSlug || !title) {
 				return res.status(400).json({ error: "Topic and title are required." });
 			}
+			if (hasLongMagnitude(req.body?.evidenceSummaries)) {
+				return res.status(400).json({ error: `Evidence magnitudes must be at most ${MAX_EVIDENCE_MAGNITUDE} characters.` });
+			}
 
 			const topic = await Topic.findOne({ slug: topicSlug });
 			if (!topic) return res.status(404).json({ error: "Topic not found." });
@@ -2933,7 +2943,7 @@ async function main() {
 		if (body?.appraisalTools !== undefined) {
 			claim.appraisalTools = normalizeList(body?.appraisalTools, 8, 180);
 		}
-		if (body?.evidenceSummaries !== undefined) {
+		if (body?.evidenceSummaries !== undefined && !hasLongMagnitude(body.evidenceSummaries)) {
 			claim.evidenceSummaries = normalizeEvidenceSummaries(body?.evidenceSummaries);
 		}
 		if (body?.evidenceLandscape !== undefined) {
@@ -2969,6 +2979,13 @@ async function main() {
 		}
 	}
 
+	function claimEditError(claim: mongoose.HydratedDocument<IClaim>, body: Record<string, unknown> | undefined) {
+		if (body?.status !== undefined) return "Use the publish or archive workflow to change claim status.";
+		if (hasLongMagnitude(body?.evidenceSummaries) && !isDeepStrictEqual(body?.evidenceSummaries, claim.toObject().evidenceSummaries)) {
+			return `Edited evidence magnitudes must be at most ${MAX_EVIDENCE_MAGNITUDE} characters.`;
+		}
+	}
+
 	api.patch("/editorial/claims/:id", requireEditorial, async (req, res) => {
 		try {
 			const claimId = typeof req.params.id === "string"
@@ -2981,9 +2998,8 @@ async function main() {
 			const claim = await Claim.findById(claimId);
 			if (!claim) return res.status(404).json({ error: "Claim not found." });
 			if (!requireClaimMutationAccess(req, res, claim)) return;
-			if (req.body?.status !== undefined) {
-				return res.status(400).json({ error: "Use the publish or archive workflow to change claim status." });
-			}
+			const editError = claimEditError(claim, req.body);
+			if (editError) return res.status(400).json({ error: editError });
 			const narratives = normalizeClaimNarratives(req.body ?? {}, claim);
 
 			const nextTopicSlug = normalizeText(req.body?.topic, 120);

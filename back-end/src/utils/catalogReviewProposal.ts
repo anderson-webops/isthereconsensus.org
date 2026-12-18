@@ -1,6 +1,12 @@
 import { createHash } from "node:crypto";
 import { defaultClaims } from "../data/claims.js";
-import { decemberReview, reviewedCatalog } from "../data/reviewedCatalog.js";
+import { decemberReview, indexedCatalog, reviewedCatalog } from "../data/reviewedCatalog.js";
+
+const stages = {
+	"initial": { baseline: defaultClaims, proposed: decemberReview, kind: "catalog-review-2026-12" },
+	"citation-titles": { baseline: decemberReview, proposed: indexedCatalog, kind: "catalog-citation-titles-2026-12" },
+	"publisher-notices": { baseline: indexedCatalog, proposed: reviewedCatalog, kind: "catalog-publisher-notices-2026-12" }
+} as const;
 
 const fields = [
 	"title",
@@ -18,14 +24,12 @@ const fields = [
 	"whatWouldChangeMinds"
 ] as const;
 
-export function createCatalogReviewProposal(source: { commit: string; tree: string }, scope: "initial" | "citation-titles" = "initial") {
+export function createCatalogReviewProposal(source: { commit: string; tree: string }, scope: keyof typeof stages = "initial") {
 	if (![source.commit, source.tree].every(value => /^[a-f\d]{40}$/.test(value))) {
 		throw new Error("Exact source commit and tree are required.");
 	}
 
-	const titlesOnly = scope === "citation-titles";
-	const baseline = titlesOnly ? decemberReview : defaultClaims;
-	const proposed = titlesOnly ? reviewedCatalog : decemberReview;
+	const { baseline, proposed, kind } = stages[scope];
 	const targets = baseline.flatMap((before, index) => {
 		const after = proposed[index];
 		const key = `${before.topicSlug}/${before.slug}`;
@@ -47,7 +51,7 @@ export function createCatalogReviewProposal(source: { commit: string; tree: stri
 
 	return {
 		schemaVersion: 1,
-		kind: titlesOnly ? "catalog-citation-titles-2026-12" : "catalog-review-2026-12",
+		kind,
 		source,
 		contentSha256: createHash("sha256").update(JSON.stringify(targets)).digest("hex"),
 		publicationStatus: "not_published",

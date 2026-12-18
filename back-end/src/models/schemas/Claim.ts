@@ -2,6 +2,7 @@ import type { Model } from "mongoose";
 import type { ReviewDateBasis } from "../../utils/claimReviewStatus.js";
 import type { IReaderUpdate } from "../../utils/readerUpdates.js";
 import type { ITopic } from "./Topic.js";
+import { createHash } from "node:crypto";
 import mongoose, { Schema } from "mongoose";
 import {
 	EVIDENCE_BOUNDARY_DIMENSIONS,
@@ -14,6 +15,23 @@ import {
 	EVIDENCE_LANDSCAPE_WORKFLOW_STATUSES
 } from "../../constants/evidenceLandscape.js";
 import { slugify } from "../../utils/slugify.js";
+
+export const MAX_EVIDENCE_MAGNITUDE = 280;
+const retainedMagnitudes = new Map([
+	["does-communicating-uncertainty-destroy-public-trust-in-science", "8b2a199800041d814c22533dc54ec7578921942fda575d9055a6cab8bb66de42"],
+	["does-improving-a-surrogate-endpoint-prove-patients-will-benefit", "7987d79741debc164e7983197666b9a9a550c97d0f1bcc80dfc3e4692efb0562"],
+	["do-early-or-small-studies-often-overestimate-effects", "6f9b80d17fd86dcd226d46c171d5bfb47584868881eb2621b177bcbe7cfd2a4a"],
+	["does-iodized-salt-prevent-iodine-deficiency-disorders", "154cb489bbda7d54c7ff572146b3112344e961d4c0990768c49d911fc0935311"],
+	["is-intermittent-fasting-better-than-daily-calorie-restriction-for-weight-loss", "cb3d6a37928e1e84895a8695c58ab4ac9fb7f555bf630dc5ae8950d152bc650e"],
+	["do-speed-cameras-reduce-speeding-crashes-injuries-and-deaths", "80dbcb8ac0b125ad5115cd676d6b58482bb53ca0b956e53752091ff74a4b1adf"]
+]);
+
+function validateMagnitude(this: mongoose.Types.Subdocument, value: string | null) {
+	if (!value || value.length <= MAX_EVIDENCE_MAGNITUDE) return true;
+	const claim = this.ownerDocument?.();
+	if (!claim || claim.isNew || claim.isModified("slug") || claim.isModified("evidenceSummaries")) return false;
+	return retainedMagnitudes.get(claim.get("slug")) === createHash("sha256").update(value).digest("hex");
+}
 
 export type ClaimStatus = "draft" | "published" | "needs_update" | "archived";
 export type ClaimConsensusBand = "strong" | "broad" | "mixed" | "unclear";
@@ -627,7 +645,7 @@ const claimSchema: Schema<IClaim> = new Schema(
 							type: String,
 							default: "",
 							trim: true,
-							maxlength: 280
+							validate: validateMagnitude
 						},
 						certainty: {
 							type: String,

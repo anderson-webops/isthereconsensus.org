@@ -4,6 +4,7 @@ import { revisedAnswers } from "./catalog-answers-2026-12.js";
 import { catalogCorrections } from "./catalog-corrections-2026-12.js";
 import { updatedReferences } from "./catalog-links-2026-12.js";
 import { correctionNotices } from "./catalog-notices-2026-12.js";
+import { reconcilePublisherNotices } from "./catalog-publisher-notices-2026-12.js";
 import { defaultClaims } from "./claims.js";
 
 type Source = CompleteSeedClaim["sources"][number];
@@ -193,7 +194,7 @@ const indexedTitles = new Map([
 	["10.1016/j.clnu.2018.05.001", "The effect of glutamine supplementation on athletic performance, body composition, and immune function: A systematic review and a meta-analysis of clinical trials"]
 ]);
 
-export const reviewedCatalog = decemberReview.map((claim) => {
+export const indexedCatalog = decemberReview.map((claim) => {
 	const sources = claim.sources.map((source) => {
 		const title = indexedTitles.get(source.doi?.toLowerCase() ?? source.pmid ?? "");
 		return title && title !== source.title
@@ -204,3 +205,5 @@ export const reviewedCatalog = decemberReview.map((claim) => {
 		? { ...claim, sources }
 		: claim;
 });
+
+export const reviewedCatalog = indexedCatalog.map(reconcilePublisherNotices);
