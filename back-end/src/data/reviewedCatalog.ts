@@ -179,4 +179,28 @@ export function reviewCatalogEntry(claim: CompleteSeedClaim): CompleteSeedClaim 
 	};
 }
 
-export const reviewedCatalog = defaultClaims.map(reviewCatalogEntry);
+export const decemberReview = defaultClaims.map(reviewCatalogEntry);
+
+const indexedTitles = new Map([
+	["10.1016/j.jacc.2019.03.009", "2019 ACC/AHA Guideline on the Primary Prevention of Cardiovascular Disease: Executive Summary: A Report of the American College of Cardiology/American Heart Association Task Force on Clinical Practice Guidelines"],
+	["33399425", "Consumer Testing for Disease Risk: ACOG Committee Opinion Summary, Number 816"],
+	["23966427", "Sugar-sweetened beverages and weight gain in children and adults: a systematic review and meta-analysis"],
+	["20693348", "Sugar-sweetened beverages and risk of metabolic syndrome and type 2 diabetes: a meta-analysis"],
+	["36789935", "Sugar-sweetened beverage consumption and weight gain in children and adults: a systematic review and meta-analysis of prospective cohort studies and randomized controlled trials"],
+	["40581370", "Effectiveness of the Adjuvanted Recombinant Zoster Vaccine in Adults ≥50 Years in the United States"],
+	["10.1007/s11065-021-09515-2", "A Game a Day Keeps Cognitive Decline Away? A Systematic Review and Meta-Analysis of Commercially-Available Brain Training Programs in Healthy and Cognitively Impaired Older Adults"],
+	["10.1097/adm.0000000000000732", "Executive Summary of the American Society of Addiction Medicine (ASAM) Clinical Practice Guideline on Alcohol Withdrawal Management"],
+	["10.1016/j.clnu.2018.05.001", "The effect of glutamine supplementation on athletic performance, body composition, and immune function: A systematic review and a meta-analysis of clinical trials"]
+]);
+
+export const reviewedCatalog = decemberReview.map((claim) => {
+	const sources = claim.sources.map((source) => {
+		const title = indexedTitles.get(source.doi?.toLowerCase() ?? source.pmid ?? "");
+		return title && title !== source.title
+			? { ...source, title }
+			: source;
+	});
+	return sources.some((source, index) => source !== claim.sources[index])
+		? { ...claim, sources }
+		: claim;
+});

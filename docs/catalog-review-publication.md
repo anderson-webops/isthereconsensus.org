@@ -10,6 +10,14 @@ artifact, startup, runtime approval and the earlier refresh registries.
 | Reviewed source tree | `6dd5f8ec313998dab404a79bba4898ec94b6b617` |
 | SHA-256 of the 654 proposal targets | `f8d8256caf3a5dcfb748833be7210a9181782fda69455064bb558941030ce513` |
 
+The separate `prepareCatalogReview.ts --citation-titles` proposal compares the
+December review with the indexed titles for ten citations on articles 50, 51,
+194, 201, 212, 269, 586 and 618. Its kind is `catalog-citation-titles-2026-12`.
+Articles 50 and 51 use the original proposal's postimages, including correction
+notices. The title changes preserve citation identifiers, check dates, review
+dates and conclusions. They are outside the batch publisher's approved scope.
+The default proposal and its digest remain unchanged.
+
 Article numbers are one-based in that revision's `defaultClaims`. The command
 checks the ordered numbers and route keys as well as the proposal digest. The
 notice holds cover 26, 169, 238, 521, 593, 611, 612, 613 and 721. Numbers 72

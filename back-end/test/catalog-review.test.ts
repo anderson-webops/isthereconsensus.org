@@ -16,6 +16,26 @@ const catalog = new Map(reviewedCatalog.map(claim => [`${claim.topicSlug}/${clai
 const changed = reviewedCatalog.filter((claim, index) => claim !== defaultClaims[index]);
 const updated = reviewedCatalog.flatMap((claim, index) => claim.sources.filter(source => !defaultClaims[index]!.sources.includes(source)));
 
+function studyIdentifiers(source: (typeof updated)[number]) {
+	const url = decodeURIComponent(source.url ?? "");
+	const linked = {
+		doi: url.match(/^https?:\/\/(?:www\.)?doi\.org\/(10\.[^?#]+)/i)?.[1]?.toLowerCase(),
+		pmid: url.match(/^https?:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)/i)?.[1],
+		pmcid: url.match(/^https?:\/\/(?:pmc|www)\.ncbi\.nlm\.nih\.gov\/(?:pmc\/)?articles\/(PMC\d+)/i)?.[1]
+	};
+	const ids = {
+		doi: source.doi?.toLowerCase(),
+		pmid: source.pmid,
+		pmcid: source.pmcid
+	};
+	for (const field of ["doi", "pmid", "pmcid"] as const) {
+		if (!linked[field]) continue;
+		if (ids[field]) assert.equal(ids[field], linked[field], source.url);
+		ids[field] = linked[field];
+	}
+	return Object.entries(ids).filter((entry): entry is [string, string] => Boolean(entry[1]));
+}
+
 describe("December catalog review", () => {
 	it("applies each revised answer once and validates every proposed article", async () => {
 		for (const [key, answer] of Object.entries(revisedAnswers)) {
@@ -207,12 +227,75 @@ describe("December catalog review", () => {
 		};
 		const proposal = createCatalogReviewProposal(identity);
 		assert.equal(proposal.publicationStatus, "not_published");
-		assert.equal(proposal.targets.length, changed.length);
+		assert.equal(proposal.targets.length, 654);
+		assert.equal(proposal.contentSha256, "f8d8256caf3a5dcfb748833be7210a9181782fda69455064bb558941030ce513");
 		assert.equal(proposal.contentSha256, createCatalogReviewProposal(identity).contentSha256);
 		for (const target of proposal.targets) {
 			assert.deepEqual(Object.keys(target.proposedFields), target.changedFields);
 			assert.ok(target.changedFields.every(field => !/status|date|reviewed|author|score/i.test(field)));
 			assert.ok(catalog.has(target.key));
+		}
+	});
+
+	it("isolates indexed title corrections from the original proposal and preserves all other fields", () => {
+		const identity = {
+			commit: "1".repeat(40),
+			tree: "2".repeat(40)
+		};
+		const initial = createCatalogReviewProposal(identity);
+		const titles = createCatalogReviewProposal(identity, "citation-titles");
+		assert.equal(titles.kind, "catalog-citation-titles-2026-12");
+		assert.equal(titles.targets.length, 8);
+		const keys = new Set([
+			...initial.targets,
+			...titles.targets
+		].map(target => target.key));
+		assert.deepEqual(keys, new Set(changed.map(claim => `${claim.topicSlug}/${claim.slug}`)));
+		const titlesById = new Map([
+			["10.1016/j.jacc.2019.03.009", "Cardiovascular Disease: Executive Summary"],
+			["33399425", "Committee Opinion Summary, Number 816"],
+			["23966427", "Sugar-sweetened beverages and weight gain"],
+			["20693348", "type 2 diabetes: a meta-analysis"],
+			["36789935", "prospective cohort studies and randomized controlled trials"],
+			["40581370", "≥50 Years in the United States"],
+			["10.1007/s11065-021-09515-2", "Healthy and Cognitively Impaired Older Adults"],
+			["10.1097/adm.0000000000000732", "Executive Summary of the American Society of Addiction Medicine"],
+			["10.1016/j.clnu.2018.05.001", "The effect of glutamine supplementation"]
+		]);
+		const checked: string[] = [];
+		for (const target of titles.targets) {
+			assert.deepEqual(target.changedFields, []);
+			const prior = initial.targets.find(item => item.key === target.key);
+			if (prior) assert.deepEqual(target.expectedSources, prior.proposedSources);
+			assert.equal(target.proposedSources.length, target.expectedSources.length);
+			for (const [index, source] of target.proposedSources.entries()) {
+				const before = target.expectedSources[index]!;
+				if (before.title === source.title) {
+					assert.deepEqual(source, before);
+					continue;
+				}
+				const id = source.doi?.toLowerCase() ?? source.pmid!;
+				assert.ok(titlesById.has(id) && source.title.includes(titlesById.get(id)!), id);
+				assert.deepEqual(source, { ...before, title: source.title });
+				checked.push(id);
+			}
+		}
+		assert.equal(checked.length, 10);
+		assert.deepEqual(new Set(checked), new Set(titlesById.keys()));
+	});
+
+	it("keeps resolvers and repeated paper identifiers consistent across the full catalog", () => {
+		const pairs = new Map<string, string>();
+		for (const source of reviewedCatalog.flatMap(claim => claim.sources)) {
+			const ids = studyIdentifiers(source);
+			for (const [, id] of ids) {
+				for (const [field, value] of ids) {
+					if (id === value) continue;
+					const key: string = `${id}:${field}`;
+					assert.equal(pairs.get(key) ?? value, value, source.title);
+					pairs.set(key, value);
+				}
+			}
 		}
 	});
 
