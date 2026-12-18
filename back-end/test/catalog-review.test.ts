@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import mongoose from "mongoose";
 import { revisedAnswers } from "../src/data/catalog-answers-2026-12.js";
 import { catalogCorrections } from "../src/data/catalog-corrections-2026-12.js";
 import { updatedReferences } from "../src/data/catalog-links-2026-12.js";
@@ -415,7 +416,10 @@ describe("December catalog review", () => {
 			await record.validate();
 			assert.equal(record.evidenceSummaries[0]!.magnitude, magnitude);
 			assert.equal(record.isModified("evidenceSummaries"), false);
-			await assert.rejects(new Claim(fields).validate(), /magnitude/);
+			await assert.rejects(
+				new Claim(fields).validate(),
+				(error: unknown) => error instanceof mongoose.Error.ValidationError && error.errors["evidenceSummaries.0.magnitude"]?.kind === "maxlength"
+			);
 			await assert.rejects(Claim.hydrate({ ...fields, slug: "another-claim" }).validate(), /magnitude/);
 			record.evidenceSummaries[0]!.magnitude = magnitude.slice(1);
 			await assert.rejects(record.validate(), /magnitude/);

@@ -26,9 +26,10 @@ const retainedMagnitudes = new Map([
 	["do-speed-cameras-reduce-speeding-crashes-injuries-and-deaths", "80dbcb8ac0b125ad5115cd676d6b58482bb53ca0b956e53752091ff74a4b1adf"]
 ]);
 
-function validateMagnitude(this: mongoose.Types.Subdocument, value: string | null) {
+function validateMagnitude(this: unknown, value: string | null) {
 	if (!value || value.length <= MAX_EVIDENCE_MAGNITUDE) return true;
-	const claim = this.ownerDocument?.();
+	if (!(this instanceof mongoose.Types.Subdocument)) return false;
+	const claim = this.ownerDocument();
 	if (!claim || claim.isNew || claim.isModified("slug") || claim.isModified("evidenceSummaries")) return false;
 	return retainedMagnitudes.get(claim.get("slug")) === createHash("sha256").update(value).digest("hex");
 }
@@ -645,7 +646,11 @@ const claimSchema: Schema<IClaim> = new Schema(
 							type: String,
 							default: "",
 							trim: true,
-							validate: validateMagnitude
+							validate: {
+								validator: validateMagnitude,
+								type: "maxlength",
+								message: `Evidence magnitudes must be at most ${MAX_EVIDENCE_MAGNITUDE} characters.`
+							}
 						},
 						certainty: {
 							type: String,
