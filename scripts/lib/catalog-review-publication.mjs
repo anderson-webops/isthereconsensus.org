@@ -102,9 +102,9 @@ function fingerprint(value) {
 	return refreshDigest(mongoose.mongo.BSON.EJSON.serialize(value, { relaxed: false }));
 }
 
-async function targetIdentity() {
+async function targetIdentity(extra = []) {
 	requireMatch(Claim.db === mongoose.connection, "Use the locked workspace installation.");
-	const names = [Topic, Claim, ClaimSource].map(model => model.collection.name);
+	const names = [Topic, Claim, ClaimSource, ...extra].map(model => model.collection.name);
 	const collections = await mongoose.connection.db.listCollections({
 		name: { $in: names },
 		type: "collection"
@@ -259,6 +259,26 @@ function reconcileText({ id, claim }) {
 		throw new RefreshConflict(`#${id}: reader baseline differs in ${field}.`);
 	}
 	return { reconciled, retained };
+}
+
+export { fingerprint, matchVersion, requireMatch, snapshot, targetIdentity };
+
+export function reviewedCatalogTarget(id) {
+	select([id]);
+	return targets.get(id);
+}
+
+export function checkAppendBaseline(state) {
+	const { id, sources } = state;
+	const { expectedSources } = reviewedCatalogTarget(id);
+	reconcileText(state);
+	requireMatch(sources.length === expectedSources.length, `#${id}: expected only the original citations.`);
+	for (const [index, row] of sources.entries()) {
+		const baseline = new ClaimSource(expectedSources[index]).toObject();
+		sourcePatch(id, row, baseline);
+		requireMatch(!row.integrityMonitoring && baseline.citationStatus === "current"
+			&& same(row.evidenceProfile ?? ordinaryProfile, ordinaryProfile), `#${id}: citation assessment or monitoring requires review.`);
+	}
 }
 
 function sourceChanges({ id, sources }) {

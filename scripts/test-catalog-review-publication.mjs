@@ -1,12 +1,10 @@
 import assert from "node:assert/strict";
-import { execFile, spawn } from "node:child_process";
+import { execFile } from "node:child_process";
 import { createHash, randomUUID } from "node:crypto";
 import { once } from "node:events";
 import { mkdir, mkdtemp, readFile, rm, stat, symlink, writeFile } from "node:fs/promises";
-import net from "node:net";
 import { join } from "node:path";
 import process from "node:process";
-import { setTimeout as delay } from "node:timers/promises";
 import { promisify } from "node:util";
 import mongoose from "mongoose";
 import { observedEditorialCompletionBaseline } from "../back-end/src/data/claim-editorial-completion-baselines.ts";
@@ -19,6 +17,7 @@ import { Topic } from "../back-end/src/models/schemas/Topic.ts";
 import { createCatalogReviewProposal } from "../back-end/src/utils/catalogReviewProposal.ts";
 import { refreshDigest } from "../back-end/src/utils/claimRefreshPromotion.ts";
 import { applyCatalogBatch, prepareCatalogBatch } from "./lib/catalog-review-publication.mjs";
+import { startReplica } from "./lib/catalog-test-replica.mjs";
 
 const execute = promisify(execFile);
 const database = `catalog_rehearsal_${randomUUID().replaceAll("-", "")}`;
@@ -40,52 +39,6 @@ const targets = createCatalogReviewProposal({ commit: "e2d51b44910da0fbdaac75de2
 const routes = new Map(defaultClaims.map((row, index) => [`${row.topicSlug}/${row.slug}`, index + 1]));
 const selected = targets.map(row => routes.get(row.key)).filter(id => !holdIds.includes(id));
 const articles = new Map();
-
-async function startReplica(directory, child) {
-	const server = net.createServer();
-	server.listen(0, "127.0.0.1");
-	await once(server, "listening");
-	const host = `127.0.0.1:${server.address().port}`;
-	await new Promise(done => server.close(done));
-	const uri = `mongodb://${host}/${database}?directConnection=true`;
-	child.process = spawn("mongod", [
-		"--dbpath",
-		directory,
-		"--port",
-		host.split(":")[1],
-		"--bind_ip",
-		"127.0.0.1",
-		"--wiredTigerCacheSizeGB",
-		"0.25",
-		"--replSet",
-		"catalogTest"
-	], { stdio: "ignore" });
-	await once(child.process, "spawn");
-	const client = new mongoose.mongo.MongoClient(uri, { serverSelectionTimeoutMS: 10000 });
-	try {
-		const admin = client.db("admin");
-		await admin.command({
-			replSetInitiate: {
-				_id: "catalogTest",
-				members: [
-					{ _id: 0, host }
-				]
-			}
-		});
-		const limit = Date.now() + 30000;
-		while (!(await admin.command({ hello: 1 })).isWritablePrimary) {
-			assert.ok(Date.now() < limit);
-			await delay(100);
-		}
-	}
-	finally {
-		await client.close();
-	}
-	await mongoose.connect(uri, { autoCreate: false, autoIndex: false });
-	assert.equal(mongoose.connection.name, database);
-	assert.equal(await mongoose.connection.db.listCollections().hasNext(), false);
-	return uri;
-}
 
 function fixtureSource(item, claim, id) {
 	const citation = new ClaimSource({ ...item, claim: claim._id });
@@ -397,7 +350,7 @@ await mkdir(".ai-work/runs", { recursive: true });
 const directory = await mkdtemp(".ai-work/runs/catalog-publication-");
 const child = {};
 try {
-	const uri = await startReplica(directory, child);
+	const uri = await startReplica(directory, child, database);
 	await seed();
 	const initial = await fingerprint();
 	const plan = await prepareCatalogBatch([6]);
