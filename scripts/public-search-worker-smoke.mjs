@@ -316,6 +316,39 @@ try {
 			status: "published"
 		}
 	]);
+	const readDirectory = async (path) => {
+		const response = await fetch(`${base}/api/${path}`, {
+			signal: AbortSignal.timeout(10_000)
+		});
+		assert.equal(response.status, 200);
+		const result = await response.json();
+		assert.doesNotMatch(JSON.stringify(result), /PRIVATE_RPC_|editorialNotes|sessionVersion|passwordHash/u);
+		return result;
+	};
+	const [listed, filtered, mismatched, highlights] = await Promise.all([
+		readDirectory("claims?page=99999&limit=1000"),
+		readDirectory(`claims?topic=${topic.slug}&consensusBand=${target.consensusBand}&limit=0`),
+		readDirectory(`claims?consensusBand=${target.consensusBand === "strong"
+			? "mixed"
+			: "strong"}`),
+		readDirectory("topics?includeCounts=true&includeClaims=true")
+	]);
+	assert.deepEqual(listed.pagination, {
+		page: 1,
+		pageSize: 500,
+		total: 1,
+		totalPages: 1,
+		hasMore: false
+	});
+	assert.equal(listed.claims[0].topic.slug, topic.slug);
+	assert.equal(listed.claims[0].slug, target.slug);
+	assert.equal(filtered.pagination.pageSize, 1);
+	assert.deepEqual(filtered.claims, listed.claims);
+	assert.deepEqual(mismatched.claims, []);
+	const highlighted = highlights.topics.find(entry => entry.slug === topic.slug);
+	assert.equal(highlighted.claimCount, 1);
+	assert.deepEqual(highlighted.featuredClaims.map(claim => claim.slug), [target.slug]);
+	assert.equal(highlighted.featuredClaims[0].sourceCount, listed.claims[0].sourceCount);
 	query = `Zxqvlex ${randomUUID().replaceAll("-", "")} Vzqrloop`;
 	for (const route of ["claims", "search/suggestions"]) {
 		const count = received;

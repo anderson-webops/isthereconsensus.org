@@ -97,7 +97,7 @@ import { toPublicEvidenceLandscape } from "./utils/evidenceLandscape.js";
 import { observeHttpRequestCancellation } from "./utils/httpRequestCancellation.js";
 import { resolveMongoConfiguration } from "./utils/mongoConfiguration.js";
 import { createProbeRouter } from "./utils/probes.js";
-import { loadClaimSourceReadinessCountMap, loadPublicTopicClaims } from "./utils/publicClaimQueries.js";
+import { loadClaimSourceReadinessCountMap, loadPublicSearchCorpus, loadPublicTopicClaims, loadTopicHighlights, shareCatalogRead } from "./utils/publicClaimQueries.js";
 import {
 	emptyPublicClaimSourceReadinessCounts,
 	getPublicClaimReadiness,
@@ -159,17 +159,8 @@ function validatedSessionSecret(isProd: boolean, diagnosticsEnabled: boolean, in
 async function main() {
 	const app = express();
 	const searchPublicClaims = createPublicClaimSearch({ socketPath: env.SEARCH_WORKER_SOCKET });
-	const loadPublicSearchCorpus = async (filter: QueryFilter<IClaim>) => {
-		const claims = await Claim.find(filter).populate("topic").maxTimeMS(1_000).lean();
-		const sourceCountMap = await loadClaimSourceReadinessCountMap(claims.map(claim => claim._id));
-		const searchableClaims = claims.filter(claim => publicClaimIsReady(claim, sourceCountMap)).map(claim => ({
-			...claim,
-			topicSlug: claim.topic && typeof claim.topic === "object" && "slug" in claim.topic
-				? claim.topic.slug
-				: ""
-		}));
-		return { searchableClaims, sourceCountMap };
-	};
+	const readSearchCorpus = shareCatalogRead(signal => loadPublicSearchCorpus({ status: "published" }, signal));
+	const readTopicHighlights = shareCatalogRead(loadTopicHighlights);
 	const isProd = env.NODE_ENV === "production";
 	const isCrossSite = env.CROSS_SITE === "true";
 	const internalDiagnosticsKey = env.INTERNAL_DIAGNOSTICS_KEY;
@@ -1536,6 +1527,7 @@ async function main() {
 	}
 
 	api.get("/topics", async (req, res) => {
+		const cancellation = observeHttpRequestCancellation(req, res);
 		try {
 			const includeCounts = req.query.includeCounts === "true";
 			const includeClaims = req.query.includeClaims === "true";
@@ -1566,58 +1558,19 @@ async function main() {
 				countMap.set(row._id.toString(), row.count);
 			}
 
-			let claimCountMap = new Map<string, number>();
-			let featuredClaimsMap = new Map<string, unknown[]>();
-			if (includeClaims) {
-				const publishedClaims = await Claim.find({ status: "published" })
-					.sort({ lastReviewedAt: -1, publishedAt: -1, title: 1 })
-					.lean();
-				const sourceCountMap = await loadClaimSourceReadinessCountMap(publishedClaims.map(claim => claim._id));
-				const publicReadyClaims = publishedClaims.filter(claim => publicClaimIsReady(claim, sourceCountMap));
-				claimCountMap = publicReadyClaims.reduce((map, claim) => {
-					const key = claim.topic.toString();
-					map.set(key, (map.get(key) ?? 0) + 1);
-					return map;
-				}, new Map<string, number>());
-				featuredClaimsMap = publicReadyClaims.reduce((map, claim) => {
-					const key = claim.topic.toString();
-					const current = map.get(key) ?? [];
-					if (current.length < 3) {
-						const sourceCounts = publicClaimSourceCountsFor(sourceCountMap, claim._id);
-						current.push({
-							_id: claim._id,
-							title: claim.title,
-							slug: claim.slug,
-							consensusBand: claim.consensusBand,
-							agreementLevel: claim.agreementLevel,
-							evidenceCertainty: claim.evidenceCertainty,
-							confidenceScore: claim.confidenceScore,
-							reviewMode: claim.reviewMode,
-							bottomLine: claim.bottomLine,
-							evidenceLandscape: toPublicEvidenceLandscape(claim),
-							sourceCount: sourceCounts.sourceCount,
-							sourceBasis: sourceCounts.sourceBasis,
-							searchCutoffAt: claim.searchCutoffAt,
-							lastReviewedAt: claim.lastReviewedAt,
-							publishedAt: claim.publishedAt,
-							lastRetractionCheckAt: claim.lastRetractionCheckAt
-						});
-						map.set(key, current);
-					}
-					return map;
-				}, new Map<string, unknown[]>());
-			}
-
+			const highlights = includeClaims
+				? await readTopicHighlights(cancellation.signal)
+				: undefined;
 			const topicsWithCounts = topics.map((topic) => {
 				const key = topic._id.toString();
 				return {
 					...toPublicTopic(topic),
 					questionCount: countMap.get(key) ?? 0,
 					claimCount: includeClaims
-						? (claimCountMap.get(key) ?? 0)
+						? (highlights?.get(key)?.claimCount ?? 0)
 						: undefined,
 					featuredClaims: includeClaims
-						? (featuredClaimsMap.get(key) ?? [])
+						? (highlights?.get(key)?.featuredClaims ?? [])
 						: undefined
 				};
 			});
@@ -1625,9 +1578,11 @@ async function main() {
 			return res.json({ topics: topicsWithCounts });
 		}
 		catch (error) {
+			if (cancellation.signal.aborted) return;
 			logError("API request failed", error);
 			return res.status(500).json({ error: "Failed to load topics." });
 		}
+		finally { cancellation.dispose(); }
 	});
 
 	api.get("/topics/:slug", async (req, res) => {
@@ -1694,21 +1649,11 @@ async function main() {
 				filter.topic = topic._id;
 			}
 
-			const claims = await Claim.find(filter).populate("topic").lean();
-			let sourceCountMap = await loadClaimSourceReadinessCountMap(claims.map(claim => claim._id));
-			const publicReadyClaims = claims.filter(claim => publicClaimIsReady(claim, sourceCountMap));
-			const searchableClaims = publicReadyClaims.map(claim => ({
-				...claim,
-				topicSlug: claim.topic && typeof claim.topic === "object" && "slug" in claim.topic
-					? claim.topic.slug
-					: ""
-			}));
+			const { searchableClaims } = topicSlug || consensusBand
+				? await loadPublicSearchCorpus(filter, cancellation.signal)
+				: await readSearchCorpus(cancellation.signal);
 			const searchResults = query
-				? await searchPublicClaims(searchableClaims, query, new Date(), async () => {
-						const current = await loadPublicSearchCorpus(filter);
-						sourceCountMap = current.sourceCountMap;
-						return current.searchableClaims;
-					}, cancellation.signal)
+				? await searchPublicClaims(searchableClaims, query, new Date(), async () => (await loadPublicSearchCorpus(filter, cancellation.signal, true)).searchableClaims, cancellation.signal)
 				: searchableClaims.map(claim => ({
 						claim,
 						match: { matchScore: 0, matchStrength: "none" as const, matchReason: "" }
@@ -1741,8 +1686,8 @@ async function main() {
 				confidenceScore: claim.confidenceScore,
 				reviewMode: claim.reviewMode,
 				bottomLine: claim.bottomLine,
-				sourceCount: publicClaimSourceCountsFor(sourceCountMap, claim._id).sourceCount,
-				sourceBasis: publicClaimSourceCountsFor(sourceCountMap, claim._id).sourceBasis,
+				sourceCount: claim.sourceCount,
+				sourceBasis: claim.sourceBasis,
 				searchCutoffAt: claim.searchCutoffAt,
 				lastReviewedAt: claim.lastReviewedAt,
 				publishedAt: claim.publishedAt,
@@ -2096,9 +2041,8 @@ async function main() {
 				return res.json({ claims: [], topics: [], questions: [] });
 			}
 
-			const [claims, topics, questions] = await Promise.all([
-				Claim.find({ status: "published" }).populate("topic").lean(),
-				Topic.find().sort({ order: 1, title: 1 }).lean(),
+			const [{ searchableClaims, topics }, questions] = await Promise.all([
+				readSearchCorpus(cancellation.signal),
 				Question.find({
 					status: { $ne: "archived" },
 					routingStatus: { $ne: "duplicate" }
@@ -2106,19 +2050,10 @@ async function main() {
 					.sort({ createdAt: -1 })
 					.limit(120)
 					.populate("topic")
-					.populate("claim")
+					.populate("claim", "title slug status consensusBand evidenceLandscape")
 					.lean()
 			]);
-			const sourceCountMap = await loadClaimSourceReadinessCountMap(claims.map(claim => claim._id));
-			const publicReadyClaims = claims.filter(claim => publicClaimIsReady(claim, sourceCountMap));
-
-			const searchableClaims = publicReadyClaims.map(claim => ({
-				...claim,
-				topicSlug: claim.topic && typeof claim.topic === "object" && "slug" in claim.topic
-					? claim.topic.slug
-					: ""
-			}));
-			const rankedClaims = (await searchPublicClaims(searchableClaims, query, new Date(), async () => (await loadPublicSearchCorpus({ status: "published" })).searchableClaims, cancellation.signal))
+			const rankedClaims = (await searchPublicClaims(searchableClaims, query, new Date(), async () => (await loadPublicSearchCorpus({ status: "published" }, cancellation.signal, true)).searchableClaims, cancellation.signal))
 				.slice(0, 6)
 				.map(({ claim, match }) => ({
 					_id: claim._id,
@@ -2131,7 +2066,7 @@ async function main() {
 					matchScore: match.matchScore,
 					matchStrength: match.matchStrength,
 					topic:
-						typeof claim.topic === "object" && "slug" in claim.topic
+						claim.topic
 							? {
 									_id: claim.topic._id,
 									title: claim.topic.title,

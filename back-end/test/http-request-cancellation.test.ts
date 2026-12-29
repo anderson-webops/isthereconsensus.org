@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { EventEmitter } from "node:events";
 import { describe, it } from "node:test";
 import { observeHttpRequestCancellation } from "../src/utils/httpRequestCancellation.js";
+import { shareCatalogRead } from "../src/utils/publicClaimQueries.js";
 
 function lifecycleFixture() {
 	const request = Object.assign(new EventEmitter(), { aborted: false });
@@ -11,6 +12,28 @@ function lifecycleFixture() {
 }
 
 describe("HTTP reader cancellation", () => {
+	it("shares only in-flight public reads and stops work when the last reader leaves", async () => {
+		const loads: AbortSignal[] = [];
+		const read = shareCatalogRead(async (signal) => {
+			loads.push(signal);
+			return loads.length;
+		});
+		const departed = new AbortController();
+		const present = new AbortController();
+		const first = read(departed.signal);
+		const second = read(present.signal);
+		departed.abort();
+		await assert.rejects(first, { name: "AbortError" });
+		assert.equal(await second, 1);
+		assert.equal(loads[0]?.aborted, false);
+		const next = read(present.signal);
+		present.abort();
+		assert.equal(loads[1]?.aborted, true);
+		const fresh = read(new AbortController().signal);
+		await assert.rejects(next, { name: "AbortError" });
+		assert.equal(await fresh, 3);
+	});
+
 	it("does not mistake a complete incoming GET for a departed reader", () => {
 		const lifecycle = lifecycleFixture();
 		lifecycle.request.emit("end");

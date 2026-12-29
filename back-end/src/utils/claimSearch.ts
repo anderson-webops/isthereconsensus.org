@@ -277,55 +277,36 @@ function matchedReason(exact: boolean, corrected: boolean, comparison: boolean, 
 		: "Related evidence; check the review's scope";
 }
 
-export function createClaimSearchIndex<T extends SearchableClaim>(claims: T[]) {
+function buildTermIndex<T extends SearchableClaim>(claims: T[], tokenizeText: typeof tokens) {
+	const frequencies = new Map<string, number>();
+	const titleVocabulary = new Set<string>();
 	const documents = claims.map((claim) => {
-		const title = new Set(tokens(claim.title));
-		const paragraphs = [
+		const title = new Set(tokenizeText(claim.title));
+		const passages = [
 			claim.bottomLine,
 			claim.editorSummary,
 			...(claim.stableCore ?? []),
 			...(claim.misconceptions ?? [])
 		].filter((value): value is string => typeof value === "string" && Boolean(value.trim()));
-		const body = new Set(tokens([
-			...paragraphs,
+		const body = new Set(tokenizeText([
+			...passages,
 			...(claim.misconceptionTags ?? [])
 		].join(" ")));
-		const rawTitle = new Set(rawTokens(claim.title));
-		const rawBody = new Set(rawTokens([
-			...paragraphs,
-			...(claim.misconceptionTags ?? [])
-		].join(" ")));
-		const passages = paragraphs.map(text => ({
-			text,
-			terms: new Set(tokens(text)),
-			rawTerms: new Set(rawTokens(text)),
-			comparison: comparisonCue.test(text)
-		}));
-		return {
-			claim,
-			title,
-			body,
-			terms: new Set([
-				...title,
-				...body
-			]),
-			rawTitle,
-			rawBody,
-			rawTerms: new Set([
-				...rawTitle,
-				...rawBody
-			]),
-			passages
-		};
+		for (const term of title) {
+			titleVocabulary.add(term);
+			frequencies.set(term, (frequencies.get(term) ?? 0) + 1);
+		}
+		for (const term of body) {
+			if (!title.has(term)) frequencies.set(term, (frequencies.get(term) ?? 0) + 1);
+		}
+		return { claim, title, body, passages };
 	});
-	const frequencies = new Map<string, number>();
-	const rawFrequencies = new Map<string, number>();
-	const titleVocabulary = new Set<string>();
-	for (const document of documents) {
-		for (const term of document.terms) frequencies.set(term, (frequencies.get(term) ?? 0) + 1);
-		for (const term of document.rawTerms) rawFrequencies.set(term, (rawFrequencies.get(term) ?? 0) + 1);
-		for (const term of document.title) titleVocabulary.add(term);
-	}
+	return { documents, frequencies, titleVocabulary };
+}
+
+export function createClaimSearchIndex<T extends SearchableClaim>(claims: T[]) {
+	let ordinary: ReturnType<typeof buildTermIndex<T>> | undefined;
+	let comparison: ReturnType<typeof buildTermIndex<T>> | undefined;
 
 	return (query: string, referenceDate = new Date()) => {
 		const boundedQuery = query.slice(0, 160);
@@ -336,8 +317,11 @@ export function createClaimSearchIndex<T extends SearchableClaim>(claims: T[]) {
 					...new Set(subjects.flat())
 				]
 			: tokens(boundedQuery);
-		const vocabulary = subjects ? rawFrequencies : frequencies;
-		const weight = (term: string) => Math.log(1 + (documents.length + 1) / (1 + (vocabulary.get(term) ?? 0)));
+		if (!rawTerms.length) return [];
+		const { documents, frequencies, titleVocabulary } = subjects
+			? (comparison ??= buildTermIndex(claims, rawTokens))
+			: (ordinary ??= buildTermIndex(claims, tokens));
+		const weight = (term: string) => Math.log(1 + (documents.length + 1) / (1 + (frequencies.get(term) ?? 0)));
 		let corrected = false;
 		const terms = [
 			...new Set(rawTerms.map((term) => {
@@ -349,25 +333,28 @@ export function createClaimSearchIndex<T extends SearchableClaim>(claims: T[]) {
 				return candidates[0];
 			}))
 		];
-		if (!terms.length) return [];
 		const totalWeight = terms.reduce((sum, term) => sum + weight(term), 0);
 		const exactPhrase = normalize(query);
 
 		return documents.flatMap((document) => {
-			const { claim, passages } = document;
-			const title = subjects ? document.rawTitle : document.title;
-			const body = subjects ? document.rawBody : document.body;
-			const documentTerms = subjects ? document.rawTerms : document.terms;
-			const matched = terms.filter(term => documentTerms.has(term));
+			const { claim, title, body, passages } = document;
+			const matched = terms.filter(term => title.has(term) || body.has(term));
 			const titleMatched = terms.filter(term => title.has(term));
 			const matchedWeight = matched.reduce((sum, term) => sum + weight(term), 0);
 			const coverage = matchedWeight / totalWeight;
+			if (coverage < 0.72 || (terms.length <= 3 && matched.length !== terms.length) || (terms.length > 1 && matched.length < 2)) return [];
 			// Unmatched distinctive subjects must not be erased by common words.
 			const exact = normalize(claim.title) === exactPhrase;
-			const coherentBody = terms.length > 1 && passages.some(passage => terms.every(term => (subjects ? passage.rawTerms : passage.terms).has(term)) && (!subjects || (passage.comparison && comparesSubjects(passage.text, subjects))));
+			const coherentBody = terms.length > 1 && (subjects || !titleMatched.length) && passages.some((text) => {
+				if (subjects && !comparisonCue.test(text)) return false;
+				const passageTerms = subjects
+					? rawTokens(text)
+					: tokens(text);
+				return terms.every(term => passageTerms.includes(term)) && (!subjects || comparesSubjects(text, subjects));
+			});
 			const comparisonTitle = subjects && terms.every(term => title.has(term)) && comparisonCue.test(claim.title) && comparesSubjects(claim.title, subjects);
 			if (subjects && !exact && !coherentBody && !comparisonTitle) return [];
-			if ((!titleMatched.length && (!coherentBody || coverage < 0.9)) || coverage < 0.72 || (terms.length <= 3 && matched.length !== terms.length) || (terms.length > 1 && matched.length < 2)) return [];
+			if (!titleMatched.length && (!coherentBody || coverage < 0.9)) return [];
 			const titleWeight = titleMatched.reduce((sum, term) => sum + weight(term), 0) / totalWeight;
 			const bodyWeight = terms.filter(term => body.has(term)).reduce((sum, term) => sum + weight(term), 0) / totalWeight;
 			const titleFocus = titleMatched.length / Math.max(title.size, 1);
