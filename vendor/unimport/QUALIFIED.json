@@ -1,17 +1,17 @@
 {
   "schemaVersion": 2,
   "repository": "anderson-webops/vitesse-nuxt-template",
-  "commit": "b460c8d3d434117cd4f8becdd4e7203d2805fa67",
-  "compilerArchive": "vendor/unimport-7.0.3-webops.5.tgz",
-  "compilerArchiveSha256": "925c0a30c060bbe341c2d4a5216cadf92cee87bcce5964d43b3e43b52a893736",
+  "commit": "f6974362213d0ae27e9b2fe7d537fe8455d1b4de",
+  "compilerArchive": "vendor/unimport-7.0.3-webops.6.tgz",
+  "compilerArchiveSha256": "0036a63de1dc6199ed89cc9eb2cef82bd54d00d3c4d48940d7e9383362162509",
   "inputs": {
     "scripts/check-unimport-source.py": "82e8eb6b834f1e7f4671911a9710a2c6fc13d0bdac7dfd264275ad92ce69bfe2",
-    "scripts/build-unimport-source.py": "6821b60c5143a88a905c6bed73ca8c600ecaf7481f8be6b6d42d2bbb3d47007c",
+    "scripts/build-unimport-source.py": "66475b1ecbf18135dbcc4f1ecd17548975405f00d3be6a29cf7a38c5ebb6b58c",
     "scripts/unimport-build.config.mjs": "b53877f1a270118fd44f006adfb9e89a7cf5275e4e42d7e496b72a1d019b0d19",
     "vendor/unimport/build/package.json": "c858bd77938301969298417319ba238f5734b6b36b25be3df83dd0aa482ae45f",
-    "vendor/unimport/build/package-lock.json": "aadefb8fa676bb25939f69524a1136b827d2ce87a72bc27c8dd43394aa738329",
-    "vendor/unimport/runtime/package.json": "90fd5a91d04a5d89956f3b4df8b02fe00bde3ea40aec218bf1ede5861e3fdcdb",
-    "vendor/unimport/runtime/package-lock.json": "213dd27a301e83d7ee55db864e43b3528adf547adc1d71cd50553cb4f8f5e824",
+    "vendor/unimport/build/package-lock.json": "7899d7cf3b7e6c84190d7a1f3ad351243b6bd010b91df741e5438b06fb9d4501",
+    "vendor/unimport/runtime/package.json": "7e648d1733dd5b47c30a86b6a9fa06ed782bc8877b7e6ce7d5f4a7579cb396ca",
+    "vendor/unimport/runtime/package-lock.json": "6d24b7b5b1590f156e4ca383d8d6b9e19cbff8ae7f5b75f13be1ab21a3e867eb",
     "vendor/unimport/source-formatting.json": "35730cdea7ca7a5ee11b79f7df8e197cad7ec6c507b3e340710ae36c890b9ebd"
   }
 }
